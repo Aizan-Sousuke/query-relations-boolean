@@ -1,0 +1,225 @@
+{
+  "checks": 8,
+  "positiveExamples": [
+    {
+      "n": 4,
+      "m": 2
+    },
+    {
+      "n": 4,
+      "m": 4
+    },
+    {
+      "n": 4,
+      "m": 6
+    },
+    {
+      "n": 5,
+      "m": 8
+    }
+  ],
+  "negativeExamples": [
+    {
+      "n": 4,
+      "m": 2
+    },
+    {
+      "n": 4,
+      "m": 4
+    },
+    {
+      "n": 4,
+      "m": 6
+    },
+    {
+      "n": 5,
+      "m": 8
+    }
+  ],
+  "goodAlgorithm": {
+    "decisionChecks": 1020,
+    "randomMutatedInputs": 192,
+    "garbageRoundsExercised": 8,
+    "maxObservedGoodQueries": 21
+  },
+  "analyticalChecks": 4270,
+  "batchChecks": 32,
+  "batchRows": [
+    {
+      "n": 8,
+      "k": 8,
+      "epsilon": 0.1,
+      "t": 5,
+      "blockError": 0.0009765625,
+      "unionError": 0.0078125,
+      "ell": 7,
+      "cellBits": 22,
+      "inputBits": 1408
+    },
+    {
+      "n": 8,
+      "k": 8,
+      "epsilon": 0.01,
+      "t": 6,
+      "blockError": 0.000244140625,
+      "unionError": 0.001953125,
+      "ell": 7,
+      "cellBits": 22,
+      "inputBits": 1408
+    },
+    {
+      "n": 16,
+      "k": 16,
+      "epsilon": 0.1,
+      "t": 5,
+      "blockError": 0.0009765625,
+      "unionError": 0.015625,
+      "ell": 9,
+      "cellBits": 28,
+      "inputBits": 7168
+    },
+    {
+      "n": 16,
+      "k": 16,
+      "epsilon": 0.01,
+      "t": 7,
+      "blockError": 0.00006103515625,
+      "unionError": 0.0009765625,
+      "ell": 9,
+      "cellBits": 28,
+      "inputBits": 7168
+    },
+    {
+      "n": 24,
+      "k": 24,
+      "epsilon": 0.1,
+      "t": 5,
+      "blockError": 0.0009765625,
+      "unionError": 0.0234375,
+      "ell": 10,
+      "cellBits": 31,
+      "inputBits": 17856
+    },
+    {
+      "n": 24,
+      "k": 24,
+      "epsilon": 0.01,
+      "t": 7,
+      "blockError": 0.00006103515625,
+      "unionError": 0.00146484375,
+      "ell": 10,
+      "cellBits": 31,
+      "inputBits": 17856
+    },
+    {
+      "n": 32,
+      "k": 32,
+      "epsilon": 0.1,
+      "t": 6,
+      "blockError": 0.000244140625,
+      "unionError": 0.0078125,
+      "ell": 11,
+      "cellBits": 34,
+      "inputBits": 34816
+    },
+    {
+      "n": 32,
+      "k": 32,
+      "epsilon": 0.01,
+      "t": 7,
+      "blockError": 0.00006103515625,
+      "unionError": 0.001953125,
+      "ell": 11,
+      "cellBits": 34,
+      "inputBits": 34816
+    },
+    {
+      "n": 40,
+      "k": 40,
+      "epsilon": 0.1,
+      "t": 6,
+      "blockError": 0.000244140625,
+      "unionError": 0.009765625,
+      "ell": 11,
+      "cellBits": 34,
+      "inputBits": 54400
+    },
+    {
+      "n": 40,
+      "k": 40,
+      "epsilon": 0.01,
+      "t": 7,
+      "blockError": 0.00006103515625,
+      "unionError": 0.00244140625,
+      "ell": 11,
+      "cellBits": 34,
+      "inputBits": 54400
+    },
+    {
+      "n": 48,
+      "k": 48,
+      "epsilon": 0.1,
+      "t": 6,
+      "blockError": 0.000244140625,
+      "unionError": 0.01171875,
+      "ell": 12,
+      "cellBits": 37,
+      "inputBits": 85248
+    },
+    {
+      "n": 48,
+      "k": 48,
+      "epsilon": 0.01,
+      "t": 8,
+      "blockError": 0.0000152587890625,
+      "unionError": 0.000732421875,
+      "ell": 12,
+      "cellBits": 37,
+      "inputBits": 85248
+    },
+    {
+      "n": 56,
+      "k": 56,
+      "epsilon": 0.1,
+      "t": 6,
+      "blockError": 0.000244140625,
+      "unionError": 0.013671875,
+      "ell": 12,
+      "cellBits": 37,
+      "inputBits": 116032
+    },
+    {
+      "n": 56,
+      "k": 56,
+      "epsilon": 0.01,
+      "t": 8,
+      "blockError": 0.0000152587890625,
+      "unionError": 0.0008544921875,
+      "ell": 12,
+      "cellBits": 37,
+      "inputBits": 116032
+    },
+    {
+      "n": 64,
+      "k": 64,
+      "epsilon": 0.1,
+      "t": 6,
+      "blockError": 0.000244140625,
+      "unionError": 0.015625,
+      "ell": 13,
+      "cellBits": 40,
+      "inputBits": 163840
+    },
+    {
+      "n": 64,
+      "k": 64,
+      "epsilon": 0.01,
+      "t": 8,
+      "blockError": 0.0000152587890625,
+      "unionError": 0.0009765625,
+      "ell": 13,
+      "cellBits": 40,
+      "inputBits": 163840
+    }
+  ]
+}

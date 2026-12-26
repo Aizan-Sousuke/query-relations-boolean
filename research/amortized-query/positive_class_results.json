@@ -1,0 +1,732 @@
+{
+  "status": "ok",
+  "checks": 3936,
+  "failures": [],
+  "constants": {
+    "C0": 9.513986399606658,
+    "searchMeanFormula": "a(n,m)=(n+1)/(m+1)-1/binom(n,m)",
+    "searchProfileConstant": "K_dist(t) >= a*t-C0*a^2*t^2 for t<=T_m and a*t<=1, T_m=ln(1+1/m)",
+    "searchThreshold": "k >= (c_epsilon/C0)*max(1,(m+1)^4/n^2)",
+    "searchRelativeConstant": "max(sqrt(14*e*c_epsilon), sqrt(8/epsilon)+1)",
+    "productRelativeConstant": "max(max(2*sqrt(C_*c),2*c/t_*)/a_min, B_max/(2*a_min*sqrt(epsilon))+1/a_min)"
+  },
+  "counts": {
+    "searchFormulaRows": 55,
+    "searchMomentChecks": 55,
+    "searchOptimalityRows": 220,
+    "searchProfileRows": 880,
+    "searchCertifiedRows": 42,
+    "phaseBoundaryRows": 24,
+    "productProfileChecks": 252,
+    "productCertifiedRows": 13
+  },
+  "productBlocks": [
+    {
+      "name": "Majority_3",
+      "a": 2.6666666666666665,
+      "B": 3,
+      "t": 0.08,
+      "C": 0.125
+    },
+    {
+      "name": "Search_3",
+      "a": 1.6666666666666667,
+      "B": 2,
+      "t": 0.08,
+      "C": 0.125
+    },
+    {
+      "name": "Exclude_3",
+      "a": 1,
+      "B": 1,
+      "t": 0.08,
+      "C": 0.125
+    }
+  ],
+  "productConstants": {
+    "tStar": 0.08,
+    "CStar": 0.125,
+    "aMin": 1,
+    "bMax": 3
+  },
+  "samples": {
+    "search": [
+      {
+        "epsilon": 0.05,
+        "n": 24,
+        "m": 1,
+        "k": 1,
+        "a": 12.458333333333334,
+        "threshold": 0.005391356707181254,
+        "relativeRadius": 13.649110640673518,
+        "lowerRatio": -0.3971452396858055,
+        "upperRatio": 13.729378199201946
+      },
+      {
+        "epsilon": 0.05,
+        "n": 24,
+        "m": 2,
+        "k": 1,
+        "a": 8.329710144927537,
+        "threshold": 0.005391356707181254,
+        "relativeRadius": 13.649110640673518,
+        "lowerRatio": -0.3971452396858056,
+        "upperRatio": 13.769162837280737
+      },
+      {
+        "epsilon": 0.05,
+        "n": 24,
+        "m": 4,
+        "k": 1,
+        "a": 4.999905891210239,
+        "threshold": 0.005849996427062992,
+        "relativeRadius": 13.649110640673518,
+        "lowerRatio": -0.39714523968580545,
+        "upperRatio": 13.849114405095962
+      },
+      {
+        "epsilon": 0.05,
+        "n": 24,
+        "m": 8,
+        "k": 1,
+        "a": 2.7777764181048608,
+        "threshold": 0.06141092249273647,
+        "relativeRadius": 13.649110640673518,
+        "lowerRatio": -0.3971452396858055,
+        "upperRatio": 14.009110816887215
+      },
+      {
+        "epsilon": 0.05,
+        "n": 24,
+        "m": 22,
+        "k": 3,
+        "a": 1.0833333333333333,
+        "threshold": 2.6193101602331756,
+        "relativeRadius": 7.880317702591841,
+        "lowerRatio": 0.19335781977039596,
+        "upperRatio": 8.610659741094521
+      },
+      {
+        "epsilon": 0.05,
+        "n": 24,
+        "m": 22,
+        "k": 11,
+        "a": 1.0833333333333333,
+        "threshold": 2.6193101602331756,
+        "relativeRadius": 4.115361701560134,
+        "lowerRatio": 0.578744860211911,
+        "upperRatio": 4.897766440898453
+      },
+      {
+        "epsilon": 0.05,
+        "n": 24,
+        "m": 22,
+        "k": 42,
+        "a": 1.0833333333333333,
+        "threshold": 2.6193101602331756,
+        "relativeRadius": 2.1061034958591582,
+        "lowerRatio": 0.7844158091328903,
+        "upperRatio": 2.973778167875088
+      },
+      {
+        "epsilon": 0.05,
+        "n": 24,
+        "m": 23,
+        "k": 4,
+        "a": 1,
+        "threshold": 3.105421463336402,
+        "relativeRadius": 6.824555320336759,
+        "lowerRatio": 0.30142738015709725,
+        "upperRatio": 7.574555320336759
+      }
+    ],
+    "product": [
+      {
+        "epsilon": 0.1,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "batch": 1,
+        "totalCopies": 1,
+        "relativeRadius": 5.743416490252569,
+        "lowerRatio": 0.5027602281798209,
+        "upperRatio": 3.153781183844713
+      },
+      {
+        "epsilon": 0.1,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "batch": 4,
+        "totalCopies": 4,
+        "relativeRadius": 2.8717082451262845,
+        "lowerRatio": 0.8731682910393664,
+        "upperRatio": 1.9831405919223568
+      },
+      {
+        "epsilon": 0.1,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "batch": 17,
+        "totalCopies": 17,
+        "relativeRadius": 1.3929831083073887,
+        "lowerRatio": 0.9675860325525839,
+        "upperRatio": 1.4534766297560577
+      },
+      {
+        "epsilon": 0.1,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "batch": 100,
+        "totalCopies": 100,
+        "relativeRadius": 0.5743416490252569,
+        "lowerRatio": 0.9916988711544211,
+        "upperRatio": 1.1816281183844715
+      },
+      {
+        "epsilon": 0.1,
+        "counts": [
+          0,
+          2,
+          1
+        ],
+        "batch": 1,
+        "totalCopies": 3,
+        "relativeRadius": 3.3159630567154568,
+        "lowerRatio": 0.6919371529265858,
+        "upperRatio": 3.1267319298255747
+      },
+      {
+        "epsilon": 0.1,
+        "counts": [
+          0,
+          2,
+          1
+        ],
+        "batch": 4,
+        "totalCopies": 12,
+        "relativeRadius": 1.6579815283577284,
+        "lowerRatio": 0.9198805762247675,
+        "upperRatio": 2.0056736572204796
+      },
+      {
+        "epsilon": 0.1,
+        "counts": [
+          0,
+          2,
+          1
+        ],
+        "batch": 17,
+        "totalCopies": 51,
+        "relativeRadius": 0.8042391725578724,
+        "lowerRatio": 0.9779838017713631,
+        "upperRatio": 1.4734131588946875
+      },
+      {
+        "epsilon": 0.1,
+        "counts": [
+          0,
+          2,
+          1
+        ],
+        "batch": 100,
+        "totalCopies": 300,
+        "relativeRadius": 0.33159630567154563,
+        "lowerRatio": 0.9926789215510646,
+        "upperRatio": 1.1919039622133267
+      }
+    ],
+    "phaseBoundary": [
+      {
+        "n": 10,
+        "m": 9,
+        "epsilon": 0.1,
+        "k": 1,
+        "a": 1,
+        "zeroQuerySuccess": 0.9,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 1.107427646335318
+      },
+      {
+        "n": 10,
+        "m": 9,
+        "epsilon": 0.1,
+        "k": 1,
+        "a": 1,
+        "zeroQuerySuccess": 0.9,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 1.107427646335318
+      },
+      {
+        "n": 10,
+        "m": 9,
+        "epsilon": 0.25,
+        "k": 1,
+        "a": 1,
+        "zeroQuerySuccess": 0.9,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 3.023780572817244
+      },
+      {
+        "n": 10,
+        "m": 9,
+        "epsilon": 0.25,
+        "k": 1,
+        "a": 1,
+        "zeroQuerySuccess": 0.9,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 3.023780572817244
+      },
+      {
+        "n": 10,
+        "m": 9,
+        "epsilon": 0.5,
+        "k": 1,
+        "a": 1,
+        "zeroQuerySuccess": 0.9,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 7.285559926684386
+      },
+      {
+        "n": 10,
+        "m": 9,
+        "epsilon": 0.5,
+        "k": 1,
+        "a": 1,
+        "zeroQuerySuccess": 0.9,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 7.285559926684386
+      }
+    ]
+  },
+  "details": {
+    "searchFormulaRows": [
+      {
+        "n": 5,
+        "m": 1,
+        "a": 2.8,
+        "secondMoment": 9.2,
+        "secondBound": 62.71999999999999
+      },
+      {
+        "n": 5,
+        "m": 2,
+        "a": 1.9,
+        "secondMoment": 4.3,
+        "secondBound": 28.88
+      },
+      {
+        "n": 5,
+        "m": 3,
+        "a": 1.4,
+        "secondMoment": 2.2,
+        "secondBound": 15.679999999999998
+      },
+      {
+        "n": 5,
+        "m": 4,
+        "a": 1,
+        "secondMoment": 1,
+        "secondBound": 8
+      },
+      {
+        "n": 8,
+        "m": 1,
+        "a": 4.375,
+        "secondMoment": 23.625,
+        "secondBound": 153.125
+      },
+      {
+        "n": 8,
+        "m": 2,
+        "a": 2.9642857142857144,
+        "secondMoment": 11.535714285714285,
+        "secondBound": 70.29591836734694
+      }
+    ],
+    "searchMomentRows": [],
+    "searchOptimalityRows": [
+      {
+        "n": 5,
+        "m": 1,
+        "fraction": 0.1,
+        "exact": 0.826310503539913,
+        "fullQuery": 0.826310503539913,
+        "difference": 0
+      },
+      {
+        "n": 5,
+        "m": 1,
+        "fraction": 0.45,
+        "exact": 0.4469141611375705,
+        "fullQuery": 0.44691416113757043,
+        "difference": 5.551115123125783e-17
+      },
+      {
+        "n": 5,
+        "m": 1,
+        "fraction": 0.9,
+        "exact": 0.22837857210642634,
+        "fullQuery": 0.22837857210642631,
+        "difference": 2.7755575615628914e-17
+      },
+      {
+        "n": 5,
+        "m": 1,
+        "fraction": 1,
+        "exact": 0.2,
+        "fullQuery": 0.19999999999999998,
+        "difference": 2.7755575615628914e-17
+      },
+      {
+        "n": 5,
+        "m": 2,
+        "fraction": 0.1,
+        "exact": 0.9263784217500723,
+        "fullQuery": 0.9263784217500723,
+        "difference": 0
+      },
+      {
+        "n": 5,
+        "m": 2,
+        "fraction": 0.45,
+        "exact": 0.7151027567244848,
+        "fullQuery": 0.7151027567244848,
+        "difference": 0
+      }
+    ],
+    "searchProfileRows": [
+      {
+        "n": 5,
+        "m": 1,
+        "s": 0.0625,
+        "kDist": 0.06216015140677804,
+        "lower": 0.025335990626536492,
+        "gap": 0.03682416078024155
+      },
+      {
+        "n": 5,
+        "m": 1,
+        "s": 0.125,
+        "kDist": 0.12363665616920726,
+        "lower": -0.023656037493854032,
+        "gap": 0.1472926936630613
+      },
+      {
+        "n": 5,
+        "m": 1,
+        "s": 0.1875,
+        "kDist": 0.18442408589539241,
+        "lower": -0.14697608436117152,
+        "gap": 0.33140017025656393
+      },
+      {
+        "n": 5,
+        "m": 1,
+        "s": 0.25,
+        "kDist": 0.2445176919526787,
+        "lower": -0.3446241499754161,
+        "gap": 0.5891418419280948
+      },
+      {
+        "n": 5,
+        "m": 1,
+        "s": 0.3125,
+        "kDist": 0.30391342649082315,
+        "lower": -0.6166002343365876,
+        "gap": 0.9205136608274107
+      },
+      {
+        "n": 5,
+        "m": 1,
+        "s": 0.375,
+        "kDist": 0.36260796047249744,
+        "lower": -0.962904337444686,
+        "gap": 1.3255122979171834
+      }
+    ],
+    "phaseBoundaryRows": [
+      {
+        "n": 10,
+        "m": 9,
+        "epsilon": 0.1,
+        "k": 1,
+        "a": 1,
+        "zeroQuerySuccess": 0.9,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 1.107427646335318
+      },
+      {
+        "n": 10,
+        "m": 9,
+        "epsilon": 0.1,
+        "k": 1,
+        "a": 1,
+        "zeroQuerySuccess": 0.9,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 1.107427646335318
+      },
+      {
+        "n": 10,
+        "m": 9,
+        "epsilon": 0.25,
+        "k": 1,
+        "a": 1,
+        "zeroQuerySuccess": 0.9,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 3.023780572817244
+      },
+      {
+        "n": 10,
+        "m": 9,
+        "epsilon": 0.25,
+        "k": 1,
+        "a": 1,
+        "zeroQuerySuccess": 0.9,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 3.023780572817244
+      },
+      {
+        "n": 10,
+        "m": 9,
+        "epsilon": 0.5,
+        "k": 1,
+        "a": 1,
+        "zeroQuerySuccess": 0.9,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 7.285559926684386
+      },
+      {
+        "n": 10,
+        "m": 9,
+        "epsilon": 0.5,
+        "k": 1,
+        "a": 1,
+        "zeroQuerySuccess": 0.9,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 7.285559926684386
+      },
+      {
+        "n": 25,
+        "m": 24,
+        "epsilon": 0.1,
+        "k": 1,
+        "a": 1,
+        "zeroQuerySuccess": 0.96,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 6.921422789595739
+      },
+      {
+        "n": 25,
+        "m": 24,
+        "epsilon": 0.1,
+        "k": 2,
+        "a": 1,
+        "zeroQuerySuccess": 0.9216,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 6.921422789595739
+      },
+      {
+        "n": 25,
+        "m": 24,
+        "epsilon": 0.25,
+        "k": 1,
+        "a": 1,
+        "zeroQuerySuccess": 0.96,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 18.898628580107776
+      },
+      {
+        "n": 25,
+        "m": 24,
+        "epsilon": 0.25,
+        "k": 2,
+        "a": 1,
+        "zeroQuerySuccess": 0.9216,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 18.898628580107776
+      },
+      {
+        "n": 25,
+        "m": 24,
+        "epsilon": 0.5,
+        "k": 1,
+        "a": 1,
+        "zeroQuerySuccess": 0.96,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 45.534749541777416
+      },
+      {
+        "n": 25,
+        "m": 24,
+        "epsilon": 0.5,
+        "k": 2,
+        "a": 1,
+        "zeroQuerySuccess": 0.9216,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 45.534749541777416
+      },
+      {
+        "n": 50,
+        "m": 49,
+        "epsilon": 0.1,
+        "k": 1,
+        "a": 1,
+        "zeroQuerySuccess": 0.98,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 27.685691158382955
+      },
+      {
+        "n": 50,
+        "m": 49,
+        "epsilon": 0.1,
+        "k": 5,
+        "a": 1,
+        "zeroQuerySuccess": 0.9039207967999999,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 27.685691158382955
+      },
+      {
+        "n": 50,
+        "m": 49,
+        "epsilon": 0.25,
+        "k": 1,
+        "a": 1,
+        "zeroQuerySuccess": 0.98,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 75.5945143204311
+      },
+      {
+        "n": 50,
+        "m": 49,
+        "epsilon": 0.25,
+        "k": 5,
+        "a": 1,
+        "zeroQuerySuccess": 0.9039207967999999,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 75.5945143204311
+      },
+      {
+        "n": 50,
+        "m": 49,
+        "epsilon": 0.5,
+        "k": 1,
+        "a": 1,
+        "zeroQuerySuccess": 0.98,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 182.13899816710966
+      },
+      {
+        "n": 50,
+        "m": 49,
+        "epsilon": 0.5,
+        "k": 5,
+        "a": 1,
+        "zeroQuerySuccess": 0.9039207967999999,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 182.13899816710966
+      },
+      {
+        "n": 100,
+        "m": 99,
+        "epsilon": 0.1,
+        "k": 1,
+        "a": 1,
+        "zeroQuerySuccess": 0.99,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 110.74276463353182
+      },
+      {
+        "n": 100,
+        "m": 99,
+        "epsilon": 0.1,
+        "k": 10,
+        "a": 1,
+        "zeroQuerySuccess": 0.9043820750088044,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 110.74276463353182
+      },
+      {
+        "n": 100,
+        "m": 99,
+        "epsilon": 0.25,
+        "k": 1,
+        "a": 1,
+        "zeroQuerySuccess": 0.99,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 302.3780572817244
+      },
+      {
+        "n": 100,
+        "m": 99,
+        "epsilon": 0.25,
+        "k": 10,
+        "a": 1,
+        "zeroQuerySuccess": 0.9043820750088044,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 302.3780572817244
+      },
+      {
+        "n": 100,
+        "m": 99,
+        "epsilon": 0.5,
+        "k": 1,
+        "a": 1,
+        "zeroQuerySuccess": 0.99,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 728.5559926684386
+      },
+      {
+        "n": 100,
+        "m": 99,
+        "epsilon": 0.5,
+        "k": 10,
+        "a": 1,
+        "zeroQuerySuccess": 0.9043820750088044,
+        "exactR": 0,
+        "amortizedRatio": 0,
+        "threshold": 728.5559926684386
+      }
+    ],
+    "productProfileRows": []
+  }
+}

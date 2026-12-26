@@ -1,0 +1,15 @@
+{
+  "status": "ok",
+  "checks": 537,
+  "excludeCases": 121,
+  "tauChecks": 18,
+  "searchCases": 40,
+  "amplificationCases": 28,
+  "deltaTwoAtQuarter": 0.1339745962155614,
+  "notes": [
+    "Exclude_n: exact R is squeezed by profile lower and inverse-profile upper",
+    "Exclude_n: tau(eta)=t_n/(1-eta) verified at the boundary",
+    "Search_n: profile lower does not exceed Chebyshev or inverse-profile upper",
+    "Fixed-k amplification: delta_k=1-(1-epsilon)^(1/k) verified"
+  ]
+}

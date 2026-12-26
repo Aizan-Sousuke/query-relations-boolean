@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "checks": 295,
+  "phaseCases": 75,
+  "thresholdCases": 20,
+  "allocationCases": 80,
+  "maxPhaseScaledError": 1.5000017496306544,
+  "maxThresholdRatio": 0.07142857142857142,
+  "phaseSamples": [
+    {
+      "epsilon": 0.25,
+      "lambda": 0.14384103622589045,
+      "k": 1178,
+      "ratio": 0,
+      "limit": 0
+    },
+    {
+      "epsilon": 0.25,
+      "lambda": 0.2876820724517809,
+      "k": 2356,
+      "ratio": 0,
+      "limit": 0
+    },
+    {
+      "epsilon": 0.25,
+      "lambda": 0.43152310867767135,
+      "k": 3535,
+      "ratio": 0.3335219236209335,
+      "limit": 0.33333333333333337
+    },
+    {
+      "epsilon": 0.25,
+      "lambda": 0.8630462173553427,
+      "k": 7070,
+      "ratio": 0.6667609618104667,
+      "limit": 0.6666666666666667
+    },
+    {
+      "epsilon": 0.25,
+      "lambda": 2.301456579614247,
+      "k": 18853,
+      "ratio": 0.875033151222617,
+      "limit": 0.875
+    }
+  ],
+  "thresholdSamples": [
+    {
+      "epsilon": 0.05,
+      "n": 16384,
+      "m": 840,
+      "k": 841,
+      "delta": 0.00006098897765616229,
+      "oneOverN": 0.00006103515625,
+      "ratio": 0.0011890606420927466
+    },
+    {
+      "epsilon": 0.25,
+      "n": 16384,
+      "m": 4713,
+      "k": 4714,
+      "delta": 0.00006102530641050041,
+      "oneOverN": 0.00006103515625,
+      "ratio": 0.00021213406873143826
+    },
+    {
+      "epsilon": 0.8,
+      "n": 16384,
+      "m": 26368,
+      "k": 26369,
+      "delta": 0.00006103336483098687,
+      "oneOverN": 0.00006103515625,
+      "ratio": 0.00003792331904888316
+    }
+  ],
+  "notes": [
+    "Exclude_n: R_epsilon(f_n^k)/(k a(f_n)) -> max(0, 1-c_epsilon/lambda) for k=floor(lambda*n)",
+    "At k=floor(c_epsilon/t_n)+1, R_epsilon(f_n^k)=1 while k R_{delta_k}(f_n) grows linearly",
+    "Error-budget allocation upper bound equals the exact Exclude_n value on all checked cases"
+  ]
+}

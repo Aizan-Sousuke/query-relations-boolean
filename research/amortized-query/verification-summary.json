@@ -1,0 +1,137 @@
+{
+  "status": "ok",
+  "runs": [
+    {
+      "name": "boolean-audit",
+      "script": "../../paper/boolean_checks.mjs",
+      "args": [],
+      "exitCode": 0,
+      "elapsedMs": 604
+    },
+    {
+      "name": "logarithmic-penalty",
+      "script": "../../paper/check.mjs",
+      "args": [],
+      "exitCode": 0,
+      "elapsedMs": 1588
+    },
+    {
+      "name": "finite-batch-sharpness",
+      "script": "finite_batch_checks.mjs",
+      "args": [],
+      "exitCode": 0,
+      "elapsedMs": 161
+    },
+    {
+      "name": "growing-batches",
+      "script": "growing_batch_checks.mjs",
+      "args": [],
+      "exitCode": 0,
+      "elapsedMs": 44
+    },
+    {
+      "name": "fixed-finite-bounds",
+      "script": "amortized_query.mjs",
+      "args": [],
+      "exitCode": 0,
+      "elapsedMs": 1879
+    },
+    {
+      "name": "fixed-finite-small-state",
+      "script": "amortized_query.mjs",
+      "args": [
+        "--check-small"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 46
+    },
+    {
+      "name": "search-uniform-scaling",
+      "script": "uniform_scaling.mjs",
+      "args": [],
+      "exitCode": 0,
+      "elapsedMs": 51
+    },
+    {
+      "name": "multi-output-exclude",
+      "script": "exclude_counterexample.mjs",
+      "args": [],
+      "exitCode": 0,
+      "elapsedMs": 42
+    },
+    {
+      "name": "single-valued-gap",
+      "script": "single_valued_counterexample.mjs",
+      "args": [],
+      "exitCode": 0,
+      "elapsedMs": 44
+    },
+    {
+      "name": "total-boolean-pointer",
+      "script": "total_boolean_counterexample.mjs",
+      "args": [],
+      "exitCode": 0,
+      "elapsedMs": 48
+    },
+    {
+      "name": "general-profile-checks",
+      "script": "general_profile_checks.mjs",
+      "args": [],
+      "exitCode": 0,
+      "elapsedMs": 54
+    },
+    {
+      "name": "general-family-phase",
+      "script": "general_family_checks.mjs",
+      "args": [],
+      "exitCode": 0,
+      "elapsedMs": 44
+    },
+    {
+      "name": "positive-classes",
+      "script": "positive_class_checks.mjs",
+      "args": [],
+      "exitCode": 0,
+      "elapsedMs": 54
+    }
+  ],
+  "checks": {
+    "fixedFiniteSelectedRows": 24,
+    "fixedFiniteExactCases": 5,
+    "uniformSearchChecks": 180,
+    "excludeChecks": 592,
+    "singleValuedChecks": 18097,
+    "pointerBaseExamples": 8,
+    "pointerGoodDecisionChecks": 1020,
+    "pointerRandomMutatedInputs": 192,
+    "pointerGarbageRounds": 8,
+    "pointerMaxObservedGoodQueries": 21,
+    "pointerAnalyticalChecks": 4270,
+    "pointerBatchChecks": 32,
+    "generalProfileChecks": 537,
+    "generalProfileExcludeCases": 121,
+    "generalProfileTauChecks": 18,
+    "generalProfileSearchCases": 40,
+    "generalProfileAmplificationCases": 28,
+    "generalFamilyChecks": 295,
+    "generalFamilyPhaseCases": 75,
+    "generalFamilyThresholdCases": 20,
+    "generalFamilyAllocationCases": 80,
+    "positiveClassChecks": 3936,
+    "positiveClassSearchCertified": 42,
+    "positiveClassPhaseBoundary": 24,
+    "positiveClassProductProfile": 252,
+    "positiveClassProductCertified": 13
+  },
+  "outputs": [
+    "results.json",
+    "uniform_results.json",
+    "exclude_results.json",
+    "single_valued_results.json",
+    "total_boolean_results.json",
+    "general_profile_results.json",
+    "general_family_results.json",
+    "positive_class_results.json",
+    "verification-summary.json"
+  ]
+}

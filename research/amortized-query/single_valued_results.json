@@ -1,0 +1,46 @@
+{
+  "gapFunction": "g_n(S)=1 iff |S|>=n/2, on |S|=0 or |S|>=n/2",
+  "checks": 18097,
+  "rows": [
+    {
+      "n": 16,
+      "k": 16,
+      "epsilon": 0.1,
+      "queryUpperPerBlock": 8,
+      "zeroErrorA": 9,
+      "batchRatioUpper": 0.888889
+    },
+    {
+      "n": 64,
+      "k": 64,
+      "epsilon": 0.1,
+      "queryUpperPerBlock": 10,
+      "zeroErrorA": 33,
+      "batchRatioUpper": 0.30303
+    },
+    {
+      "n": 256,
+      "k": 256,
+      "epsilon": 0.1,
+      "queryUpperPerBlock": 12,
+      "zeroErrorA": 129,
+      "batchRatioUpper": 0.093023
+    },
+    {
+      "n": 1024,
+      "k": 1024,
+      "epsilon": 0.1,
+      "queryUpperPerBlock": 14,
+      "zeroErrorA": 513,
+      "batchRatioUpper": 0.02729
+    },
+    {
+      "n": 4096,
+      "k": 4096,
+      "epsilon": 0.1,
+      "queryUpperPerBlock": 16,
+      "zeroErrorA": 2049,
+      "batchRatioUpper": 0.007809
+    }
+  ]
+}
