@@ -1,19 +1,19 @@
-# 任意查询任务的一般直和：通用剖面定理与单值反例
+# General Direct Sum for Arbitrary Query Tasks: A Generic Profile Theorem and Single-Valued Counterexamples
 
-日期：2026-12-23。承接 `report.md` 与 `uniform-direct-sum.md`。本文回答“任意函数族到底怎么办”。核心结论是：对任意多输出查询任务，只依赖 `a(f)` 与 `D(f)` 的统一摊销界是假的；进一步，即使限制为无承诺、定义在整个布尔立方体上的 total Boolean single-valued function，统一强直和仍为假（第 5 节）；但对所有任务，存在一个精确的一维通用剖面 `K_f(t)`，剖面给出一般下界。
+Date: 2026-12-23. Building on `report.md` and `uniform-direct-sum.md`. This paper answers "what should be done for an arbitrary function family after all". The core conclusion is: for arbitrary multi-output query tasks, a uniform amortized bound depending only on `a(f)` and `D(f)` is false; moreover, even when restricted to promise-free total Boolean single-valued functions defined on the entire Boolean cube, uniform strong direct sum is still false (Section 5); but for all tasks there exists an exact one-dimensional generic profile `K_f(t)`, and the profile gives a general lower bound.
 
-## 1. 结论摘要
+## 1. Summary of Conclusions
 
-1. 对一般的多输出关系/任务，即使 `a(f)=1`、`D(f)=1`，仍可出现 `R_epsilon(f^k)=0` 而 `ka(f)=k`；取 `k=n` 时 `R_epsilon(f^n)/n` 收敛到 `max{0, 1+ln(1-epsilon)}<1`。因此任何只依赖 `a,D` 的统一 `R/k -> a` 或 `ka-O(D sqrt(k))` 型界都不存在。
-2. 单值布尔函数也不够：密度间隙函数 `Gap_n` 满足 `a=D=n/2+1`，但 `R_epsilon(Gap_n^n)=O_epsilon(n log n)`，所以 `R/(n a)->0`。更强地，无承诺全立方体上的平衡指针函数 `G_{n,n}` 有 `a=Ω(n²)`、`R_{1/4}=Õ(n)`，放大后同样得 `R/(n a)->0`。两者都见第 5 节。
-3. 对所有有限任务 `f`，定义单块**最大最小加权剖面**
+1. For general multi-output relations/tasks, even with `a(f)=1` and `D(f)=1`, it is still possible that `R_epsilon(f^k)=0` while `ka(f)=k`; taking `k=n`, `R_epsilon(f^n)/n` converges to `max{0, 1+ln(1-epsilon)}<1`. Therefore no uniform `R/k -> a` or `ka-O(D sqrt(k))`-type bound depending only on `a,D` exists.
+2. Single-valued Boolean functions are also insufficient: the density-gap function `Gap_n` satisfies `a=D=n/2+1`, but `R_epsilon(Gap_n^n)=O_epsilon(n log n)`, so `R/(n a)->0`. More strongly, the balanced pointer function `G_{n,n}` on the promise-free full cube has `a=Ω(n²)` and `R_{1/4}=Õ(n)`, and after amplification likewise gives `R/(n a)->0`. Both appear in Section 5.
+3. For every finite task `f`, define the single-block **max-min weighted profile**
    \[
-   V_f(t)=\max_{\text{随机算法 }p}\ \min_x
-   \mathbb E_{T\sim p}\bigl[e^{-tQ_T(x)}\mathbf 1\{T(x)\text{ 合法}\}\bigr],
+   V_f(t)=\max_{\text{randomized algorithm }p}\ \min_x
+   \mathbb E_{T\sim p}\bigl[e^{-tQ_T(x)}\mathbf 1\{T(x)\text{ valid}\}\bigr],
    \qquad K_f(t)=-\ln V_f(t).
    \tag{1}
    \]
-   则有精确通用的下界
+   Then there is an exact general lower bound
    \[
    R_\epsilon(f^k)\ \ge\
    \max\left\{0,\left\lceil
@@ -22,47 +22,47 @@
    \qquad c_\epsilon=-\ln(1-\epsilon).
    \tag{2}
    \]
-   这是所有权重/乘积分佈证明所能给出的最强下界：它等价于对所有输入分布 `mu` 取下确界，而不是猜一个满支撑分布。
-4. 固定 `f` 时 `K_f(t)=a(f)t+O(t^2)`（`t downarrow 0`），式 (2) 立即重证固定有限任务的极限 `R_epsilon(f^k)/k -> a(f)`。
-5. 增长规模时的真正参数不是 `a,D` 两个数，而是整个剖面 `K_f(t)`（尤其其在 `t ~ 1/sqrt(k)` 附近的平台与曲率）。`Search_n` 的剖面无小 `t` 平台，故得到上一文的均匀界；`Exclude_n` 在 `t~1/n` 出现常数级平台，`Gap_n` 在 `t=1/n` 已把 `K/t` 压到 `O(log n)`，二者都破坏了统一估计。
+   This is the strongest lower bound achievable by all weight/product-distribution proofs: it is equivalent to taking the infimum over all input distributions `mu`, rather than guessing a full-support distribution.
+4. For fixed `f`, `K_f(t)=a(f)t+O(t^2)` (`t downarrow 0`), and (2) immediately reproves the fixed finite-task limit `R_epsilon(f^k)/k -> a(f)`.
+5. For growing scale, the real parameters are not the two numbers `a,D` but the entire profile `K_f(t)` (especially its plateau and curvature near `t ~ 1/sqrt(k)`). The profile of `Search_n` has no small-`t` plateau, giving the uniform bound of the previous paper; `Exclude_n` develops a constant-order plateau at `t~1/n`, and `Gap_n` at `t=1/n` already pushes `K/t` down to `O(log n)`; both destroy uniform estimates.
 
-## 2. 反例：仅靠 `a(f)` 与 `D(f)` 的统一界不可能
+## 2. Counterexample: Uniform Bounds Based Only on `a(f)` and `D(f)` Are Impossible
 
-### 2.1 任务 `Exclude_n`
+### 2.1 The task `Exclude_n`
 
-输入域是 `n` 个单位向量
+The input domain consists of `n` unit vectors
 
 \[
 \mathcal X_n=\{e_1,\ldots,e_n\},
 \]
 
-查询第 `j` 位可知是否 `x=e_j`。输出集合为 `[n]`，合法关系为
+Querying the `j`-th bit tells whether `x=e_j`. The output set is `[n]`, and the valid relation is
 
 \[
 f_n(e_i)=[n]\setminus\{i\}.
 \]
 
-即给定「被排除的编号 `i`」，输出任意一个**不等于 `i`** 的编号。这是多输出关系；若只允许单值函数，`f_n` 不是函数。
+That is, given "the excluded index `i`", output any index **not equal to `i`**. This is a multi-output relation; if only single-valued functions are allowed, `f_n` is not a function.
 
-### 2.2 单块复杂度
+### 2.2 Single-block complexity
 
-问任意一个坐标 `j`：
+Query any coordinate `j`:
 
-- 若回答 `0`，则 `i≠j`，输出 `j` 合法；
-- 若回答 `1`，则 `i=j`，输出任意 `j'≠j` 合法。
+- If the answer is `0`, then `i≠j`, and outputting `j` is valid;
+- If the answer is `1`, then `i=j`, and outputting any `j'≠j` is valid.
 
-所以一次查询即可零错误求解，且零次查询不能求解（所有合法集的交集为空）。因此
+Thus one query solves it with zero error, and zero queries cannot solve it (the intersection of all valid sets is empty). Therefore
 
 \[
 a(f_n)=D(f_n)=1.
 \tag{3}
 \]
 
-然而零查询随机猜一个输出 `j`，对任意固定输入 `e_i`，命中合法输出的概率是 `1-1/n`。这使误差模型的成本出现一个随 `n` 变化的平台。
+However, guessing an output `j` uniformly at random with zero queries hits a valid output with probability `1-1/n` on any fixed input `e_i`. This makes the cost of the error model develop a plateau that varies with `n`.
 
-### 2.3 批量精确值
+### 2.3 Exact batch value
 
-记
+Write
 
 \[
 t_n=-\ln\left(1-\frac1n\right)>0,
@@ -71,7 +71,7 @@ m_{n,\epsilon}=\left\lfloor\frac{c_\epsilon}{t_n}\right\rfloor.
 \tag{4}
 \]
 
-则对任意 `k≥1`、`0<epsilon<1`，
+Then for every `k≥1` and `0<epsilon<1`,
 
 \[
 \boxed{
@@ -80,7 +80,7 @@ R_\epsilon(f_n^k)=\max\{0,\ k-m_{n,\epsilon}\}.
 \tag{5}
 \]
 
-**上界。** 若 `m_{n,epsilon}≥k`，对所有 `k` 块零查询、独立均匀猜输出；每块成功概率 `1-1/n`，整组成功率
+**Upper bound.** If `m_{n,epsilon}≥k`, use zero queries on all `k` blocks and guess the output independently and uniformly; each block succeeds with probability `1-1/n`, so the whole batch succeeds with probability
 
 \[
 \left(1-\frac1n\right)^k
@@ -89,48 +89,48 @@ R_\epsilon(f_n^k)=\max\{0,\ k-m_{n,\epsilon}\}.
 \ge 1-\epsilon.
 \]
 
-若 `m<k`，对其中 `k-m` 块各做一次查询（必对），剩下 `m` 块均匀猜；总预算 `k-m`，成功率至少 `(1-1/n)^m≥1-epsilon`。
+If `m<k`, perform one query on each of `k-m` blocks (always correct), and guess uniformly on the remaining `m` blocks; the total budget is `k-m`, and the success probability is at least `(1-1/n)^m≥1-epsilon`.
 
-**下界。** 令每块输入独立均匀取自 `[n]`。考虑任意确定性批量树，查询总数为 `B`。至少有 `k-B` 个块完全未被查询。条件在其余块与随机币后，对每个未查询块的私有输入仍均匀，且输出与之独立，故该块猜中的概率至多 `1-1/n`。各块输入独立，整组成功率至多
+**Lower bound.** Let each block's input be drawn independently and uniformly from `[n]`. Consider any deterministic batch tree, with total query count `B`. At least `k-B` blocks are not queried at all. Conditioning on the remaining blocks and the random coins, the private input of every unqueried block is still uniform and its output is independent of it, so that block is guessed correctly with probability at most `1-1/n`. The block inputs are independent, so the whole batch succeeds with probability at most
 
 \[
 \left(1-\frac1n\right)^{k-B}.
 \]
 
-若 `B<k-m`，则 `k-B≥m+1`，由 `m=floor(c_epsilon/t_n)` 的定义，
+If `B<k-m`, then `k-B≥m+1`, and by the definition of `m=floor(c_epsilon/t_n)`,
 
 \[
 \left(1-\frac1n\right)^{m+1}=e^{-(m+1)t_n}<e^{-c_\epsilon}=1-\epsilon,
 \]
 
-与 `epsilon`-错误保证矛盾。故任何公开随机算法的硬预算至少 `k-m`。取平均（Yao）即得下界。上下界合并即式 (5)。
+contradicting the `epsilon`-error guarantee. Hence any public-randomness algorithm has hard budget at least `k-m`. Averaging (Yao) yields the lower bound. Combining the upper and lower bounds gives (5).
 
-### 2.4 直接推论
+### 2.4 Direct corollaries
 
-取 `0<epsilon<1`，`c_epsilon=-ln(1-epsilon)`，则 `t_n ~ 1/n`，`m_{n,epsilon} ~ c_epsilon n`。
+Take `0<epsilon<1`, `c_epsilon=-ln(1-epsilon)`; then `t_n ~ 1/n` and `m_{n,epsilon} ~ c_epsilon n`.
 
-- 若 `k=o(n)`，则 `m≥k`，于是 `R_epsilon(f_n^k)=0`，而 `k a(f_n)=k`。任何统一形如 `R≥ka-O(D sqrt(k))` 的界在 `D=1,a=1` 时都会失败。
-- 取 `k=n`，则
+- If `k=o(n)`, then `m≥k`, so `R_epsilon(f_n^k)=0`, while `k a(f_n)=k`. Any bound uniformly of the form `R≥ka-O(D sqrt(k))` fails at `D=1,a=1`.
+- Taking `k=n`,
   \[
   \frac{R_\epsilon(f_n^n)}n\longrightarrow
   \max\{0,1-c_\epsilon\}
   =\max\{0,1+\ln(1-\epsilon)\}<1=a(f_n).
   \tag{6}
   \]
-  所以对任意增长任务族，`R_epsilon(f_n^k)/k -> a(f_n)` 并非自动成立。
-- 取 `k=n²` 时相对误差为 `O(1/n)=O(1/sqrt(k))`。误差收敛尺度由剖面平台位置决定。
+  Therefore, for an arbitrary growing task family, `R_epsilon(f_n^k)/k -> a(f_n)` does not hold automatically.
+- Taking `k=n²`, the relative error is `O(1/n)=O(1/sqrt(k))`. The error-convergence scale is determined by the location of the profile plateau.
 
-这否定了上一文 `uniform-direct-sum.md` 第 5 节把「恒定 `t_epsilon` 加权证书」和 `ka-O(D sqrt(k))` 当作对所有任务等价的推测；两者都只对受限任务类成立。单值函数也不能避开这类反例，见第 5 节。
+This refutes the speculation in Section 5 of the previous paper `uniform-direct-sum.md` that "a constant `t_epsilon` weighted certificate" and `ka-O(D sqrt(k))` are equivalent for all tasks; both hold only for restricted task classes. Single-valued functions cannot avoid such counterexamples either; see Section 5.
 
-## 3. 通用剖面 `V_f(t)`：任意任务的精确归约
+## 3. The Generic Profile `V_f(t)`: An Exact Reduction for Arbitrary Tasks
 
-设 `mathcal T` 是所有深度不超过输入长度的确定性决策树（去重后有限）。对 `t>0`、树 `T`、输入 `x`，令
+Let `mathcal T` be the set of all deterministic decision trees of depth at most the input length (finite after removing duplicates). For `t>0`, tree `T`, input `x`, let
 
 \[
-w_T(x)=e^{-tQ_T(x)}\mathbf 1\{T(x)\text{ 合法}\}.
+w_T(x)=e^{-tQ_T(x)}\mathbf 1\{T(x)\text{ valid}\}.
 \]
 
-定义
+Define
 
 \[
 V_f(t)=\max_{p\in\Delta(\mathcal T)}\min_{x\in\mathcal X}
@@ -139,7 +139,7 @@ V_f(t)=\max_{p\in\Delta(\mathcal T)}\min_{x\in\mathcal X}
 \tag{7}
 \]
 
-有限零和极小极大定理给出
+Finite zero-sum minimax gives
 
 \[
 V_f(t)
@@ -149,11 +149,11 @@ V_f(t)
 \tag{8}
 \]
 
-也就是说，`V_f(t)` 正是所有输入分布下最优权重值的下确界；之前所有找 `mu` 的工作，最终都只是在逼近这个数。
+That is, `V_f(t)` is precisely the infimum of the optimal weight value over all input distributions; all earlier work searching for `mu` was ultimately just approximating this number.
 
-### 3.1 通用下界定理
+### 3.1 Generic lower-bound theorem
 
-**定理 1.** 对任意有限查询任务 `f`、任意 `k≥1`、`0<epsilon<1`，有
+**Theorem 1.** For any finite query task `f`, any `k≥1`, and any `0<epsilon<1`, we have
 
 \[
 R_\epsilon(f^k)\ \ge\
@@ -164,20 +164,20 @@ R_\epsilon(f^k)\ \ge\
 \tag{9}
 \]
 
-**证明。** 对任意 `mu`，权重乘积引理与批量算法给出 `e^{-tB}(1-epsilon)≤W_mu(t)^k`。对所有 `mu` 取下确界，再利用 (8) 的 `min_mu W_mu(t)=V_f(t)`，得到 `e^{-tB}(1-epsilon)≤V_f(t)^k`，故
+**Proof.** For any `mu`, the weight product lemma and the batch algorithm give `e^{-tB}(1-epsilon)≤W_mu(t)^k`. Taking the infimum over all `mu` and using `min_mu W_mu(t)=V_f(t)` from (8), we get `e^{-tB}(1-epsilon)≤V_f(t)^k`, hence
 
 \[
 B\ge \frac{-k\ln V_f(t)-c_\epsilon}{t}
 =\frac{kK_f(t)-c_\epsilon}{t}.
 \]
 
-对 `t>0` 取最大即得。证毕。
+Taking the maximum over `t>0` proves the claim. QED.
 
-这个下界不需要满支撑扰动，不需要选择 `mu`，而且对多输出关系同样成立；由极小极大，它囊括了所有只以 `W_mu(t)^k` 为唯一上界的乘积分布权重证明的极限能力。
+This lower bound needs neither full-support perturbation nor a choice of `mu`, and it also holds for multi-output relations; by minimax, it captures the ultimate power of every product-distribution weight proof whose only upper bound is `W_mu(t)^k`.
 
-### 3.2 通用上界
- B(f) 为去重后可用的统一深度上界，可取输入位置数，区别于最小确定性最坏深度 D(f)。
-对任意任务，取达到 `a(f)` 的零错误策略并独立重复 `k` 次，再由 Chebyshev：
+### 3.2 Generic upper bound
+ B(f) is a uniform depth upper bound available after removing duplicate queries, which may be taken to be the number of input positions; it is distinct from the minimum deterministic worst-case depth D(f).
+For an arbitrary task, take a zero-error strategy attaining `a(f)` and repeat it independently `k` times, then apply Chebyshev:
 
 \[
 R_\epsilon(f^k)\ \le\
@@ -185,7 +185,7 @@ R_\epsilon(f^k)\ \le\
 \tag{10}
 \]
 
-因此任意任务的批量复杂度被夹在式 (9) 与 (10) 之间：
+Thus the batch complexity of an arbitrary task is sandwiched between (9) and (10):
 
 \[
 \max\left\{0,\left\lceil\max_{t>0}\frac{kK_f(t)-c_\epsilon}{t}\right\rceil\right\}
@@ -194,9 +194,9 @@ R_\epsilon(f^k)\ \le\
 \tag{11}
 \]
 
-### 3.3 固定任务的极限由剖面在 0 处的斜率给出
+### 3.3 For a fixed task, the limit is given by the slope of the profile at 0
 
-固定 f 时，按坏树质量分情形估计，见 positive-classes.md 引理 1，结合 Jensen 下界得到
+For fixed f, estimate by cases according to bad-tree mass, see positive-classes.md Lemma 1, and combine with the Jensen lower bound to obtain
 
 \[
 V_f(t)=1-a(f)t+O(t^2),
@@ -205,18 +205,18 @@ K_f(t)=a(f)t+O(t^2).
 \tag{12}
 \]
 
-代入 (9) 并取 `t downarrow 0` 就重现固定有限任务的极限。增长规模时，不能对无限族取统一的 `O(t^2)`；真正的困难就是控制 `K_f(t)` 在 `t∼1/sqrt(k)` 附近的行为。
+Substituting into (9) and letting `t downarrow 0` recovers the fixed finite-task limit. At growing scale, one cannot take a uniform `O(t^2)` for an infinite family; the real difficulty is controlling the behavior of `K_f(t)` near `t∼1/sqrt(k)`.
 
-## 4. 用剖面解释反例与 `Search_n`
+## 4. Explaining Counterexamples and `Search_n` via the Profile
 
-### 4.1 `Exclude_n` 的剖面出现平台
+### 4.1 The profile of `Exclude_n` has a plateau
 
-对任意随机算法，在 `Exclude_n` 上：
+For any randomized algorithm on `Exclude_n`:
 
-- 根处不查询的树，在某个输入上必有至少 `1/n` 的失败质量，故最坏输入加权值至多 `1-1/n`；
-- 根处查询的树，对每个输入都付出至少一次查询，加权值至多 `e^{-t}`。
+- A tree that does not query at the root must have failure mass at least `1/n` on some input, so its worst-input weighted value is at most `1-1/n`;
+- A tree that queries at the root pays at least one query on every input, so its weighted value is at most `e^{-t}`.
 
-于是
+Thus
 
 \[
 V_{f_n}(t)=\max\left\{e^{-t},\,1-\frac1n\right\},
@@ -226,7 +226,7 @@ K_{f_n}(t)=\min\left\{t,\,t_n\right\},
 \tag{13}
 \]
 
-把 (13) 代入 (9)：
+Substituting (13) into (9):
 
 \[
 R_\epsilon(f_n^k)\ge
@@ -235,28 +235,28 @@ R_\epsilon(f_n^k)\ge
 =\max\left\{0,k-\frac{c_\epsilon}{t_n}\right\}.
 \]
 
-取整后正好给出式 (5)，说明通用剖面界在这个反例上是精确的。平台位置 `t_n~1/n` 导致只有 `k>c_epsilon/t_n~c_epsilon n` 时下界才为正；`k=o(n)` 时它只能给出负下界，而真实复杂度确实是 0。
+Rounding exactly yields (5), showing that the generic profile bound is tight on this counterexample. The plateau location `t_n~1/n` means the lower bound is positive only when `k>c_epsilon/t_n~c_epsilon n`; when `k=o(n)`, it can only give a negative lower bound, while the true complexity is indeed 0.
 
-### 4.2 `Search_n` 没有小 `t` 平台
+### 4.2 `Search_n` has no small-`t` plateau
 
-对 `Search_n`，均匀单元素分布的最优权重函数 `W_n(t)` 对所有 `t` 都是最坏分布，故 `V_n(t)=W_n(t)`。在 `t≤ln 2` 区间由完整查询树给出，展开为
+For `Search_n`, the optimal weight function `W_n(t)` of the uniform singleton distribution is the worst-case distribution for every `t`, so `V_n(t)=W_n(t)`. On the interval `t≤ln 2`, it is given by the full query tree and expands as
 
 \[
 K_n(t)=a_n t-\frac{\sigma_n^2}{2}t^2+O(n^3t^3),
 \]
 
-没有提前封顶，因而得到上一文的均匀界。
+There is no early cap, which yields the uniform bound of the previous paper.
 
-### 4.3 一般任务的统一模板
+### 4.3 A unified template for general tasks
 
-若对某个任务族能找到 `t_0>0`、`gamma>0` 使
+If for some task family one can find `t_0>0` and `gamma>0` such that
 
 \[
 K_f(t)\ge a(f)t-\gamma t^2,\qquad 0<t\le t_0,
 \tag{14}
 \]
 
-则由 (9) 取 `t_k=min(t_0,sqrt(c_epsilon/(k gamma)))`：
+then by (9), taking `t_k=min(t_0,sqrt(c_epsilon/(k gamma)))`:
 
 \[
 \frac{R_\epsilon(f^k)}k\ \ge\
@@ -267,14 +267,14 @@ a(f)-\gamma t_0^2-c_\epsilon/(k t_0),&k<c_\epsilon/(\gamma t_0^2).
 \tag{15}
 \]
 
-因此对任意任务的处理流程只有两步：
+Therefore the procedure for any task has only two steps:
 
-1. 估计单块加权极小极大剖面 `K_f(t)`（或直接给出它在相关 `t` 区间的下界）；
-2. 与通用上界 (10) 比较。
+1. Estimate the single-block weighted minimax profile `K_f(t)` (or directly give its lower bound on the relevant `t` interval);
+2. Compare with the generic upper bound (10).
 
-任务间的差异完全体现在 `K_f(t)` 的小 `t` 平台 `t_0` 与曲率 `gamma`。
+The differences among tasks are fully reflected in the small-`t` plateau `t_0` and curvature `gamma` of `K_f(t)`.
 
-若 B(f_n)/√k_n→0，由 (9)、(10) 得到如下充分条件
+If B(f_n)/√k_n→0, then from (9) and (10) we obtain the following sufficient condition
 \[
 \max_{t>0}\left\{\frac{K_{f_n}(t)}t-\frac{c_\epsilon}{k_n t}\right\}_+
 -a(f_n)\longrightarrow0
@@ -282,14 +282,14 @@ a(f)-\gamma t_0^2-c_\epsilon/(k t_0),&k<c_\epsilon/(\gamma t_0^2).
 \frac{R_\epsilon(f_n^{k_n})}{k_n}-a(f_n)\longrightarrow0.
 \tag{16}
 \]
-正部表示与零取大。此处未证明绝对误差的逆向。当 k→∞ 且 a>0 时，真实相对直和、单份最坏期望成本 b(1/k)/a→1、剖面下界相对收敛和所有 0<η<1 的 kaτ(η)→∞ 四者等价。固定 k 的逆向推论不成立。见 [增长批量定理](growing-batches.md)。
+The positive-part notation means taking the maximum with zero. The converse for absolute error is not proved here. When k→∞ and a>0, the following four statements are equivalent: the actual relative direct sum, the single-copy worst-case expected-cost ratio b(1/k)/a→1, relative convergence of the profile lower bound, and kaτ(η)→∞ for every 0<η<1. The converse implication for fixed k does not hold. See [Growing-Batch Theorem](growing-batches.md).
 
-## 5. 单值布尔函数反例：从密度间隙到无承诺 total Boolean
+## 5. Single-Valued Boolean Function Counterexamples: From Density Gap to Promise-Free Total Boolean
 
-前一节的 `Exclude_n` 是多输出。即使限制为输出唯一的单值布尔函数，统一强直和仍为假。取偶数 `n≥4`、`r=n/2`，令
+The `Exclude_n` of the previous section is multi-output. Even when restricted to single-valued Boolean functions with unique output, uniform strong direct sum remains false. Take even `n≥4`, `r=n/2`, and let
 
 \[
-\mathcal X_n=\{S\subseteq[n]: |S|=0\ \text{或}\ |S|\ge r\},
+\mathcal X_n=\{S\subseteq[n]: |S|=0\ \text{or}\ |S|\ge r\},
 \qquad
 g_n(S)=
 \begin{cases}
@@ -298,22 +298,22 @@ g_n(S)=
 \end{cases}
 \]
 
-查询是成员查询“`j∈S` 吗？”。`g_n` 在有限输入集 `X_n` 上处处定义、输出唯一，是单值布尔函数。
+Queries are membership queries, "is `j∈S`?". `g_n` is everywhere defined on the finite input set `X_n`, has a unique output, and is a single-valued Boolean function.
 
-在空输入上，任何零错误树若只查至多 `r-1` 位，还剩至少 `r+1` 位未查，可从中取 `r` 位构成非空合法集合，与空集产生同一全零记录。因此每条零错误路径至少查 `r+1` 位。固定查询 `r+1` 位则足够：非空合法集合不可能避开这 `r+1` 位。故
+On the empty input, any zero-error tree that queries at most `r-1` bits leaves at least `r+1` bits unqueried; one can select `r` of them to form a nonempty valid set that produces the same all-zero transcript as the empty set. Hence every zero-error path queries at least `r+1` bits. Querying a fixed set of `r+1` bits is sufficient: no nonempty valid set can avoid these `r+1` bits. Therefore
 
 \[
 a(g_n)=D(g_n)=r+1=\frac n2+1.
 \]
 
-对批量 `k`，每块均匀有放回采样 `q` 位，采到 `1` 就输出 `1`，否则输出 `0`。非空块满足 `|S|≥r`，漏检率至多 `2^{-q}`。取 `q=ceil(log_2(k/epsilon))`，并集界给出
+For a batch `k`, each block samples `q` bits uniformly with replacement: output `1` if a `1` is seen, otherwise `0`. A nonempty block satisfies `|S|≥r`, so its miss probability is at most `2^{-q}`. Taking `q=ceil(log_2(k/epsilon))` and applying a union bound gives
 
 \[
 R_\epsilon(g_n^k)\le
 k\min\left\{r+1,\left\lceil\log_2\frac{k}{\epsilon}\right\rceil\right\}.
 \]
 
-取 `k=n`：
+Taking `k=n`:
 
 \[
 \frac{R_\epsilon(g_n^n)}{n\,a(g_n)}
@@ -322,7 +322,7 @@ k\min\left\{r+1,\left\lceil\log_2\frac{k}{\epsilon}\right\rceil\right\}.
 \longrightarrow0.
 \]
 
-因此单值布尔函数上的 `R/k -> a` 均匀极限与 `R≥ka-O(D sqrt(k))` 型界同样为假。其剖面由 `q` 次采样得到
+Therefore, the uniform limit `R/k -> a` on single-valued Boolean functions and `R≥ka-O(D sqrt(k))`-type bounds are likewise false. Its profile follows from `q` samples:
 
 \[
 K_{g_n}(t)\le qt-\ln(1-2^{-q}),
@@ -330,13 +330,13 @@ K_{g_n}(t)\le qt-\ln(1-2^{-q}),
 \frac{K_{g_n}(1/n)}{1/n}=O_\epsilon(\log n)\ll a(g_n).
 \]
 
-固定 `n` 后，`q=O(log k)` 最终超过 `r+1`，上界回到 `R/k≤r+1`，所以这不违背固定有限任务的极限；转折批量约为 `2^{r+1}`，而反例取的是 `k=n`。
+After fixing `n`, `q=O(log k)` eventually exceeds `r+1`, and the upper bound returns to `R/k≤r+1`, so this does not violate the fixed finite-task limit; the transition batch size is about `2^{r+1}`, whereas the counterexample takes `k=n`.
 
-这里 `X_n` 是任意有限输入集，符合 `report.md` 的模型；`Gap_n` 本身尚未覆盖整个立方体。该强化要求可由下述平衡指针函数覆盖。
+Here `X_n` is an arbitrary finite input set, matching the model of `report.md`; `Gap_n` itself does not yet cover the entire cube. This strengthening requirement can be met by the balanced pointer function below.
 
-### 5.1 无承诺 total Boolean 版本
+### 5.1 Promise-free total Boolean version
 
-取 GPW 型平衡指针函数 `G_{n,n}`：输入为整个立方体上的指针对齐格子编码，不需要任何 promise。单块满足
+Take the GPW-type balanced pointer function `G_{n,n}`: the input is a pointer-aligned cell encoding on the entire cube, requiring no promise. The single-block quantities satisfy
 
 \[
 a(G_{n,n})=\Omega(n^2),\qquad
@@ -344,14 +344,14 @@ R_{1/4}(G_{n,n})=\widetilde O(n),\qquad
 D(G_{n,n})=O(n^2\log n).
 \]
 
-把单块 `\widetilde O(n)` 次查询的单边错误算法独立重复 `O(\log(k/\epsilon))` 次，并对 `k` 块取并集界，得
+Repeat the one-sided-error algorithm using `\widetilde O(n)` queries per block independently `O(\log(k/\epsilon))` times, and apply a union bound over the `k` blocks, obtaining
 
 \[
 R_\epsilon(G_{n,n}^k)=
 \widetilde O_\epsilon\!\left(kn\log\frac{k}{\epsilon}\right).
 \]
 
-取 `k=n` 后，
+Taking `k=n`,
 
 \[
 R_\epsilon(G_{n,n}^n)=\widetilde O_\epsilon(n^2),
@@ -359,26 +359,26 @@ R_\epsilon(G_{n,n}^n)=\widetilde O_\epsilon(n^2),
 n\,a(G_{n,n})=\Omega(n^3),
 \]
 
-故 `R_\epsilon(G_{n,n}^n)/(n\,a(G_{n,n}))->0`，且 `D(G_{n,n})\sqrt n=O(n^{2.5}\log n)` 远小于 `n a`，加性 `O(D\sqrt k)` 界也失败。完整定义与证明见 `total-boolean-counterexample.md`。
+Hence `R_\epsilon(G_{n,n}^n)/(n\,a(G_{n,n}))->0`, and `D(G_{n,n})\sqrt n=O(n^{2.5}\log n)` is far smaller than `n a`, so the additive `O(D\sqrt k)` bound also fails. See `total-boolean-counterexample.md` for the complete definition and proof.
 
-## 6. 最终状态表
+## 6. Final Status Table
 
-| 对象 | 结论 |
+| Object | Conclusion |
 |---|---|
-| 固定有限任务（函数或关系） | 已解决：`lim_{k→∞}R_epsilon(f^k)/k=a(f)` |
-| 多输出任务族 | 仅靠 `a,D` 的均匀强极限/加性界为假；式 (5) 给出 `a=D=1` 的反例 |
-| 任意有限任务 | 已有精确通用归约 (11)；`K_{f^k}=kK_f`，相对收敛的下界当且仅当线性化半径满足 `k a tau_f(eta)->infinity`（见 `general-case.md`） |
-| `Search_n` 全族 | 已证均匀 `a_n(1±O_epsilon(k^{-1/2}))`，无 `n,k` 耦合门槛 |
-| 单值布尔函数族 | 统一强形式为假；promise 版本 `Gap_n` 有 `a=D=n/2+1`、`R=O(n log n)` |
-| 无承诺 total Boolean 族 | 统一强形式也为假；指针函数 `G_{n,n}` 有 `a=Ω(n²)`、`R_{1/4}=Õ(n)`，放大后 `R_ε(G^n)=Õ(n²)=o(n a)` |
+| Fixed finite task (function or relation) | Solved: `lim_{k→∞}R_epsilon(f^k)/k=a(f)` |
+| Multi-output task family | Uniform strong limit/additive bounds based only on `a,D` are false; (5) gives a counterexample with `a=D=1` |
+| Arbitrary finite task | Exact generic reduction (11) is available; `K_{f^k}=kK_f`, and a lower bound for relative convergence exists iff the linearization radius satisfies `k a tau_f(eta)->infinity` (see `general-case.md`) |
+| Entire `Search_n` family | Uniform `a_n(1±O_epsilon(k^{-1/2}))` proved, with no `n,k` coupling threshold |
+| Single-valued Boolean function family | Uniform strong form is false; the promise version `Gap_n` has `a=D=n/2+1`, `R=O(n log n)` |
+| Promise-free total Boolean family | Uniform strong form is also false; the pointer function `G_{n,n}` has `a=Ω(n²)`, `R_{1/4}=Õ(n)`, and after amplification `R_ε(G^n)=Õ(n²)=o(n a)` |
 
-## 7. 复现
+## 7. Reproduction
 
-- `research/amortized-query/amortized_query.mjs`：固定任务权重函数与有限 `k` 数值；
-- `research/amortized-query/uniform_scaling.mjs`：`Search_n` 全 `n` 均匀界核对；
-- `research/amortized-query/exclude_counterexample.mjs`：核对多输出反例的精确计数公式，并写出 `exclude_results.json`；
-- `research/amortized-query/single_valued_counterexample.mjs`：枚举核对单值反例的确定性证书与采样界，并写出 `single_valued_results.json`；
-- `research/amortized-query/total_boolean_counterexample.mjs`：判定正例与硬负例，并核对 `Good(j)` 候选消去、随机扰动、势函数常数与批量并集界，写出 `total_boolean_results.json`；
-- `research/amortized-query/general-case.md`：剖面乘法、反演上界、线性化半径与阈值判据；
-- `research/amortized-query/general_profile_checks.mjs`：一般剖面夹逼与 `tau(eta)` 数值核对，写出 `general_profile_results.json`；
-- `research/amortized-query/verify-all.mjs`：统一运行以上全部复算，写出 `verification-summary.json`；最终汇总报告见 `reports/direct-sum-conjecture.md`。
+- `research/amortized-query/amortized_query.mjs`: weight functions for fixed tasks and numerical values for finite `k`;
+- `research/amortized-query/uniform_scaling.mjs`: verification of the uniform bound for `Search_n` over all `n`;
+- `research/amortized-query/exclude_counterexample.mjs`: verification of the exact counting formula for the multi-output counterexample, writing `exclude_results.json`;
+- `research/amortized-query/single_valued_counterexample.mjs`: enumeration-based verification of the deterministic certificate and sampling bound for the single-valued counterexample, writing `single_valued_results.json`;
+- `research/amortized-query/total_boolean_counterexample.mjs`: decision of positive and hard negative instances, and verification of `Good(j)` candidate elimination, random perturbation, potential-function constants, and the batch union bound, writing `total_boolean_results.json`;
+- `research/amortized-query/general-case.md`: profile multiplication, inversion upper bound, linearization radius, and threshold criterion;
+- `research/amortized-query/general_profile_checks.mjs`: numerical verification of the generic profile sandwich and `tau(eta)`, writing `general_profile_results.json`;
+- `research/amortized-query/verify-all.mjs`: running all the above recomputations uniformly, writing `verification-summary.json`; the final summary report is in `reports/direct-sum-conjecture.md`.

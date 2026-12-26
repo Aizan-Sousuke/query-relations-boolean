@@ -1,43 +1,43 @@
-# 任意查询任务的一般直和：剖面乘法、线性化半径与阈值判据
+# General Direct Sum for Arbitrary Query Tasks: Profile Multiplication, Linearization Radius, and Threshold Criterion
 
-日期：2026-12-23。承接 `general-profile.md`、`uniform-direct-sum.md` 与 `total-boolean-counterexample.md`。本文把“任意任务族到底什么时候满足强直和”继续压缩成通用剖面的一个几何量，并补上上界侧此前缺失的剖面反演界。
+Date: 2026-12-23. Building on `general-profile.md`, `uniform-direct-sum.md`, and `total-boolean-counterexample.md`. This paper further compresses the question of when an arbitrary task family satisfies strong direct sum into a single geometric quantity of the generic profile, and fills in the previously missing profile-inversion upper bound on the upper-bound side.
 
-## 0. 本轮结论
+## 0. Results of This Round
 
-设 `f` 为任意有限查询任务，`a(f)` 为零错误最坏期望查询数，`D(f)` 为确定性最坏查询数，`R_epsilon(f^k)` 为 `k` 份独立实例的误差 `epsilon` 硬预算复杂度。这里 B(f) 为去重后可用的统一深度上界，可取输入位置数，区别于最小确定性最坏深度 D(f)。
+Let `f` be an arbitrary finite query task, `a(f)` the zero-error worst-case expected query count, `D(f)` the deterministic worst-case query count, and `R_epsilon(f^k)` the error-`epsilon` hard-budget complexity of `k` independent instances. Here B(f) is a uniform depth upper bound available after removing duplicate queries, which may be taken to be the number of input positions; it is distinct from the minimum deterministic worst-case depth D(f).
 
 \[
 V_f(t)=\max_{p\in\Delta(\mathcal T)}\min_x
-\mathbb E_{T\sim p}\!\left[e^{-tQ_T(x)}\mathbf 1\{T(x)\text{ 合法}\}\right],
+\mathbb E_{T\sim p}\!\left[e^{-tQ_T(x)}\mathbf 1\{T(x)\text{ valid}\}\right],
 \qquad K_f(t)=-\ln V_f(t).
 \tag{0.1}
 \]
 
-则有以下五条。
+Then we have the following five items.
 
-1. **剖面精确乘法。** 对任意 `f`、`k≥1`、`t>0`，
+1. **Exact multiplication of profiles.** For any `f`, `k≥1`, `t>0`,
    \[
    V_{f^k}(t)=V_f(t)^k,\qquad K_{f^k}(t)=kK_f(t).
    \tag{0.2}
    \]
-2. **剖面反演上界。** 令
+2. **Profile-inversion upper bound.** Let
    \[
    t_{\varepsilon,k}:=\sup\{t>0:\ kK_f(t)\le -\ln(1-\varepsilon/2)\},
    \tag{0.3}
    \]
-   则
+   then
    \[
    R_\varepsilon(f^k)\le
    \left\lceil\frac{\ln(2/\varepsilon)}{t_{\varepsilon,k}}\right\rceil.
    \tag{0.4}
    \]
-   这给出只依赖 `K_f` 的上界；结合旧下界可得到纯剖面夹逼。它通常比 Markov 界 `ka/epsilon` 和 Chebyshev 界 `ka+B sqrt(k/epsilon)/2` 更懂“有错误但更便宜”的单块策略。
-3. **线性化半径。** 对 `0<eta<1` 定义
+   This gives an upper bound depending only on `K_f`; combined with the earlier lower bound it yields a pure-profile sandwich. It typically captures "erroneous but cheaper" single-block strategies better than the Markov bound `ka/epsilon` and the Chebyshev bound `ka+B sqrt(k/epsilon)/2`.
+3. **Linearization radius.** For `0<eta<1` define
    \[
    \tau_f(\eta):=\sup\{t>0:\ K_f(t)\ge (1-\eta)a(f)t\}.
    \tag{0.5}
    \]
-   它度量剖面在多大 `t` 范围内仍保持零错误斜率 `a(f)`。令 `L_epsilon(f,k):=max_{t>0}[K_f(t)/t-c_epsilon/(k t)]` 为通用剖面下界除以 `k`，则沿任意 `(f_n,k_n)`：
+   It measures how far in `t` the profile retains the zero-error slope `a(f)`. Let `L_epsilon(f,k):=max_{t>0}[K_f(t)/t-c_epsilon/(k t)]` be the generic profile lower bound divided by `k`; then along any `(f_n,k_n)`:
    \[
    \frac{L_\epsilon(f_n,k_n)}{a(f_n)}\to1
    \iff
@@ -45,50 +45,50 @@ V_f(t)=\max_{p\in\Delta(\mathcal T)}\min_x
    k_n\,a(f_n)\,\tau_{f_n}(\eta)\to\infty.
    \tag{0.6}
    \]
-4. 当 k→∞ 且 a>0 时，真实相对直和、单份最坏期望成本 b(1/k)/a→1、剖面下界相对收敛和所有 0<η<1 的 kaτ(η)→∞ 四者等价。固定 k 的逆向推论不成立。见 [增长批量定理](growing-batches.md)。
-5. **失败甚至在固定 `k=2` 发生。** 对任意任务与 `k≥2`，
+4. When k→∞ and a>0, the following four statements are equivalent: the actual relative direct-sum ratio, the single-copy worst-case expected-cost ratio b(1/k)/a→1, relative convergence of the profile lower bound, and kaτ(η)→∞ for every 0<η<1. The converse implication for fixed k does not hold. See [Growing-Batch Theorem](growing-batches.md).
+5. **Failure occurs even at fixed `k=2`.** For any task and `k≥2`,
    \[
    R_\varepsilon(f^k)\le k\,R_{\delta_k}(f),
    \qquad
    \delta_k=1-(1-\varepsilon)^{1/k}.
    \tag{0.7}
    \]
-   对无承诺 total Boolean 函数 `G_{n,n}` 取 `k=2`、任意固定 `varepsilon<1/2`，有 `R_epsilon(G_{n,n}^2)=O(polylog n)R_epsilon(G_{n,n})` 而 `2a(G_{n,n})=Ω(n^2)`，比值仍趋于 0。因此失败不是 `k` 随 `n` 增长造成的，而是 `a` 与有错误单块算法分离造成的。
+   For the promise-free total Boolean function `G_{n,n}`, taking `k=2` and any fixed `varepsilon<1/2`, we have `R_epsilon(G_{n,n}^2)=O(polylog n)R_epsilon(G_{n,n})` while `2a(G_{n,n})=Ω(n^2)`, so the ratio still tends to 0. Thus the failure is not caused by `k` growing with `n`, but by the separation between `a` and single-block algorithms with error.
 
-## 1. 为什么 `K` 对直和乘法
+## 1. Why `K` Multiplies under Direct Sum
 
-**命题 1（剖面乘法）.** 对任意有限任务 `f` 和任意 `k≥1`、`t>0`，有
+**Proposition 1 (Profile multiplication).** For any finite task `f` and any `k≥1`, `t>0`,
 \[
 V_{f^k}(t)=V_f(t)^k,\qquad K_{f^k}(t)=kK_f(t).
 \tag{1.1}
 \]
 
-**证明.** 先看下界方向。取达到 `V_f(t)` 的单块分布 `p`（有限决策树博弈，最大值可达）。在 `k` 块上独立使用 `k` 份 `p`。对任意 `(x_1,...,x_k)`，各块权重都是非负随机变量，且块间查询数相加，因此
+**Proof.** First consider the lower-bound direction. Take a single-block distribution `p` attaining `V_f(t)` (a finite decision-tree game, so the maximum is attained). Use `k` independent copies of `p` across the `k` blocks. For any `(x_1,...,x_k)`, the weights of all blocks are nonnegative random variables, and the query counts of the blocks add, hence
 \[
-\mathbb E\!\left[e^{-t\sum_i Q_i}\prod_i \mathbf 1\{T_i(x_i)\text{ 合法}\}\right]
-=\prod_{i=1}^k\mathbb E\!\left[e^{-tQ_{T_i}(x_i)}\mathbf 1\{T_i(x_i)\text{ 合法}\}\right]
+\mathbb E\!\left[e^{-t\sum_i Q_i}\prod_i \mathbf 1\{T_i(x_i)\text{ valid}\}\right]
+=\prod_{i=1}^k\mathbb E\!\left[e^{-tQ_{T_i}(x_i)}\mathbf 1\{T_i(x_i)\text{ valid}\}\right]
 \ge V_f(t)^k.
 \]
-取 `max_p min_x` 得 `V_{f^k}(t)≥V_f(t)^k`。
+Taking `max_p min_x` yields `V_{f^k}(t)≥V_f(t)^k`.
 
-反方向用乘积权重引理。对任意单块分布 `mu`，以及任意允许跨块交错查询的批量确定性树 `T`，`general-profile.md` 中的权重乘积界给出
+The reverse direction uses the product-weight lemma. For any single-block distribution `mu` and any batch deterministic tree `T` allowing interleaved queries across blocks, the weight product bound in `general-profile.md` gives
 \[
-\mathbb E_{\mu^k}\!\left[e^{-tQ_T(x^k)}\mathbf 1\{T(x^k)\text{ 全对}\}\right]\le W_\mu(t)^k,
+\mathbb E_{\mu^k}\!\left[e^{-tQ_T(x^k)}\mathbf 1\{T(x^k)\text{ all correct}\}\right]\le W_\mu(t)^k,
 \qquad
-W_\mu(t)=\max_{T_0}\mathbb E_{x\sim\mu}[e^{-tQ_{T_0}(x)}\mathbf 1\{T_0(x)\text{ 合法}\}].
+W_\mu(t)=\max_{T_0}\mathbb E_{x\sim\mu}[e^{-tQ_{T_0}(x)}\mathbf 1\{T_0(x)\text{ valid}\}].
 \]
-对 `mu` 取下确界并用有限极小极大，得
+Taking the infimum over `mu` and using finite minimax yields
 \[
 V_{f^k}(t)\le \min_\mu W_\mu(t)^k=V_f(t)^k.
 \]
-两边合并即得 (1.1)。取负对数即得 `K` 的乘法。证毕。
+Combining the two sides gives (1.1). Taking negative logarithms gives the multiplicativity of `K`. QED.
 
-这说明：无论输入规模如何、允许怎样交错查询，乘积任务的加权极小极大剖面严格等于单块剖面的 `k` 次幂。一般直和的所有非平凡现象只能来自从 `K_f(t)` 反推“硬预算加允许误差”时的信息损失，而不是来自剖面本身不乘积。
-## 2. 剖面反演上界
+This shows that regardless of input size and allowed query interleaving, the weighted minimax profile of the product task is exactly the `k`-th power of the single-block profile. All nontrivial phenomena in general direct sum can only come from information loss when recovering "hard budget plus allowed error" from `K_f(t)`, not from the profile itself failing to multiply.
+## 2. Profile-Inversion Upper Bound
 
-### 2.1 通用形式
+### 2.1 General form
 
-取 `0<alpha<1`。记
+Take `0<alpha<1`. Write
 \[
 c_\alpha:=-\ln\bigl(1-(1-\alpha)\varepsilon\bigr),\qquad
 \ell_\alpha:=\ln\frac1{\alpha\varepsilon},
@@ -97,31 +97,31 @@ t_{\alpha,k}:=\sup\{t>0:\ kK_f(t)\le c_\alpha\}.
 \tag{2.1}
 \]
 
-**定理 2.** 对任意有限任务 `f`、`k≥1`、`0<varepsilon<1` 和 `0<alpha<1`，
+**Theorem 2.** For any finite task `f`, `k≥1`, `0<varepsilon<1`, and `0<alpha<1`,
 \[
 R_\varepsilon(f^k)\le
 \left\lceil\frac{\ell_\alpha}{t_{\alpha,k}}\right\rceil.
 \tag{2.2}
 \]
 
-**证明.** 若 `t_{\alpha,k}=\infty`，则存在零查询混合猜测使每块合法概率至少 `e^{-c_\alpha/k}`，独立执行 `k` 块的成功率至少 `e^{-c_\alpha}=1-(1-\alpha)\varepsilon>1-\varepsilon`，故 `R_\varepsilon(f^k)=0`，结论成立。以下设 `t_{\alpha,k}<\infty`。由 `K_f` 的连续性和单调性，`K_f(t_{\alpha,k})=c_\alpha/k`，故 `V_f(t_{\alpha,k})=e^{-c_\alpha/k}`。取达到该值的单块随机分布 `p`，即对所有 `x`，
+**Proof.** If `t_{\alpha,k}=\infty`, there is a zero-query mixed guess making every block valid with probability at least `e^{-c_\alpha/k}`, and running the `k` blocks independently gives success probability at least `e^{-c_\alpha}=1-(1-\alpha)\varepsilon>1-\varepsilon`, hence `R_\varepsilon(f^k)=0`, and the claim holds. Assume below that `t_{\alpha,k}<\infty`. By continuity and monotonicity of `K_f`, `K_f(t_{\alpha,k})=c_\alpha/k`, hence `V_f(t_{\alpha,k})=e^{-c_\alpha/k}`. Take a single-block randomized distribution `p` attaining this value, i.e., for all `x`,
 \[
-\mathbb E_{T\sim p}\!\left[e^{-t_{\alpha,k}Q_T(x)}\mathbf 1\{T(x)\text{ 合法}\}\right]\ge e^{-c_\alpha/k}.
+\mathbb E_{T\sim p}\!\left[e^{-t_{\alpha,k}Q_T(x)}\mathbf 1\{T(x)\text{ valid}\}\right]\ge e^{-c_\alpha/k}.
 \]
-在 `k` 块上独立执行 `p`。对任意 `x^k`，总权重 `W=e^{-t_{\alpha,k}Q}I{全对}` 的期望至少为
-`(e^{-c_\alpha/k})^k=e^{-c_\alpha}=1-(1-\alpha)\varepsilon`。
+Run `p` independently on the `k` blocks. For any `x^k`, the expectation of the total weight `W=e^{-t_{\alpha,k}Q}I{all correct}` is at least
+`(e^{-c_\alpha/k})^k=e^{-c_\alpha}=1-(1-\alpha)\varepsilon`.
 
-令 `B=ell_alpha/t_{alpha,k}`。定义事件 `E={全对且总查询数 Q≤B}`。若 `E` 发生，则 `W≤1`；若 `E` 不发生，则要么有错（`W=0`），要么全对但 `Q>B`，于是 `W<e^{-t_{\alpha,k}B}=e^{-ell_alpha}=alpha epsilon`。因此逐点有
+Let `B=ell_alpha/t_{alpha,k}`. Define the event `E={all correct and total query count Q≤B}`. If `E` occurs, then `W≤1`; if `E` does not occur, then either there is an error (`W=0`) or all answers are correct but `Q>B`, so `W<e^{-t_{\alpha,k}B}=e^{-ell_alpha}=alpha epsilon`. Therefore pointwise
 \[
 W\le \mathbf 1_E+\alpha\varepsilon,
 \]
-取期望得
+taking expectation gives
 \[
 1-(1-\alpha)\varepsilon\le \mathbb E W\le \Pr(E)+\alpha\varepsilon.
 \]
-故 `Pr(E)≥1-epsilon`。在总查询数超过 `B` 时中止并任意输出，即得到硬预算 `ceil(B)`、误差不超过 `epsilon` 的批量算法。证毕。
+Hence `Pr(E)≥1-epsilon`. Abort and output arbitrarily whenever the total query count exceeds `B`; this yields a batch algorithm with hard budget `ceil(B)` and error at most `epsilon`. QED.
 
-取 `alpha=1/2` 即得 (0.4)：
+Setting `alpha=1/2` gives (0.4):
 \[
 \boxed{
 R_\varepsilon(f^k)\le
@@ -132,9 +132,9 @@ t_{\varepsilon,k}=\sup\{t:\ kK_f(t)\le -\ln(1-\varepsilon/2)\}.
 \tag{2.3}
 \]
 
-### 2.2 与已有上下界合并
+### 2.2 Combining with existing upper and lower bounds
 
-把通用下界、剖面反演上界和另外两个构造性上界放在一起：
+Putting together the generic lower bound, the profile-inversion upper bound, and the two other constructive upper bounds:
 \[
 \boxed{
 \begin{aligned}
@@ -150,36 +150,36 @@ t_{\varepsilon,k}=\sup\{t:\ kK_f(t)\le -\ln(1-\varepsilon/2)\}.
 \tag{2.4}
 \]
 
-三项上界来源不同：
+The three upper bounds come from different sources:
 
-- 第一项只看 `K_f`，会利用错误换查询的单块策略，适合像 `Gap_n`、`G_{n,n}` 这种有错误复杂度远低于零错误的族；
-- 第二项是零错误最优策略加 Markov 的常数因子界，与 `D` 无关；
-- 第三项是零错误策略 `k` 次独立重复加 Chebyshev，提供 `ka+O(B sqrt(k))` 的精确摊销尺度，是固定任务极限定理所用的上界。
-## 3. 线性化半径与阈值定理
+- The first depends only on `K_f` and exploits single-block strategies that trade error for fewer queries; it is suitable for families such as `Gap_n` and `G_{n,n}` whose bounded-error complexity is far below their zero-error complexity;
+- The second is the optimal zero-error strategy plus a Markov constant-factor bound, independent of `D`;
+- The third is `k` independent repetitions of the zero-error strategy plus Chebyshev, giving the sharp amortized scale `ka+O(B sqrt(k))` and being the upper bound used in the fixed-task limit theorem.
+## 3. Linearization Radius and Threshold Theorem
 
-定义剖面亏损
+Define the profile loss
 \[
 \Delta_f(t):=a(f)t-K_f(t)\ge0.
 \tag{3.1}
 \]
-`Δ>=0` 来自零错误最优策略与 Jensen：`V_f(t)≥e^{-a(f)t}`。下界 (2.4) 除以 `k` 可改写为
+`Δ>=0` follows from the optimal zero-error strategy and Jensen: `V_f(t)≥e^{-a(f)t}`. Dividing the lower bound (2.4) by `k` can be rewritten as
 \[
 \ell_\varepsilon(f,k)
 :=a(f)-\inf_{t>0}\left(\frac{\Delta_f(t)}t+\frac{c_\varepsilon}{kt}\right)
 \le \frac{R_\varepsilon(f^k)}k.
 \tag{3.2}
 \]
-也就是说，摊销损失由两项相加的最小值控制：剖面亏损率 `Δ/t`，以及为了压过误差而选择的尺度代价 `c/(kt)`。
+That is, the amortized loss is controlled by the minimum of the sum of two terms: the profile loss rate `Δ/t`, and the scale cost `c/(kt)` chosen to suppress the error.
 
-定义线性化半径
+Define the linearization radius
 \[
 \tau_f(\eta):=\sup\{t>0:\ K_f(t)\ge(1-\eta)a(f)t\}
 =\sup\left\{t>0:\frac{\Delta_f(t)}t\le\eta a(f)\right\}.
 \tag{3.3}
 \]
-对非恒常任务，`a(f)>0` 且 `K_f(t)/t→a(f)`（`t→0`），由连续性 `tau_f(eta)>0`；又因 `K_f(t)` 有界而 `K_f(t)/t→0`（`t→∞`），`tau_f(eta)<∞`。
+For a nonconstant task, `a(f)>0` and `K_f(t)/t→a(f)` (`t→0`), so `tau_f(eta)>0` by continuity; moreover, since `K_f(t)` is bounded while `K_f(t)/t→0` (`t→∞`), we have `tau_f(eta)<∞`.
 
-**定理 3（阈值判据）.** 对任意序列 `(f_n,k_n)`，固定 `0<varepsilon<1`，记 `ell_n=ell_epsilon(f_n,k_n)`。则
+**Theorem 3 (Threshold criterion).** For any sequence `(f_n,k_n)`, fix `0<varepsilon<1`, and write `ell_n=ell_epsilon(f_n,k_n)`. Then
 \[
 \frac{\ell_n}{a(f_n)}\to1
 \iff
@@ -187,58 +187,58 @@ t_{\varepsilon,k}=\sup\{t:\ kK_f(t)\le -\ln(1-\varepsilon/2)\}.
 \tag{3.4}
 \]
 
-**证明.**
+**Proof.**
 
-（充分）固定 `eta>0`。由 `tau` 的定义与连续性，取 `t=tau_{f_n}(eta)` 有 `K/t≥(1-eta)a`。于是从 (3.2)
+(Sufficiency) Fix `eta>0`. By the definition and continuity of `tau`, taking `t=tau_{f_n}(eta)` gives `K/t≥(1-eta)a`. Hence from (3.2)
 \[
 \frac{\ell_n}{a}\ge 1-\eta-\frac{c_\varepsilon}{k_n a_n \tau_n(\eta)}\to1-\eta
 \]
-（最后一步用了 `k a tau→∞`）。令 `eta→0` 即得下极限为 1；另一方面 `ell_n≤a`，故极限为 1。
+(the last step uses `k a tau→∞`). Letting `eta→0` gives lower limit 1; on the other hand `ell_n≤a`, so the limit is 1.
 
-（必要）反设存在 `eta>0` 和子列及常数 `M<∞` 使 `k a tau(eta)≤M`。对任意 `t>0`：
+(Necessity) Suppose for contradiction that there exist `eta>0`, a subsequence, and a constant `M<∞` such that `k a tau(eta)≤M`. For any `t>0`:
 
-- 若 `t≤tau`，则 `K/t≤a`，故
+- If `t≤tau`, then `K/t≤a`, hence
   \[
   \frac{K(t)}t-\frac{c_\varepsilon}{kt}
   \le a-\frac{c_\varepsilon}{k\tau}
   =a\left(1-\frac{c_\varepsilon}{k a\tau}\right)
   \le a\left(1-\frac{c_\varepsilon}{M}\right).
   \]
-- 若 `t>tau`，由 `tau` 的 `sup` 定义 `K(t)/t<(1-eta)a`，减去正项后更小。
+- If `t>tau`, then by the `sup` definition of `tau`, `K(t)/t<(1-eta)a`, and subtracting a positive term makes it even smaller.
 
-因此沿该子列
+Therefore along this subsequence
 \[
 \frac{\ell_n}{a}\le\max\left\{1-\frac{c_\varepsilon}{M},\ 1-\eta\right\}<1,
 \]
-与 `ell_n/a→1` 矛盾。证毕。
+a contradiction with `ell_n/a→1`. QED.
 
-把 (3.4) 与 Chebyshev 上界合并，得到一般情形相对收敛的直接判据。
+Combining (3.4) with the Chebyshev upper bound gives a direct criterion for relative convergence in the general case.
 
-**推论 4.** 若对某个序列 `(f_n,k_n)`：
+**Corollary 4.** If for some sequence `(f_n,k_n)`:
 
-1. 对每个 `eta>0`，`k_n a(f_n) tau_{f_n}(eta)→∞`；
-2. B(f_n)/(a(f_n)√k_n)→0。
+1. for every `eta>0`, `k_n a(f_n) tau_{f_n}(eta)→∞`;
+2. B(f_n)/(a(f_n)√k_n)→0.
 
-则
+then
 \[
 \frac{R_\varepsilon(f_n^{k_n})}{k_n a(f_n)}\longrightarrow1.
 \tag{3.5}
 \]
 
-上述为充分条件。当 k→∞ 且 a>0 时，真实相对直和、单份最坏期望成本 b(1/k)/a→1、剖面下界相对收敛和所有 0<η<1 的 kaτ(η)→∞ 四者等价。固定 k 的逆向推论不成立。见 [增长批量定理](growing-batches.md)。 若另用最优策略方差，可令
+The above are sufficient conditions. When k→∞ and a>0, the following four statements are equivalent: the actual relative direct sum, the single-copy worst-case expected-cost ratio b(1/k)/a→1, relative convergence of the profile lower bound, and kaτ(η)→∞ for every 0<η<1. The converse implication for fixed k does not hold. See [Growing-Batch Theorem](growing-batches.md). If the variance of an optimal strategy is used instead, let
 \[
-v(f):=\inf_{\substack{\mathcal A_0\text{ 零错误}\\ \max_x\mathbb E Q\le a(f)}}
+v(f):=\inf_{\substack{\mathcal A_0\text{ zero-error}\\ \max_x\mathbb E Q\le a(f)}}
 \max_x\operatorname{Var}_{\mathcal A_0}(Q(x)),
 \]
-则 `R_epsilon(f^k)/k ≤ a(f)+sqrt(v(f)/(k epsilon))`，故条件 2 可弱化为 `v(f_n)/(a(f_n)^2 k_n)→0`。
+then `R_epsilon(f^k)/k ≤ a(f)+sqrt(v(f)/(k epsilon))`, so condition 2 can be weakened to `v(f_n)/(a(f_n)^2 k_n)→0`.
 
-直接把总查询数超过实数阈值的路径中止，向下取整即得硬预算。
+Directly aborting paths whose total query count exceeds a real threshold and taking the floor yields a hard budget.
 
-## 4. 固定 `k=2` 也已经失败
+## 4. Fixed `k=2` Already Fails
 
-先证一个对所有任务都有效的放大上界。
+First prove an amplification upper bound valid for all tasks.
 
-**命题 5.** 对任意有限任务 `f`、`k≥1` 和 `0<epsilon<1`，
+**Proposition 5.** For any finite task `f`, `k≥1`, and `0<epsilon<1`,
 \[
 R_\varepsilon(f^k)\le k\,R_{\delta_k}(f),
 \qquad
@@ -246,64 +246,64 @@ R_\varepsilon(f^k)\le k\,R_{\delta_k}(f),
 \tag{4.1}
 \]
 
-**证明.** 取单块 `delta_k`-错误、硬预算 `R_{\delta_k}(f)` 的算法，在 `k` 块上独立运行。对每个 `x^k`，各块成功的概率至少 `1-delta_k`，块间随机性独立，故整组成功概率至少
-`(1-delta_k)^k=1-epsilon`，总查询预算 `k R_{delta_k}(f)`。证毕。
+**Proof.** Take a single-block `delta_k`-error algorithm with hard budget `R_{\delta_k}(f)` and run it independently on the `k` blocks. For every `x^k`, each block succeeds with probability at least `1-delta_k`, and the random coins of the blocks are independent, so the whole batch succeeds with probability at least
+`(1-delta_k)^k=1-epsilon`, with total query budget `k R_{delta_k}(f)`. QED.
 
-对无承诺 total Boolean 平衡指针函数 `G_{n,n}`，取 `k=2`、任意固定 `0<varepsilon<1/2`。令 `r=max{1,ceil(log_4(1/delta_2))}`，它对固定 `varepsilon` 是常数（`delta_2≥1/4` 时取 `r=1`）。把 `G_{n,n}` 的单边错误 `1/4` 算法独立重复 `r` 次（取 OR）即可把错误压到 `4^{-r}≤delta_2`，所以
+For the promise-free total Boolean balanced pointer function `G_{n,n}`, take `k=2` and any fixed `0<varepsilon<1/2`. Let `r=max{1,ceil(log_4(1/delta_2))}`, which is constant for fixed `varepsilon` (take `r=1` when `delta_2≥1/4`). Repeating the one-sided error `1/4` algorithm for `G_{n,n}` independently `r` times (taking OR) suppresses the error to `4^{-r}≤delta_2`, so
 \[
 R_{1/4}(G_{n,n}^2)
 \le 2 R_{\delta_2}(G_{n,n})
 \le 2r R_{1/4}(G_{n,n})
 =\widetilde O(n),\qquad r=O_\varepsilon(1),
 \]
-而 `2a(G_{n,n})=Omega(n^2)`（见 `total-boolean-counterexample.md` 的零错误势函数下界）。因此
+while `2a(G_{n,n})=Omega(n^2)` (see the zero-error potential-function lower bound in `total-boolean-counterexample.md`). Hence
 \[
 \frac{R_{1/4}(G_{n,n}^2)}{2a(G_{n,n})}
 \le O\!\left(\frac{\operatorname{polylog}n}{n}\right)\longrightarrow0.
 \tag{4.2}
 \]
 
-例如在 `varepsilon=1/4` 时 `delta_2=1-sqrt(3/4)>1/16`，重复两次就足够。所以把批量 `k` 也取成增长参数并非失败的必要条件；对增长中的全布尔函数族，固定 `k=2` 的强摊销直和已经可以失败。`total-boolean-counterexample.md` 取 `k=n` 的目的，是同时让加性 `O(D sqrt(k))` 型界也失效，而不是为了制造摊销失败本身。
-## 5. 已知任务族在线性化半径下的统一图像
+For example, when `varepsilon=1/4`, `delta_2=1-sqrt(3/4)>1/16`, so two repetitions suffice. Thus taking the batch size `k` to be a growing parameter is not necessary for failure; on growing total Boolean function families, strong amortized direct sum already fails at fixed `k=2`. The purpose of taking `k=n` in `total-boolean-counterexample.md` is to make the additive `O(D sqrt(k))`-type bound fail as well, not to create amortized failure itself.
+## 5. Unified Picture of Known Task Families in Terms of Linearization Radius
 
-把 `(3.4)` 用到已有例子，可以把全部结果写成同一个阈值表。这里按 `general-profile.md` 的格子模型；位模型只多出多项式对数因子，不改变指数尺度。
+Applying `(3.4)` to the existing examples lets us write all results as a single threshold table. Here we use the cell-probe model of `general-profile.md`; the bit model differs only by polylogarithmic factors and does not change the exponential scale.
 
-| 任务族 | `a(f_n)` | 线性化半径 `tau_{f_n}(eta)` | `k a tau` 条件 | 在 `k=n` 时 |
+| Task family | `a(f_n)` | Linearization radius `tau_{f_n}(eta)` | `k a tau` condition | At `k=n` |
 |---|---|---|---|---|
-| `Search_n` | `~n/2` | 由一致矩证明可得 `tau(eta)≥c_eta/n` | `k_n→∞` 即可 | 相对误差 `O_epsilon(k^{-1/2})` |
-| `Exclude_n` | `1` | 精确为 `tau(eta)=t_n/(1-eta)`，`t_n~1/n` | `k_n/n→∞` | 比值趋于 `max{0,1+ln(1-epsilon)}<1` |
-| `Gap_n` | `~n/2` | 由 `q` 位采样界可得 `tau(eta)≤2^{-c_eta n}` | 需 `k_n≳2^{c_eta n}/n` | 比值 `O(log n/n)→0` |
-| `G_{n,n}` | `Ω(n^2)` | 由单边错误界可得 `tau(eta)≤exp(-Theta(n/log n))` | 需 `k_n≳exp(Theta(n/log n))/n^2` | 比值 `O(polylog n/n)→0`；`k=2` 也失败 |
+| `Search_n` | `~n/2` | from the uniform moment proof one obtains `tau(eta)≥c_eta/n` | `k_n→∞` suffices | relative error `O_epsilon(k^{-1/2})` |
+| `Exclude_n` | `1` | exactly `tau(eta)=t_n/(1-eta)`, `t_n~1/n` | `k_n/n→∞` | ratio tends to `max{0,1+ln(1-epsilon)}<1` |
+| `Gap_n` | `~n/2` | from the `q`-bit sampling bound one obtains `tau(eta)≤2^{-c_eta n}` | requires `k_n≳2^{c_eta n}/n` | ratio `O(log n/n)→0` |
+| `G_{n,n}` | `Ω(n^2)` | from the one-sided error bound one obtains `tau(eta)≤exp(-Theta(n/log n))` | requires `k_n≳exp(Theta(n/log n))/n^2` | ratio `O(polylog n/n)→0`; `k=2` also fails |
 
-表中 `Exclude_n` 的半径直接计算如下。`K(t)=min(t,t_n)`，故 `K(t)/t=1`（`t≤t_n`），`=t_n/t`（`t>t_n`）。于是 `K(t)/t≥1-eta` 当且仅当 `t≤t_n/(1-eta)`，即 `tau=t_n/(1-eta)`。这解释了它的临界批量为什么恰好是 `k≍n`。
+The radius of `Exclude_n` in the table is computed directly as follows. `K(t)=min(t,t_n)`, so `K(t)/t=1` (`t≤t_n`), and `=t_n/t` (`t>t_n`). Hence `K(t)/t≥1-eta` if and only if `t≤t_n/(1-eta)`, i.e., `tau=t_n/(1-eta)`. This explains why its critical batch size is exactly `k≍n`.
 
-`Gap_n` 和 `G_{n,n}` 的半径上界来自同一个模板：若单块存在错误 `delta`、成本 `q(delta)` 的算法，则
+The radius upper bounds for `Gap_n` and `G_{n,n}` come from the same template: if there exists a single-block algorithm with error `delta` and cost `q(delta)`, then
 \[
 V_f(t)\ge (1-\delta)e^{-tq(\delta)}
 \quad\Longrightarrow\quad
 \frac{K_f(t)}t\le\frac{-\ln(1-\delta)}t+q(\delta).
 \tag{5.1}
 \]
-取 `delta` 与 `t` 同阶或按重复次数选取，就能把 `K(t)/t` 压到 `(1-eta)a` 以下，从而给 `tau(eta)` 一个指数级上界。其含义是：有错误单块算法越便宜，剖面在越小的 `t` 处就“忘记”零错误斜率，需要越大的批量 `k` 才能重新看见 `a(f)`。
+Choosing `delta` of the same order as `t`, or according to the number of repetitions, pushes `K(t)/t` below `(1-eta)a`, thereby giving an exponential upper bound on `tau(eta)`. Its meaning is: the cheaper the erroneous single-block algorithm, the smaller the `t` at which the profile "forgets" the zero-error slope, and the larger the batch `k` needed to recover `a(f)` again.
 
-## 6. 仍未解决的部分
+## 6. Parts Still Unresolved
 
-这轮推进没有把一般直和“证成真的”，而是把它化成更精确的未解问题：
+This round does not prove general direct sum true; it reformulates it as a more precise open problem:
 
-1. **计算 `tau_f(eta)` 的复杂度不变量。** 对哪些自然全布尔函数族，`tau_f(eta)` 可以由证书复杂度、块敏感度、多项式次数、傅里叶谱或确定性复杂度给出上下界？现有 `G_{n,n}` 只给了一个尖锐例子。
-2. 增长批量的相对收敛已无需额外集中条件，见 growing-batches.md。仍可改进有限批量上界的余项。
-3. **固定 `k` 的额外放大损失。** (4.1) 用单块 `delta_k`-错误算法；是否存在对角化/自适应批量策略能显著优于这个“独立重复单块”上界，除 `Exclude_n` 型可预先混合的情形外尚未分类。
-4. **通信复杂度与张量秩。** 那些模型的跨块消息和张量分解不在本查询证明覆盖范围内，仍保持 `reports/direct-sum-conjecture.md` 第 3、4 节的文献状态与开放问题。
+1. **A complexity invariant for computing `tau_f(eta)`.** For which natural total Boolean function families can `tau_f(eta)` be bounded above and below using certificate complexity, block sensitivity, polynomial degree, Fourier spectrum, or deterministic complexity? The current `G_{n,n}` supplies only one sharp example.
+2. Relative convergence for growing batches no longer needs an extra concentration condition; see growing-batches.md. The remainder terms in finite-batch upper bounds can still be improved.
+3. **Extra amplification loss at fixed `k`.** (4.1) uses a single-block `delta_k`-error algorithm; whether diagonalized or adaptive batch strategies can significantly beat this "independent repetition of a single-block algorithm" upper bound, beyond pre-mixable cases such as `Exclude_n`, has not yet been classified.
+4. **Communication complexity and tensor rank.** Cross-block messages and tensor decompositions in those models lie outside the scope of this query proof; the literature status and open problems in Sections 3 and 4 of `reports/direct-sum-conjecture.md` remain.
 
-## 7. 复算
+## 7. Recomputation
 
-新增 `research/amortized-query/general_profile_checks.mjs`，对以下内容做确定性数值核对：
+Add `research/amortized-query/general_profile_checks.mjs`, performing deterministic numerical checks on the following:
 
-- `Exclude_n` 的剖面下界、精确批量值、剖面反演上界与 `tau(eta)` 公式；
-- `Search_n` 的精确 `K_n(t)`、剖面下界、剖面反演上界和 Chebyshev 上界的相容性；
-- `(4.1)` 的误差放大参数在固定 `k` 上满足 `delta_k<epsilon`，并核对 `G_{n,n}` 在 `k=2` 时比值趋零所需的 `R_{delta_2}≤2R_{1/4}` 常数。
+- the profile lower bound, exact batch values, profile-inversion upper bound, and `tau(eta)` formula for `Exclude_n`;
+- the compatibility of the exact `K_n(t)`, profile lower bound, profile-inversion upper bound, and Chebyshev upper bound for `Search_n`;
+- that the error-amplification parameter in `(4.1)` satisfies `delta_k<epsilon` at fixed `k`, and verify the constant `R_{delta_2}≤2R_{1/4}` needed for the ratio of `G_{n,n}` at `k=2` to tend to zero.
 
-统一入口仍为：
+The unified entry point remains:
 
 ```powershell
 node research\amortized-query\verify-all.mjs

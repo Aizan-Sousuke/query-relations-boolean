@@ -1,30 +1,30 @@
-# 有限批量对数损失审校记录
+# Finite-Batch Logarithmic Penalty Audit
 
-主稿见 [英文稿](../paper/manuscript.pdf) 和 [源文件](../paper/manuscript.typ)。本记录不将数值检查视为证明。
+The main manuscript is available as [English manuscript](../paper/manuscript.pdf) and [source file](../paper/manuscript.typ). This note does not treat numerical checks as proofs.
 
-## 结论和量词
+## Conclusion and quantifiers
 
-固定任意 0<ε<1，δ=1−(1−ε)^(1/k)。以 a 为零错误最坏期望、b 为给定错误下的最坏期望。对所有 a>0 的有限关系取上确界，(Rε−kb(δ))/a 的量级恰为 √(k ln k)。这是单侧超额。没有证明绝对值的同阶界，也没有确定上确界的最优常数。
+Fix arbitrary 0<ε<1 and set δ=1−(1−ε)^(1/k). Let a be the zero-error worst-case expectation and b the worst-case expectation at a given error. Taking the supremum over all finite relations with a>0, the order of (Rε−kb(δ))/a is exactly √(k ln k). This is a one-sided excess. No matching-order bound for the absolute value is proved, and the optimal constant in the supremum is not determined.
 
-主稿第 4 节用三位多数和排除任务构成整个布尔立方体上的多答案关系。多数位全同时两问即停，不会恶化最坏输入。排除字段在重量不为一时允许全部答案。不能简单把单元素搜索的承诺放宽到任意串后沿用均值，因为全零串会增加搜索成本。最终稿已避开这一陷阱。
+Section 4 of the main manuscript combines three-way majority and an exclusion task into a multi-answer relation on the entire Boolean cube. If all majority bits agree, the procedure stops after two queries and does not worsen the worst-case input. The exclusion field allows all answers when the weight is not one. One cannot simply relax the singleton-search promise to arbitrary strings and retain the mean, because the all-zero string increases the search cost. The final manuscript avoids this pitfall.
 
-## 逐项核验
+## Item-by-item verification
 
-1. 先预算、再计失败。第 3 节按完成前中止次数对非负指数矩求和。去掉空重试使预算截断后每条路径都终止。零错误回退不会增加初次算法的答错事件。
-2. 固定排除输入后模拟所有排除查询，可把每个单份策略投影到三位多数。在六点支撑上出错的树总质量不超过 6δ。因此 kb(δ) 与 8k/3 只差有界量，a=11/3。
-3. 在叶子处先计算条件成功率上界，再放到包含潜变量的概率空间逐点控制。不能额外条件于潜在总成本后仍假设原后验均匀。超预算分支的损失从基准 1 扣除，未从可能小于 1 的指数项中直接扣除。
-4. 舍入 n=⌈1/δ⌉ 引起的整组成功率增益为 O(1/k)。若预算比 8k/3 多 x√(k ln k)，x 小于 √2/3，正态尾部大于 O(√(ln k/k))，也压过 Berry–Esseen 误差。若 x 大于 √2/3，先精确解决 ⌈√k⌉ 个排除块即可支付截断失败。两侧都对固定 ε 成立。
-5. [整数检查](../paper/check.mjs) 按每步最优动作枚举，最终无承诺版本通过 2,268 组比较。早期 1,722 组只对应单元素搜索草案，未计入最终数字。
+1. Budget first, then count failure. Section 3 sums nonnegative exponential moments according to the number of aborts before completion. Removing empty retries ensures that every path terminates once the budget is truncated. The zero-error fallback does not increase the error event of the initial algorithm.
+2. After fixing the exclusion inputs, simulating all exclusion queries allows each single-instance strategy to be projected onto three-bit majority. The total mass of trees that err on the six-point support is at most 6δ. Hence kb(δ) differs from 8k/3 by a bounded amount, and a=11/3.
+3. At a leaf, first compute the conditional upper bound on the success rate, and then control it pointwise in the probability space containing the latent variable. One cannot additionally condition on the latent total cost and still assume that the original posterior is uniform. The loss on the over-budget branch is subtracted from the baseline 1, not directly from an exponential term that may be less than 1.
+4. Rounding n=⌈1/δ⌉ causes a whole-tuple success-probability gain of O(1/k). If the budget exceeds 8k/3 by x√(k ln k) with x less than √2/3, the normal tail is larger than O(√(ln k/k)) and also dominates the Berry–Esseen error. If x is greater than √2/3, first solving ⌈√k⌉ exclusion blocks exactly suffices to pay for truncation failure. Both sides hold for fixed ε.
+5. [The integer check](../paper/check.mjs) enumerates the optimal action at each step; the final promise-free version passes 2,268 comparisons. The earlier 1,722 comparisons correspond only to the singleton-search draft and are not included in the final count.
 
-## 文献对照
+## Literature comparison
 
-检索词包括 randomized query complexity、discounted score、amortized query complexity、direct product、hard budget、second order、finite batch、Suruga。查阅公开网页和 arXiv 原文，未发现直接给出本稿第 4 节系数和第 1 节上确界量级的相同陈述。这是相关工作核对，不是穷尽检索或文字相似度认证。
+Search terms included randomized query complexity, discounted score, amortized query complexity, direct product, hard budget, second order, finite batch, and Suruga. Public web pages and arXiv originals were checked, and no identical statement giving both the coefficient in Section 4 and the supremum order in Section 1 was found. This is a related-work check, not an exhaustive search or a text-similarity certification.
 
-- [Blais 与 Brody](https://arxiv.org/pdf/1908.01020) 的强直和是重要背景。常数因子比较不能直接确定本文固定首项系数后的次阶差。
-- [Ben-David 与 Blais](https://arxiv.org/pdf/2512.08268) 的 Lemma 5 已有折扣分数张量化。主稿第 5 节明确归属，核心第 3、4 节不依赖优先权主张。
-- [Suruga 2024](https://arxiv.org/pdf/2408.15570) 的 Theorem 1 是逐坐标误差。本文采用整组误差。
-- [Suruga 2026](https://arxiv.org/pdf/2608.04152) 的 Theorem 1 与第 1.4 节针对固定任务。主稿第 6 节分别对应 (3)、(5)、(6)，未把 (4) 作为新贡献。
-- [Berry 的正态近似](https://doi.org/10.1090/S0002-9947-1941-0003498-3) 只用于有界独立同分布的多数查询成本。
+- The strong direct sum of [Blais and Brody](https://arxiv.org/pdf/1908.01020) is important background. Comparing constant factors cannot directly determine the subleading difference here after the leading coefficient is fixed.
+- Lemma 5 of [Ben-David and Blais](https://arxiv.org/pdf/2512.08268) already has a discounted-score tensorization. Section 5 of the main manuscript gives explicit attribution, and the core Sections 3 and 4 do not rely on a priority claim.
+- Theorem 1 of [Suruga 2024](https://arxiv.org/pdf/2408.15570) concerns coordinatewise error. This work uses whole-tuple error.
+- Theorem 1 and Section 1.4 of [Suruga 2026](https://arxiv.org/pdf/2608.04152) concern fixed tasks. Section 6 of the main manuscript corresponds to (3), (5), and (6), respectively, and does not claim (4) as a new contribution.
+- [Berry's normal approximation](https://doi.org/10.1090/S0002-9947-1941-0003498-3) is used only for the majority query cost, a bounded i.i.d. sum.
 
-主稿以匿名英文预印本编写，披露 AI 使用。未向外部网站上传或投稿，未经过外部同行评审。
-分区上界的原推导误用了凹函数的弦不等式。已用单份策略混合修复，见主稿 §5.1 与[原稿审校](../research/amortized-query/log-factor.md)。当单份节省 a−b(δ) 至多为 O(a/√k) 时，可以去掉对数。该条件仅为充分条件。
+The main manuscript is written as an anonymous English preprint and discloses AI use. It has not been uploaded to external websites or submitted for publication, and it has not undergone external peer review.
+The original derivation of the partition upper bound misapplied the chord inequality for concave functions. It has been repaired using a mixture of single-instance strategies; see Section 5.1 of the main manuscript and [the original audit](../research/amortized-query/log-factor.md). When the single-instance saving a−b(δ) is at most O(a/√k), the logarithm can be removed. This condition is only sufficient.

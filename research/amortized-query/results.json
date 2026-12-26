@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T03:49:15.247Z",
+  "generatedAt": "2026-12-26T04:31:42.963Z",
   "definitions": {
     "Search_n": "Input is a nonempty subset S of [n], output an element of S, query asks membership of i in S.",
     "Majority_3": "Input is x in {0,1}^3, output Maj(x).",

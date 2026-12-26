@@ -1,93 +1,93 @@
-# 单值布尔任务的有限批量超额
+# Finite-Batch Excess for Single-Valued Boolean Tasks
 
-沿用主稿记号。固定 0<ε<1，δ=1−(1−ε)^(1/k)，a 是零错误最坏期望，b(δ) 是单份逐输入误差 δ 的最坏期望，R 是整组误差 ε 的硬预算。以下是两种不同输入域上的结论。
+We follow the notation of the main manuscript. Fix 0<ε<1 and δ=1−(1−ε)^(1/k); a is the zero-error worst-case expectation, b(δ) is the worst-case expectation for a single copy with per-input error δ, and R is the hard budget for error ε on the whole batch. The conclusions below concern two different input domains.
 
-## 一、完整立方体上任意不交阈值块的异或
+## 1. XOR of Arbitrary Disjoint Threshold Blocks on the Full Cube
 
-令 F 为任意多个不交变量块上非恒定阈值函数的异或，允许输入位取反及最终取反。所有参数均可随 k 改变。则存在绝对常数 C 使
+Let F be the XOR of nonconstant threshold functions on arbitrarily many disjoint variable blocks, allowing input-bit negations and a final negation. All parameters may depend on k. Then there exists an absolute constant C such that
 \[
 0\le a(F)-b_F(u)\le C a(F)\sqrt u,\quad
 R_\varepsilon(F^k)\le k b_F(\delta)+O_\varepsilon(a(F)\sqrt k).
 \]
 
-**边界层。** 对 n 位阈值 t，答案为重量是否至少 t。以随机排列顺序查询，看到 t 个一或 n−t+1 个零即停。每个答案侧的最坏重量分别是 t 与 t−1，按集合包含关系耦合即可。对应成本为最后一个关键位在排列中的位置，关键位数为 t 或 n−t+1。令 s 为这两数的最大值，取相应边界层上的均匀分布。对任意自适应树，删除重复查询并在停机后按任意方式补完查询次序，则关键位出现位置是均匀 s 元子集，因为条件于记录，余下关键位仍均匀。零错误必须查尽所有关键位，否则翻转一个未查关键位即可改变答案。由均匀间隙的对称性，最后位置 J 的期望为
+**Boundary layer.** For an n-bit threshold t, the answer is whether the weight is at least t. Query in random-permutation order, stopping upon seeing t ones or n−t+1 zeros. The worst-case weights on each answer side are t and t−1, respectively, which can be coupled by set inclusion. The corresponding cost is the position of the last pivotal bit in the permutation, and the number of pivotal bits is t or n−t+1. Let s be the maximum of these two numbers, and take the uniform distribution on the corresponding boundary layer. For any adaptive tree, delete repeated queries and, after halting, complete the query order arbitrarily; then the positions of the pivotal bits form a uniform s-subset, because conditioned on the transcript the remaining pivotal bits are still uniform. A zero-error algorithm must query all pivotal bits; otherwise, flipping an unqueried pivotal bit changes the answer. By the symmetry of uniform gaps, the expectation of the last position J is
 \[
 a_n=s(n+1)/(s+1)\ge n/2.
 \]
-对 F 取各层独立乘积。固定外块和随机币后同理，任一未查关键位均可翻转异或输出，故 a(F)=∑a_n。
+For F, take the independent product of the layers. With the outer blocks and random coins fixed, the same argument applies: flipping any unqueried pivotal bit flips the XOR output, so a(F)=∑a_n.
 
-**误差与节省。** 取任意逐输入错误至多 u 的树分布。固定整个输入，比较其与翻转一个关键位后的输入，以同一随机币执行。若不查该位，两次输出相同，至少一错。因此每个关键位被漏查概率至多 2u。对某块设实际查询数 Q，剩余长度 L=n−Q，剩余关键位数 M。则 E M≤2su。下面的期望同时对输入和币取。
+**Error and savings.** Take any distribution over trees with per-input error at most u. Fix the entire input and compare it with the input obtained by flipping one pivotal bit, executed with the same random coins. If that bit is not queried, the two outputs are identical, so at least one is wrong. Hence each pivotal bit is missed with probability at most 2u. For a block, let Q be the actual number of queries, L=n−Q the remaining length, and M the number of remaining pivotal bits. Then E M≤2su. The expectations below are taken jointly over the input and the coins.
 
-记 H_r 为补完序列最后 r 项的关键位数。虽 L 随路径变化，仍有 M=H_L。令
+Let H_r be the number of pivotal bits among the last r entries of the completed sequence. Although L varies with the path, we still have M=H_L. Let
 \[
 Z=\max(\{r:1\le r\le n,\ H_r<r/4\}\cup\{0\}).
 \]
-对固定 r，展开 2 的非关键位数次方为所有非关键子集的计数。每个 j 元子集全非关键的概率至多 2^{-j}，故 E 2^{r-H_r}≤(3/2)^r。于是 Pr(H_r<r/4)≤q^r，其中 q=(3/2)/2^{3/4}<1。因此 E Z²≤∑_{r≥1}r²q^r=:C₀<∞，与块长无关。
+For fixed r, expand 2 raised to the number of nonpivotal bits as the count of all nonpivotal subsets. Every j-element subset is entirely nonpivotal with probability at most 2^{-j}, so E 2^{r-H_r}≤(3/2)^r. Hence Pr(H_r<r/4)≤q^r, where q=(3/2)/2^{3/4}<1. Therefore E Z²≤∑_{r≥1}r²q^r=:C₀<∞, independently of the block length.
 
-若 M=0，则 J≤Q；否则 L≤4M+Z。因此由 Cauchy–Schwarz，
+If M=0, then J≤Q; otherwise L≤4M+Z. Hence, by Cauchy–Schwarz,
 \[
 E(J-Q)_+\le4E M+\sqrt{C_0\Pr(M>0)}
 \le8su+\sqrt{2C_0su}\le(8+\sqrt{2C_0})n\sqrt u .
 \]
-对所有块求和，并用最坏期望不低于该乘积分布平均值。得到第一式。再用主稿引理 2 取 η=ε/2，b(d)≤a，δ≤−ln(1−ε)/k，得到第二式。有限个小 k 可由零错误策略重复后用 Markov 截断吸收。这个证明并未把单块最坏期望的下界直接相加，而是在同一输入乘积律上同时计费。
+Summing over all blocks and using the fact that the worst-case expectation is at least the average under this product distribution yields the first inequality. Applying Lemma 2 of the main manuscript with η=ε/2, b(d)≤a, and δ≤−ln(1−ε)/k then yields the second. Finitely many small k can be absorbed by repeating the zero-error strategy and applying a Markov truncation. This proof does not simply add the lower bounds on the single-block worst-case expectations; it charges all blocks simultaneously under the same product input law.
 
-**量级下界。** 取单块三位多数，均匀六个非常值输入。按主稿第 4 节的延迟采样，潜在总成本 S 为 k 个独立的 2+Bernoulli(2/3) 之和。若预算 B 不足，未确定的三元组数至少 (S−B)/3，叶子成功率至多 (2/3) 的未确定数组次方。因此对任意 h>0，平均成功率至多 Pr(S≤B+h)+(2/3)^(h/3)。取 h=k^(1/4)，应用中心极限定理。随机排列并在预算处截断给出反向界。故 R=8k/3+(√2/3)Φ⁻¹(1−ε)√k+o(√k)。在六点上的坏树质量至多 6δ，故 kb(δ)=8k/3+Oε(1)。当 ε<1/2 时，类内统一上界的平方根阶不可改进。
+**Matching order.** Take a single block of three-bit majority and the uniform distribution on the six nonconstant inputs. Under the deferred sampling of Section 4 of the main manuscript, the potential total cost S is the sum of k independent 2+Bernoulli(2/3) random variables. If the budget B is insufficient, the number of undetermined triples is at least (S−B)/3, and the leaf success probability is at most (2/3) raised to the number of undetermined triples. Therefore, for every h>0, the average success probability is at most Pr(S≤B+h)+(2/3)^(h/3). Take h=k^(1/4) and apply the central limit theorem. Random ordering and truncation at the budget give the reverse inequality. Hence R=8k/3+(√2/3)Φ⁻¹(1−ε)√k+o(√k). The mass of bad trees on the six points is at most 6δ, so kb(δ)=8k/3+Oε(1). When ε<1/2, the square-root order of the uniform upper bound within this class cannot be improved.
 
-### 推广到部分对称函数
+### Extension to Partially Symmetric Functions
 
-允许把其中 q 个阈值门替换为任意非恒定对称布尔函数。每个替换门任选一对值相反的相邻重量层，仍取关键位数较大的层。翻转关键位的论证与后缀估计不变。虽然现已不能用最后关键位位置给出零错误上界，读完 n 位也至多多花 n−s(n+1)/(s+1)=(n−s)/(s+1)<1。故 a−b(u)≤q+Ca√u。在 q=O(a/√k) 时仍有平方根上界，特别包括单个 n≥√k 的任意非恒定对称函数。
+Allow q of the threshold gates to be replaced by arbitrary nonconstant symmetric Boolean functions. For each replacement gate, choose any pair of adjacent weight levels with opposite values, and again take the layer with the larger number of pivotal bits. The pivotal-bit flipping argument and the suffix estimate remain unchanged. Although the position of the last pivotal bit no longer gives a zero-error upper bound, reading all n bits costs at most n−s(n+1)/(s+1)=(n−s)/(s+1)<1 extra queries. Thus a−b(u)≤q+Ca√u. When q=O(a/√k), the square-root upper bound still holds; this includes, in particular, a single arbitrary nonconstant symmetric function with n≥√k.
 
-## 二、允许承诺的单值布尔函数仍需要对数
+## 2. Single-Valued Boolean Functions with Promise Still Require a Logarithm
 
-设 n=⌈1/δ⌉，只讨论 n≥4。取三位多数与 n 位重复码的解码位异或。重复码输入承诺最多一个位不同于真值。一次随机读码出错至多 1/n；查三个不同位置即可精确解码。最坏零错误期望有界。取独立困难分布，多数为均匀非常值三元组，真值均匀，恰有一个均匀位置翻转。令 p=1−1/n，λ=−ln p。
+Let n=⌈1/δ⌉, and consider only n≥4. Take the XOR of three-bit majority with the decoded bit of an n-bit repetition code. The repetition-code input is promised to differ from the true value in at most one position. A single random read of the code errs with probability at most 1/n; querying three distinct positions decodes exactly. The worst-case zero-error expectation is bounded. Take the independent hard distribution in which the majority input is a uniform nonconstant triple, the true value is uniform, and exactly one uniformly random position is flipped. Let p=1−1/n and λ=−ln p.
 
-任何仅看一个码位的算法，对真值的后验最优成功率恰为 p。未查码位时成功率为 1/2。多数位未确定时其成功率至多 2/3。条件于叶子，各字段仍独立，异或的最优成功率不超过任一分量（揭示另一分量只能帮忙）。故单块若未解出多数或未读码，条件错误至少 1/3。这种事件概率至多 3δ。取潜在成本 C 为多数所需的两问或三问，均值 8/3。除上述事件外至少花 C+1 问，于是
+Any algorithm that reads only one code position has optimal posterior success probability exactly p for the true value. When no code position is queried, the success probability is 1/2. When the majority bit is undetermined, its success probability is at most 2/3. Conditioned on a leaf, the components remain independent, and the optimal success probability for the XOR is at most that of either component (revealing the other component can only help). Hence if a single block has neither resolved the majority nor read the code, its conditional error is at least 1/3. This event has probability at most 3δ. Let the potential cost C be the two or three queries needed for the majority, with mean 8/3. Outside the above events, at least C+1 queries are made, so
 \[
 11/3-12\delta\le b(\delta)\le11/3.
 \]
 
-设 S 为 k 个独立 C+1 之和，U 为多数未定或未读码的块数，T 为已确定多数且至少读两码位的块数。任意交错树的预算 B 满足 T≤B−S+4U。叶子成功率至多 (2/3)^U p^{k−U−T}，故至多
+Let S be the sum of k independent copies of C+1, let U be the number of blocks where the majority is undetermined or the code is unread, and let T be the number of blocks where the majority is determined and at least two code positions are read. The budget B of any interleaved tree satisfies T≤B−S+4U. The leaf success probability is at most (2/3)^U p^{k−U−T}, so it is at most
 \[
 p^k e^{\lambda(B-S)}(2e^{5\lambda}/3)^U.
 \]
-对充分大 k 括号至多 3/4。若 S>B，必有 U≥1。于是主稿式 (13) 的估计原样成立。S 仅多了确定偏移 k，沿用主稿定理 3 的正态尾比较给出下界。上界额外选 ⌈√k⌉ 块各多读两码位以确保正确，其余独立随机读一位，多数随机排列独立求解。与主稿相同的尾界给出
+For sufficiently large k, the parenthesized factor is at most 3/4. If S>B, then necessarily U≥1. Thus the estimate of equation (13) in the main manuscript applies verbatim. The only change in S is the deterministic shift k, so the normal-tail comparison in Theorem 3 of the main manuscript yields the lower bound. For the upper bound, additionally select ⌈√k⌉ blocks and read two more code positions in each to ensure correctness; in the remaining blocks, independently read one random position, and solve the majority independently by random ordering. The same tail bound as in the main manuscript yields
 \[
 R_\varepsilon(f_k^k)-k b_{f_k}(\delta)
 =(\sqrt2/3+o(1))\sqrt{k\ln k}.
 \]
-这里单值性没有消掉对数。把重复码直接延拓成所有输入上的多数会破坏一问误差保证，故此构造不回答完整立方体上的一般问题。
+Here single-valuedness does not eliminate the logarithm. Extending the repetition code directly to majority on all inputs would destroy the one-query error guarantee, so this construction does not settle the general problem on the full cube.
 
-## 三、无输入长度要求的全布尔条件
+## 3. A Total-Boolean Condition Without an Input-Length Requirement
 
-令 M(x) 为翻转后改变函数值的包含极小坐标集合数，M 取逐输入最大。对非恒定全布尔函数，
+Let M(x) be the number of inclusion-minimal coordinate sets whose flip changes the function value, and let M be the maximum of M(x) over inputs. For every nonconstant total Boolean function,
 \[
 M\le2^a,\qquad a-b(u)\le 2uMa.
 \]
-固定 x，对每个极小集 B，零错误树在 x 翻转 B 后必须查完 B，否则撤回一个未查翻转就会改变答案。极小集两两不可包含，故这些输入落入不同叶。先对每棵树用 Kraft 不等式，再对最优零错误策略平均并用 Jensen，得 M(x)·2⁻ᵃ≤1。任一有误差策略停机后若转录还允许相反答案，则至少漏掉一个完整极小集。每个固定集合被漏掉的概率至多 2u，由同币耦合可知。检查转录是否已决定答案不花查询，未决定才用新币零错误重做，由并集界得到第二式。由此 M=O(√k) 即可去掉对数，特别是 a≤(log₂ k)/2+O(1) 时成立。
+Fix x. For each minimal set B, a zero-error tree must query all of B after x is flipped on B; otherwise, undoing an unqueried flip would change the answer. Minimal sets are pairwise non-nested, so these inputs land in distinct leaves. Applying Kraft's inequality to each tree, then averaging over the optimal zero-error strategy and using Jensen's inequality, yields M(x)·2⁻ᵃ≤1. If, after an erroneous strategy halts, the transcript still permits the opposite answer, then at least one entire minimal set has been missed. By the common-coin coupling, each fixed set is missed with probability at most 2u. Checking whether the transcript already determines the answer costs no queries; if it does not, rerun a zero-error algorithm with fresh coins. The union bound yields the second inequality. Consequently, M=O(√k) suffices to remove the logarithm; in particular, this holds when a≤(log₂ k)/2+O(1).
 
-## 四、低成本区与反例必须满足的条件
+## 4. Low-Cost Regimes and Necessary Conditions for a Counterexample
 
-写 β=b(δ)/a、H=max{1,(1−β)√k}，固定 0<ε<1。对任意有限关系均有
+Write β=b(δ)/a and H=max{1,(1−β)√k}, and fix 0<ε<1. For every finite relation,
 \[
 \frac{R_\varepsilon(f^k)-kb(\delta)}{a\sqrt{k}}
 \le O_\varepsilon(1+\sqrt{\beta\ln H}).
 \]
-取 η=ε/(2H)，d=1−(1−ε+η)^(1/k)，w=b(d)，L=ln(1/η)。混合得到 k(w−b(δ))≤a√k/[2(1−ε)]。主稿引理 2 的重启矩界保留 w，令 s=1/[a(1+√(kw/(aL)))]。当 w>0 时，超出 kw 的预算取 L/s+ksaw/(1−sa)=aL+2√(kawL) 即可把超支概率压至 η。w=0 时直接零问。合并、取整并除以 a√k 即得结论。详见英文补充稿命题 D。
+Take η=ε/(2H), d=1−(1−ε+η)^(1/k), w=b(d), and L=ln(1/η). Mixing gives k(w−b(δ))≤a√k/[2(1−ε)]. In the restart-moment bound of Lemma 2 of the main manuscript, retain w and set s=1/[a(1+√(kw/(aL)))]. When w>0, a budget of L/s+ksaw/(1−sa)=aL+2√(kawL) above kw suffices to push the overrun probability down to η. When w=0, use zero queries directly. Combining, rounding, and dividing by a√k yields the conclusion. See Proposition D of the English supplement.
 
-若 β=O(1/ln k)，或 1−β=O(1/√k)，均可去对数。布尔函数若 b(1/3)(ln k)²=O(a)，用独立多数放大 Oε(ln k) 次便落入第一个区域。以已有平衡指针函数的位模型估计 b(1/3)=O(n log² n)、a=Ω(n²) 为例，ln k=O(√n/log n) 即足够。
+If β=O(1/ln k), or if 1−β=O(1/√k), the logarithm can be removed. For a Boolean function, if b(1/3)(ln k)²=O(a), amplifying by independent majority Oε(ln k) times places it in the first regime. For example, using the existing bit-model estimate b(1/3)=O(n log² n), a=Ω(n²) for the balanced pointer function, ln k=O(√n/log n) suffices.
 
-若某子列归一化超额趋于正无穷，必须在该子列同时有 β ln H→∞、M/√k→∞、a−(log₂ k)/2→∞。若只是无界，只对抽出的发散子列断言这些条件。尚未取得所有全布尔函数的统一判定。
+If the normalized excess tends to positive infinity along a subsequence, then along that subsequence we must simultaneously have β ln H→∞, M/√k→∞, and a−(log₂ k)/2→∞. If the excess is merely unbounded, these conditions are asserted only along the extracted divergent subsequence. No unified criterion for all total Boolean functions has yet been obtained.
 
-## 五、独立稿的审校勘误
+## 5. Review Corrections to the Independent Draft
 
-- 混合块误差原不等号反向。取 ε=3/4、ρ=1/2 即得 1−(1−ε)^(1−ρ)=1/2>3/8。第四节已改用单份混合。
-- AND 模板在十二点均匀分布上可先查控制位，一半立即停止，均值 1+(8/3)/2=7/3，低于声称的 11/3。两个模板仅依赖四位，固定无关输入、对 16 个有效输入取并集即可得 b(u)≥(1−16u)a。无需错误的平均成本下界。
-- 原稿 s 统计单坐标敏感度。对不交敏感块同样可逐块用同币耦合，得 b(u)≥(1−2u)bs(f)。因此 a−bs(f)=O(a/√k) 也足够。三次多数的 3kb 是期望上界，低成本区也可在总成本 6kb/ε 处用 Markov 截断。
-- 未采纳“临界支持必须线性增长”、抽象复核判据、所有多项式批量都满足原低成本条件等推断。这里给出的适用区间由显式不等式保证。
+- The inequality for the mixed-block error originally pointed in the wrong direction. Taking ε=3/4 and ρ=1/2 gives 1−(1−ε)^(1−ρ)=1/2>3/8. Section 4 now uses single-copy mixing.
+- On the uniform twelve-point distribution, the AND template can first query the control bit; half the cases stop immediately, giving mean 1+(8/3)/2=7/3, below the claimed 11/3. Both templates depend on only four bits; fixing the irrelevant inputs and taking the union over the 16 effective inputs yields b(u)≥(1−16u)a. No lower bound on the average cost of erroneous algorithms is needed.
+- In the original draft, s counts single-coordinate sensitivity. For disjoint sensitive blocks, the same common-coin coupling can be applied block by block, yielding b(u)≥(1−2u)bs(f). Therefore a−bs(f)=O(a/√k) is also sufficient. The 3kb cost of threefold majority is an expectation upper bound, and in the low-cost regime one can also use a Markov truncation at total cost 6kb/ε.
+- We do not adopt inferences such as "the critical support must grow linearly," the abstract review criterion, or the claim that all polynomial batch sizes satisfy the original low-cost condition. The range of applicability given here is guaranteed by explicit inequalities.
 
-## 六、文献和复算
+## 6. Literature and Recomputations
 
-- [Podder、Yao、Ye](https://d-nb.info/1367163196/34) 讨论对称函数的细粒度复杂度，包含成功率接近 1/2 的情形。本稿比较的是误差约 1/k 时的单份期望与整组硬预算。
-- [Aaronson、Ben-David、Kothari](https://arxiv.org/abs/1511.01937) 给出将部分函数扩展到全函数的技术。迁移到本题还要控制固定首项系数后的加性误差，单有复杂度量级分离不够。
-- [Ben-David 与 Kothari](https://arxiv.org/abs/2609.15063) 的全函数分离说明不能无依据地假定证书很便宜。上述正向证明仅使用翻转邻居和均匀后缀。
-- [补充稿](../../paper/boolean.pdf) 与 [整数复算](../../paper/boolean_checks.mjs) 覆盖两种版本。样例只核对离散不等式与递推，不证明渐近极限。检索没有确认首创性。
+- [Podder, Yao, and Ye](https://d-nb.info/1367163196/34) discuss fine-grained complexity of symmetric functions, including the regime where the success probability is close to 1/2. This note compares the single-copy expectation at error about 1/k with the hard budget for the entire batch.
+- [Aaronson, Ben-David, and Kothari](https://arxiv.org/abs/1511.01937) provide a technique for extending partial functions to total functions. Transferring it to the present problem also requires controlling the additive error after fixing the leading coefficient; a separation only in the order of complexity is not enough.
+- The total-function separation of [Ben-David and Kothari](https://arxiv.org/abs/2609.15063) shows that one cannot assume certificates are cheap without justification. The positive results above use only flipped neighbors and uniform suffixes.
+- The [supplement](../../paper/boolean.pdf) and the [integer recomputations](../../paper/boolean_checks.mjs) cover both versions. The examples check only discrete inequalities and recurrences; they do not prove asymptotic limits. The literature search did not confirm priority.

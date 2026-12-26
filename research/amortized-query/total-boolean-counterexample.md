@@ -1,35 +1,35 @@
-# 无承诺 total Boolean 函数的直和反例：平衡指针函数
+# A Direct-Sum Counterexample for Promise-Free Total Boolean Functions: Balanced Pointer Functions
 
-日期：2026-12-23。承接 `single-valued-counterexample.md`。上一文的 `Gap_n` 仍把输入限制在空集与半满以上集合。本文消除这一限制：构造定义在整个布尔立方体上的单值布尔函数族 `G_{n,n}`，其零错误复杂度为 `Ω(n²)`，而常数错误随机算法只需 `Õ(n)`；批量放大后取 `k=n`，即得 `R_ε(G_{n,n}^n)=Õ_ε(n²)=o(n a(G_{n,n}))`。
+Date: 2026-12-23. This continues `single-valued-counterexample.md`. The previous paper's `Gap_n` still restricted inputs to the empty set and sets of size at least half. This paper removes that restriction: we construct a family of single-valued Boolean functions `G_{n,n}` defined on the entire Boolean cube, whose zero-error complexity is `Ω(n²)`, while a constant-error randomized algorithm needs only `Õ(n)`; after batch amplification with `k=n`, we obtain `R_ε(G_{n,n}^n)=Õ_ε(n²)=o(n a(G_{n,n}))`.
 
-这里使用 GPW 型平衡指针函数作为单块分离引擎；新增部分是把它接到批量直和的反例。
+Here we use a GPW-type balanced pointer function as the single-block separation engine; the new part is connecting it to a counterexample for batch direct sum.
 
-## 1. 显式总布尔函数 `g_{n,n}`
+## 1. Explicit total Boolean function `g_{n,n}`
 
-固定偶数 `n`。取平衡有向二叉树 `T`，有 `n` 个叶，叶从左到右标号 `1,...,n`，树高 `O(log n)`。对叶 `j`，记 `T(j)∈{L,R}^{O(log n)}` 为根到叶 `j` 的路径。
+Fix an even `n`. Take a balanced directed binary tree `T` with `n` leaves, labeled `1,...,n` from left to right, of height `O(log n)`. For leaf `j`, let `T(j)∈{L,R}^{O(log n)}` be the path from the root to leaf `j`.
 
-在网格 `M=[n]×[n]` 的每个格子里放一个符号
+In each cell of the grid `M=[n]×[n]`, place a symbol
 
 \[
 (v,\ell,r,p)\in\{0,1\}\times(M\cup\{\bot\})^3.
 \]
 
-其中 `v` 是值，`ell`、`r` 是左右指针，`p` 是后指针。定义 `g_{n,n}(x)∈{0,1}`：当且仅当以下四条同时成立时输出 `1`，否则输出 `0`：
+where `v` is the value, `ell` and `r` are left/right pointers, and `p` is a back pointer. Define `g_{n,n}(x)∈{0,1}`: it outputs `1` if and only if all four conditions below hold simultaneously, and outputs `0` otherwise:
 
-1. 恰有一列 `b∈[n]`（标记列）满足该列所有 `n` 个格子的 `v=1`；
-2. 在列 `b` 中恰有一个格子 `a` 的四元组不同于 `(1,\bot,\bot,\bot)`，称 `a` 为特殊格；
-3. 对每个非标记列 `j≠b`，从 `a` 出发按路径 `T(j)` 依次走左右指针，必须无中断地到达列 `j` 中某个值为 `0` 的格 `ell_j`；
-4. 集合
+1. Exactly one column `b∈[n]` (the marked column) has `v=1` in all `n` of its cells;
+2. In column `b`, exactly one cell `a` has a tuple different from `(1,\bot,\bot,\bot)`; call `a` the special cell;
+3. For every unmarked column `j≠b`, starting from `a` and following the left/right pointers along the path `T(j)` must reach, without interruption, a cell `ell_j` of value `0` in column `j`;
+4. The set
    \[
    G=\{j∈[n]\setminus\{b\}: p(\ell_j)=a\}
    \]
-   的大小恰为 `n/2`。
+   has size exactly `n/2`.
 
-这是对任意格子赋值都有确定输出的布尔函数，因此没有 promise。
+This is a Boolean function with a deterministic output for every assignment of cells, so there is no promise.
 
-## 2. 单块两种复杂度的超线性分离
+## 2. Superlinear separation between two complexities for a single block
 
-记 `R_0^{cell}` 与 `R_1^{cell}` 为允许一次读取一个完整格子的零错误与单边错误随机查询复杂度。取 `m=n` 时，平衡指针函数满足
+Let `R_0^{cell}` and `R_1^{cell}` be the zero-error and one-sided-error randomized query complexities when one query may read an entire cell. When `m=n`, the balanced pointer function satisfies
 
 \[
 R_0^{cell}(g_{n,n})=\Omega(n^2),
@@ -38,40 +38,40 @@ R_1^{cell}(g_{n,n})=\widetilde O(n).
 \tag{1}
 \]
 
-### 2.1 单边错误上界
+### 2.1 One-sided-error upper bound
 
-正输入恰有 `n/2` 个好列，即条件 4 中的 `G`；负输入没有好列。下面构造确定性子程序 `Good(j)`，它精确判定“输入为正且 `j∈G`”，总查询数为 `O(n log n)`。
+A positive input has exactly `n/2` good columns, namely `G` in condition 4; a negative input has no good column. We construct a deterministic subroutine `Good(j)` that exactly decides "the input is positive and `j∈G`," using `O(n log n)` queries in total.
 
-记树中叶 `k` 的深度为 `h_k=O(log n)`，并记 `col(a)` 为格子 `a` 所在的列。算法如下：
+Let `h_k=O(log n)` be the depth of leaf `k` in the tree, and let `col(a)` be the column containing cell `a`. The algorithm is as follows:
 
-1. 扫描第 `j` 列的全部 `n` 个格子。对其中每个值 `v=0` 且后指针 `\pi(z)∈M` 的格子 `z`，把 `\pi(z)` 加入候选格集 `C`。令 `B=\{col(a):a∈C\}`。若 `C` 为空则拒绝。
-2. 当 `|B|≥2` 时，任取 `a∈C`，记 `b=col(a)`，再任取 `k∈B\setminus\{b\}`。从 `a` 出发按路径 `T(k)` 读左右指针：若能无中断地走满 `h_k` 步，且终点位于第 `k` 列、值为 `0`，则第 `k` 列已含零，不可能是全 `1` 列，于是删除 `C` 中所有位于第 `k` 列的候选并令 `B:=B\setminus\{k\}`；否则候选 `a` 不可能是特殊格，删除 `a`，若第 `b` 列已无候选则同时令 `B:=B\setminus\{b\}`。每次测试删去至少一个候选，故至多进行 `|C|≤n` 轮；每轮至多 `h_k=O(log n)` 次格子查询，总查询数为 `O(n log n)`。
-3. 循环结束时若 `C` 为空则拒绝。否则 `B` 只剩一列 `b`。扫描第 `b` 列的全部 `n` 个格子，检查所有值均为 `1` 且恰有一个格子 `a` 的四元组不同于 `(1,\bot,\bot,\bot)`；若不满足则拒绝。
-4. 从 `a` 出发，对每个 `k\ne b` 按路径 `T(k)` 行走至终点 `z_k`。要求每次行走均无中断，且 `z_k` 位于第 `k` 列并满足 `v(z_k)=0`。令
+1. Scan all `n` cells of column `j`. For each cell `z` with value `v=0` and back pointer `\pi(z)∈M`, add `\pi(z)` to the candidate cell set `C`. Let `B=\{col(a):a∈C\}`. If `C` is empty, reject.
+2. While `|B|≥2`, pick any `a∈C`, let `b=col(a)`, and pick any `k∈B\setminus\{b\}`. Starting from `a`, read the left/right pointers along `T(k)`: if one can walk all `h_k` steps without interruption and the endpoint lies in column `k` with value `0`, then column `k` contains a zero and cannot be an all-`1` column, so delete from `C` all candidates in column `k` and set `B:=B\setminus\{k\}`; otherwise candidate `a` cannot be the special cell, so delete `a`, and if column `b` has no candidates left, also set `B:=B\setminus\{b\}`. Each test deletes at least one candidate, so there are at most `|C|≤n` rounds; each round makes at most `h_k=O(log n)` cell queries, for `O(n log n)` queries in total.
+3. If `C` is empty when the loop ends, reject. Otherwise `B` contains only one column `b`. Scan all `n` cells of column `b`, checking that all values are `1` and that exactly one cell `a` has a tuple different from `(1,\bot,\bot,\bot)`; if not, reject.
+4. Starting from `a`, for every `k\ne b`, walk along `T(k)` to the endpoint `z_k`. Require each walk to be uninterrupted, with `z_k` in column `k` and `v(z_k)=0`. Let
    \[
    G_a=\{k\ne b:\pi(z_k)=a\}.
    \]
-   最后检查 `|G_a|=n/2`、`j\ne b` 以及 `j∈G_a`；全部通过才接受，否则拒绝。
+   Finally check `|G_a|=n/2`, `j\ne b`, and `j∈G_a`; accept only if all pass, otherwise reject.
 
-**无假阳性。** 接受时第 1–4 步直接核对了函数定义的条件 1–4；第 2 步没有把未确认的格子当作正例条件，只是删除不可能的对象，因此 `Good(j)` 接受必推出 `g_{n,n}=1` 且 `j∈G`。
+**No false positives.** When `Good(j)` accepts, steps 1–4 directly verify conditions 1–4 of the function definition; step 2 never treats an unconfirmed cell as a positive condition, but only deletes impossible objects, so acceptance by `Good(j)` implies `g_{n,n}=1` and `j∈G`.
 
-**正输入必能通过。** 设输入为正且 `j∈G`，其唯一特殊格和标记列分别为 `a^*`、`b^*`。条件 3、4 说明第 `j` 列存在端点 `z_j`，使 `v(z_j)=0` 且 `\pi(z_j)=a^*`，故第一步后 `a^*∈C`。在候选消去循环中：
+**Positive inputs always pass.** Suppose the input is positive and `j∈G`, with unique special cell `a^*` and marked column `b^*`. Conditions 3 and 4 imply that column `j` has an endpoint `z_j` with `v(z_j)=0` and `\pi(z_j)=a^*`, so after step 1, `a^*∈C`. During the candidate-elimination loop:
 
-- 若被测试的候选是 `a^*`，所选 `k\ne b^*`，条件 3 保证从 `a^*` 沿 `T(k)` 成功到达第 `k` 列的零格，因此只会删除第 `k` 列候选，不会删除 `a^*`；
-- 若某次测试成功而删除第 `k` 列全部候选，则第 `k` 列存在零；但第 `b^*` 列全部为 `1`，故不可能有 `k=b^*`，仍不会删除 `a^*`；
-- 若某次测试失败，只删除被测试的那个候选；由上一项，它不可能是 `a^*`。
+- If the tested candidate is `a^*`, the chosen `k\ne b^*`, and condition 3 guarantees that walking from `a^*` along `T(k)` reaches a zero cell in column `k`; hence only candidates in column `k` are deleted, and `a^*` is not deleted;
+- If a test succeeds and deletes all candidates in column `k`, then column `k` contains a zero; but column `b^*` is all `1`s, so `k=b^*` is impossible, and `a^*` is still not deleted;
+- If a test fails, only the tested candidate is deleted; by the previous item it cannot be `a^*`.
 
-因此循环结束时 `C` 非空且只剩标记列 `b^*`，并且 `a^*∈C`。第 3 步由条件 1、2 找到唯一的 `a^*`，第 4 步由条件 3、4 及 `j∈G` 全部通过。因此 `Good(j)` 对谓词“`g_{n,n}=1` 且 `j∈G`”给出精确判定，查询数为 `O(n log n)`。
+Therefore, when the loop ends, `C` is nonempty and contains only candidates from the marked column `b^*`, and `a^*∈C`. Step 3 finds the unique `a^*` by conditions 1 and 2, and step 4 passes by conditions 3 and 4 and `j∈G`. Hence `Good(j)` exactly decides the predicate "`g_{n,n}=1` and `j∈G`," using `O(n log n)` queries.
 
-均匀随机取 `j∈[n]` 并运行 `Good(j)`。负输入上没有好列，故永不误收；正输入恰有 `n/2` 个好列，故漏检概率为 `1/2`。这是一次单边错误 `1/2` 的随机算法，单次最多查询 `O(n log n)` 个格子。独立重复两次并取“任一次接受则接受”，负输入仍永不误收，正输入错误率降为 `(1/2)^2=1/4`，查询数仍为 `O(n log n)=Õ(n)`。记此 `1/4` 单边错误算法为 `A`。
+Choose `j∈[n]` uniformly at random and run `Good(j)`. A negative input has no good columns, so it is never falsely accepted; a positive input has exactly `n/2` good columns, so the missed-detection probability is `1/2`. This is a randomized algorithm with one-sided error `1/2`, making at most `O(n log n)` cell queries per run. Repeating it independently twice and accepting if either run accepts, negative inputs are still never falsely accepted, while the error probability on positive inputs drops to `(1/2)^2=1/4`, with the query count still `O(n log n)=Õ(n)`. Denote this one-sided-error `1/4` algorithm by `A`.
 
-### 2.2 零错误下界：完整证明
+### 2.2 Zero-error lower bound: complete proof
 
-以下证明 `R_0^{cell}(g_{n,n})≥n²/64` 对每个偶数 `n≥8` 成立。为突出结构，全程固定行数、列数都为偶数 `n`，记阈值 `r=n/2`。
+We prove below that `R_0^{cell}(g_{n,n})≥n²/64` holds for every even `n≥8`. To highlight the structure, the numbers of rows and columns are fixed to the even number `n` throughout, and we write the threshold as `r=n/2`.
 
-#### 难分布
+#### Hard distribution
 
-每个负输入由函数 `ell:[n]→[n]` 给出：
+Each negative input is given by a function `ell:[n]→[n]`:
 
 \[
 x_{i,j}=
@@ -82,28 +82,28 @@ x_{i,j}=
 \tag{2}
 \]
 
-令 `ell(1),...,ell(n)` 独立均匀取自 `[n]`，所得分布记为 `\mathsf{hard}`。每个这样的输入在每列恰有一个零且所有指针为空，所以一定是负输入。
+Let `ell(1),...,ell(n)` be drawn independently and uniformly from `[n]`, and denote the resulting distribution by `\mathsf{hard}`. Every such input has exactly one zero in each column and all pointers null, so it is certainly a negative input.
 
-#### 断言 1：未满足拒绝条件的对话总能补成正输入
+#### Claim 1: Any transcript that does not meet the rejection conditions can always be completed to a positive input
 
-假设在某段对话中：
+Suppose that in some transcript:
 
-- 只发现了 `z<r` 个零；
-- 查询总数满足 `q≤n(n-1)-2n`。
+- only `z<r` zeros have been found;
+- the total number of queries satisfies `q≤n(n-1)-2n`.
 
-令 `B` 为尚未发现零的列集合，则 `|B|=n-z≥r+1`。取 `b∈B`，再取 `G⊆B\setminus\{b\}` 且 `|G|=r`。
+Let `B` be the set of columns in which no zero has been found yet; then `|B|=n-z≥r+1`. Pick `b∈B`, then pick `G⊆B\setminus\{b\}` with `|G|=r`.
 
-从树 `T` 中删掉叶 `b`，保留全部内部结点，得到 `T'`；通向被删叶的指针置为 `\bot`。对每个 `j\ne b`，原路径 `T(j)` 仍完整存在，因为路径不经过另一个叶 `b`。
+Delete leaf `b` from tree `T`, keeping all internal nodes, to obtain `T'`; set the pointers leading to the deleted leaf to `\bot`. For every `j\ne b`, the original path `T(j)` still exists in full, because it does not pass through another leaf `b`.
 
-按如下方式重填网格，得到输入 `y`：
+Refill the grid as follows to obtain an input `y`:
 
-1. 令特殊格 `a=(\ell(b),b)`，设其值为 `1`，左右指针按 `T'` 根节点的两个孩子填写（缺失孩子记 `\bot`），后指针为 `\bot`；
-2. 对每个 `j\ne b`，把 `T'` 的叶 `j` 放在格 `(\ell(j),j)`，值填 `0`，左右指针填 `\bot`；
-3. 把 `T'` 除根以外的 `n-2` 个内部结点放进尚未查询的非叶格中，且全部放在列 `b` 之外；对放在格 `pos(u)` 的内部结点 `u`，该格填 `(0,\operatorname{pos}(u_L),\operatorname{pos}(u_R),\bot)`，缺失孩子记 `\bot`；
-4. 对 `j∈G`，设叶格中的后指针等于 `a`；对其余所有叶 `j\ne b`（包括 `j\notin B`），后指针为 `\bot`；
-5. 其余格全部填 `(1,\bot,\bot,\bot)`。
+1. Let the special cell be `a=(\ell(b),b)`, set its value to `1`, set its left and right pointers to the two children of the root of `T'` (a missing child is `\bot`), and set its back pointer to `\bot`;
+2. For each `j\ne b`, place leaf `j` of `T'` in cell `(\ell(j),j)` with value `0` and left/right pointers `\bot`;
+3. Place the `n-2` internal nodes of `T'` other than the root into unqueried non-leaf cells, all outside column `b`; for an internal node `u` placed in cell `pos(u)`, fill that cell with `(0,\operatorname{pos}(u_L),\operatorname{pos}(u_R),\bot)`, with missing children written as `\bot`;
+4. For `j∈G`, set the back pointer in the leaf cell equal to `a`; for all other leaves `j\ne b` (including `j\notin B`), set the back pointer to `\bot`;
+5. Fill all remaining cells with `(1,\bot,\bot,\bot)`.
 
-还需检查第 3 步有足够空格。列 `b` 之外共有 `n(n-1)` 个格，其中 `n-1` 个是固定叶位，故非叶格共有 `(n-1)^2` 个。至多 `q` 个已经查询，尚未查询的非叶格至少为
+It remains to check that step 3 has enough empty cells. Outside column `b` there are `n(n-1)` cells, of which `n-1` are fixed leaf positions, so there are `(n-1)^2` non-leaf cells. At most `q` have been queried, and the number of unqueried non-leaf cells is at least
 
 \[
 (n-1)^2-q
@@ -111,92 +111,92 @@ x_{i,j}=
 =n+1>n-2.
 \]
 
-所以内部结点一定能放下。
+so the internal nodes certainly fit.
 
-下面逐项核对：
+Now check each item:
 
-- **与对话一致。** 已查询的零格都在 `j\notin B` 列，仍为 `(0,\bot,\bot,\bot)`；已查询的 `1` 格仍为 `(1,\bot,\bot,\bot)`。`G⊆B` 保证 `G` 中零格尚未查询；`b∈B` 保证 `a=(\ell(b),b)` 尚未查询；内部结点只放在未查询格。
-- **条件 1。** 列 `b` 全为 `1`，每列 `j\ne b` 都有叶格值 `0`，故恰有一列全 `1`。
-- **条件 2。** 列 `b` 中只有 `a` 的四元组不同于 `(1,\bot,\bot,\bot)`。
-- **条件 3。** 从 `a` 沿原路径 `T(j)` 走，恰好到达 `(\ell(j),j)`，其为值 `0` 的叶。
-- **条件 4。** 后指针等于 `a` 的叶恰是 `G`，其大小为 `r=n/2`。
+- **Consistency with the transcript.** Queried zero cells all lie in columns `j\notin B` and remain `(0,\bot,\bot,\bot)`; queried `1` cells remain `(1,\bot,\bot,\bot)`. `G⊆B` ensures that the zero cells in `G` have not been queried; `b∈B` ensures that `a=(\ell(b),b)` has not been queried; internal nodes are placed only in unqueried cells.
+- **Condition 1.** Column `b` is all `1`s, and every column `j\ne b` has a leaf cell of value `0`, so exactly one column is all `1`s.
+- **Condition 2.** In column `b`, only `a` has a tuple different from `(1,\bot,\bot,\bot)`.
+- **Condition 3.** Walking from `a` along the original path `T(j)` reaches exactly `(\ell(j),j)`, a leaf of value `0`.
+- **Condition 4.** The leaves whose back pointer equals `a` are exactly `G`, whose size is `r=n/2`.
 
-因此 `y` 是正输入，却与原查询对话完全一致。故零错误确定性树若在难分布输入上拒绝，必须已经发现至少 `r` 个零，或已经查询超过 `n(n-1)-2n` 个格。
+Thus `y` is a positive input yet is completely consistent with the original query transcript. Therefore, if a zero-error deterministic tree rejects on a hard-distribution input, it must already have found at least `r` zeros or have queried more than `n(n-1)-2n` cells.
 
-#### 断言 2：势函数的单步期望增量
+#### Claim 2: Single-step expected increment of the potential function
 
-固定任意确定性零错误决策树 `\mathcal D`，可假定它不重复查询同一格。沿输入 `x` 查询 `t` 次后，定义：
+Fix any deterministic zero-error decision tree `\mathcal D`; we may assume it does not query the same cell twice. After `t` queries on input `x`, define:
 
-- `k_j(t,x)`：列 `j` 中已经查询的格数；
-- 若列 `j` 已经发现过零，或 `k_j(t,x)>n/2`，称列 `j` 已失守；
-- `A_t(x)`：已失守列数；
-- `B_t(x)=\sum_{j\ {\rm 未失守}} k_j(t,x)`：当前未失守列中的累计查询数；
-- `I_t(x)=A_t(x)+\frac2n B_t(x)`。
+- `k_j(t,x)`: the number of queried cells in column `j`;
+- column `j` is called fallen if a zero has already been found in column `j`, or if `k_j(t,x)>n/2`;
+- `A_t(x)`: the number of fallen columns;
+- `B_t(x)=\sum_{j\ {\rm unfallen}} k_j(t,x)`: the cumulative number of queries in currently unfallen columns;
+- `I_t(x)=A_t(x)+\frac2n B_t(x)`.
 
-若树在 `t` 次前已停机，之后不再查询，令 `I_t` 保持不变。
+If the tree has already halted before step `t`, it makes no further queries, and we keep `I_t` unchanged.
 
-**断言：**
+**Claim:**
 
 \[
 \mathbb E_{x\sim\mathsf{hard}}\!\left[I_{t+1}(x)-I_t(x)\right]\le\frac4n.
 \tag{3}
 \]
 
-在深度 `t` 的任一决策树节点上，固定到达该节点的输入等价类。设下一次查询格 `(i,j)`，且该节点尚未停机。此时 `k_j` 与哪些列已失守都只依赖已有对话。分三种情形：
+At any decision-tree node at depth `t`, fix the input equivalence class reaching that node. Suppose the next query is cell `(i,j)`, and the node has not halted. Then `k_j` and which columns are fallen depend only on the existing transcript. There are three cases:
 
-1. **列 `j` 已失守。** 新查询不改变 `A` 或 `B`，故 `ΔI=0`。
+1. **Column `j` has already fallen.** The new query changes neither `A` nor `B`, so `ΔI=0`.
 
-2. **列 `j` 尚未失守，但查询后查询数超过 `n/2`。** 因为 `n` 为偶数且查询前未失守，必有 `k_j=n/2`。无论回答是什么，查询后列 `j` 都因查询数变为 `n/2+1` 而失守：
+2. **Column `j` has not fallen, but the query count after the query exceeds `n/2`.** Since `n` is even and the column had not fallen before the query, we must have `k_j=n/2`. Regardless of the answer, after the query column `j` falls because the query count becomes `n/2+1`:
    \[
    A_{t+1}=A_t+1,\qquad B_{t+1}=B_t-\frac n2,
    \]
-   所以
+   so
    \[
    \Delta I=1-\frac2n\cdot\frac n2=0.
    \]
 
-3. **列 `j` 查询后仍不超过 `n/2`。** 此时 `k_j≤n/2-1`，且列 `j` 中没有发现过零。在给定已有对话后，`\ell(j)` 在余下 `n-k_j` 个行号中均匀分布，因此下一次查询命中零的概率为
+3. **Column `j` still has at most `n/2` queries after the query.** Then `k_j≤n/2-1`, and no zero has been found in column `j`. Given the existing transcript, `\ell(j)` is uniform over the remaining `n-k_j` row indices, so the probability that the next query hits a zero is
    \[
    p=\frac1{n-k_j}≤\frac1{n/2+1}<\frac2n.
    \]
 
-   - 命中零：列 `j` 新失守，`A` 加 `1`，`B` 减去此前的 `k_j` 次查询，故
+   - Hit a zero: column `j` newly falls, `A` increases by `1`, and `B` decreases by the previous `k_j` queries, so
      \[
      \Delta I=1-\frac2n k_j\le1.
      \]
-   - 未命中零：`A` 不变，`B` 加 `1`，故 `\Delta I=2/n`。
+   - Miss a zero: `A` is unchanged and `B` increases by `1`, so `\Delta I=2/n`.
 
-   取条件期望：
+   Taking conditional expectation:
    \[
-   \mathbb E[\Delta I\mid\text{当前节点}]
+   \mathbb E[\Delta I\mid\text{current node}]
    \le p\cdot1+(1-p)\cdot\frac2n
    \le\frac2n+\frac2n=\frac4n.
    \]
 
-三种情形覆盖所有节点，对输入等价类再取平均即得增量界 (3)。
+The three cases cover all nodes; averaging over the input equivalence class yields the increment bound (3).
 
-#### 从势函数完成下界
+#### Completing the lower bound from the potential function
 
-初始时 `I_0=0`；逐次使用增量界 (3) 并求和，得到
+Initially `I_0=0`; applying the increment bound (3) repeatedly and summing gives
 
 \[
 \mathbb E_{\mathsf{hard}}[I_t]\le\frac{4t}{n}.
 \tag{4}
 \]
 
-取
+Take
 
 \[
 t_0=\left\lfloor\frac{n^2}{16}\right\rfloor.
 \]
 
-代入 (4)：
+Substituting into (4):
 
 \[
 \mathbb E_{\mathsf{hard}}[I_{t_0}]\le\frac n4.
 \]
 
-由 Markov 不等式，
+By Markov's inequality,
 
 \[
 \Pr_{\mathsf{hard}}\!\left[I_{t_0}\ge\frac n2\right]
@@ -206,16 +206,16 @@ t_0=\left\lfloor\frac{n^2}{16}\right\rfloor.
 \tag{5}
 \]
 
-考虑事件 `I_{t_0}<n/2`。在该事件上：
+Consider the event `I_{t_0}<n/2`. On this event:
 
-- `A_{t_0}≤I_{t_0}<n/2`，所以截至第 `t_0` 次查询发现的零少于 `n/2` 个；
-- 若算法在第 `t_0` 次或之前停机，则停机时查询总数至多 `t_0`。对 `n≥8`，
+- `A_{t_0}≤I_{t_0}<n/2`, so fewer than `n/2` zeros have been found by the `t_0`-th query;
+- If the algorithm halts at or before the `t_0`-th query, then the total number of queries at halting is at most `t_0`. For `n≥8`,
   \[
   t_0=\left\lfloor\frac{n^2}{16}\right\rfloor≤n^2-3n=n(n-1)-2n.
   \]
-  于是停机时同时满足“发现零少于 `n/2`”和“查询不超过 `n(n-1)-2n`”，由断言 1 应存在与历史一致的正输入，算法输出 `0` 必错，矛盾。
+  so at halting both "fewer than `n/2` zeros found" and "at most `n(n-1)-2n` queries" hold; by Claim 1 there should exist a positive input consistent with the history, so outputting `0` must be wrong—a contradiction.
 
-所以在概率至少 `1/2` 的难分布输入上，算法必须做至少 `t_0` 次查询才可能拒绝。对所有 `n≥8`，
+Hence, on hard-distribution inputs, which occur with probability at least `1/2`, the algorithm must make at least `t_0` queries before it can reject. For all `n≥8`,
 
 \[
 \mathbb E_{\mathsf{hard}}[Q_{\mathcal D}]
@@ -225,7 +225,7 @@ t_0=\left\lfloor\frac{n^2}{16}\right\rfloor.
 \tag{6}
 \]
 
-最后用 Yao 原理。任一零错误公开随机算法 `\mathcal A` 的每个随机币结果几乎处处是一条零错误确定性树，因此
+Finally apply Yao's principle. Almost every random-coin outcome of any zero-error public-coin randomized algorithm `\mathcal A` is a zero-error deterministic tree, so
 
 \[
 a(g_{n,n})
@@ -236,36 +236,36 @@ a(g_{n,n})
 \tag{7}
 \]
 
-这证明了
+This proves
 
 \[
 \boxed{R_0^{cell}(g_{n,n})\ge\frac{n^2}{64}=\Omega(n^2).}
 \tag{8}
 \]
 
-## 3. 编码为无承诺的布尔变量
+## 3. Encoding as promise-free Boolean variables
 
-每个指针属于 `M∪{\bot}`，大小为 `n²+1`，可用
+Each pointer belongs to `M∪{\bot}`, whose size is `n²+1`, and can be encoded with
 
 \[
 \ell_n=\left\lceil\log_2(n^2+1)\right\rceil
 \]
 
-位编码；每个格子再加一个值位。于是每个 `g_{n,n}` 实例是一个长度
+bits; each cell has one additional value bit. Thus each `g_{n,n}` instance is a Boolean string of length
 
 \[
 N_n=n^2(3\ell_n+1)=O(n^2\log n)
 \]
 
-的布尔串。超出编号范围的指针码统一解释为 `\bot`。所得
+Pointer codes outside the valid range are uniformly interpreted as `\bot`. The resulting
 
 \[
 G_{n,n}:\{0,1\}^{N_n}\to\{0,1\}
 \]
 
-在整个立方体上处处定义、输出唯一，且仍是无 promise 的 total Boolean function。
+is defined everywhere on the entire cube, has a unique output, and is still a promise-free total Boolean function.
 
-一次完整格子查询可由 `3ell_n+1=O(log n)` 次位查询模拟；反过来，一次位查询蕴含于一次格子查询。因此
+One full cell query can be simulated by `3ell_n+1=O(log n)` bit queries; conversely, one bit query is subsumed by one cell query. Therefore
 
 \[
 \boxed{
@@ -277,37 +277,37 @@ D(G_{n,n})&\le N_n=O(n^2\log n).
 \tag{9}
 \]
 
-## 4. 批量直和反例
+## 4. Batch direct-sum counterexample
 
-先算位查询模型的开销。每个格子编码长度为 `1+3\ell_n=O(log n)` 位，故 `A` 的每个格查询可用 `O(log n)` 次位查询模拟。设 `A` 的单块最坏位查询数为
+First compute the cost in the bit-query model. Each cell encoding has length `1+3\ell_n=O(log n)` bits, so each cell query of `A` can be simulated by `O(log n)` bit queries. Let the single-block worst-case bit-query count of `A` be
 
 \[
 r_n=O(n\log^2 n)=\widetilde O(n).
 \]
 
-现在固定批量数 `k` 和误差参数 `\varepsilon∈(0,1)`。对 `k` 块中的每一块独立重复运行 `A` 共
+Now fix batch size `k` and error parameter `\varepsilon∈(0,1)`. For each of the `k` blocks, run `A` independently
 
 \[
 t=\left\lceil\log_4\frac{4k}{\varepsilon}\right\rceil=O\left(\log\frac{k}{\varepsilon}\right)
 \]
 
-次，并取“任一次接受则接受”。对单块：
+times and accept if any run accepts. For a single block:
 
-- 若该块为负输入，`A` 的每次运行都必拒绝，故整块永不误收；
-- 若该块为正输入，只有 `t` 次运行全部拒绝才出错，概率至多
+- If the block is a negative input, every run of `A` rejects, so the block is never falsely accepted;
+- If the block is a positive input, an error occurs only if all `t` runs reject, with probability at most
   \[
   (1/4)^t
   \le (1/4)^{\log_4(4k/\varepsilon)}
   =\frac{\varepsilon}{4k}.
   \]
 
-每块最多做 `t r_n` 次位查询，且此上界对每个随机币结果、每个输入都成立。对 `k` 块独立执行后，整批出错只可能来自某个正块被全部拒绝；由并集界，整批错误概率至多
+Each block makes at most `t r_n` bit queries, and this upper bound holds for every random-coin outcome and every input. After running independently on the `k` blocks, a batch error can only come from some positive block being rejected in all runs; by the union bound, the batch error probability is at most
 
 \[
 k\cdot\frac{\varepsilon}{4k}=\frac{\varepsilon}{4}<\varepsilon.
 \]
 
-故存在满足硬查询预算 `k t r_n` 的批量算法，于是
+Hence there is a batch algorithm with hard query budget `k t r_n`, so
 
 \[
 R_\varepsilon(G_{n,n}^k)
@@ -319,7 +319,7 @@ O_\varepsilon\!\left(k n\log^2 n\log\frac{k}{\varepsilon}\right)
 \tag{10}
 \]
 
-取批量 `k=n`。由式 (8)、(9)、(10)，
+Take batch size `k=n`. By (8), (9), and (10),
 
 \[
 R_\varepsilon(G_{n,n}^n)
@@ -329,7 +329,7 @@ R_\varepsilon(G_{n,n}^n)
 a(G_{n,n})\ge\frac{n^2}{64},
 \]
 
-从而
+and therefore
 
 \[
 \boxed{
@@ -343,7 +343,7 @@ O_\varepsilon\!\left(
 \tag{11}
 \]
 
-而
+Moreover,
 
 \[
 D(G_{n,n})\le N_n=O(n^2\log n),
@@ -351,13 +351,13 @@ D(G_{n,n})\le N_n=O(n^2\log n),
 D(G_{n,n})\sqrt n=O(n^{2.5}\log n)=o(n^3).
 \]
 
-因此对任意常数 `C>0`，加性直和界
+Thus for any constant `C>0`, the additive direct-sum bound
 
 \[
 R_\varepsilon(f^k)\ge k a(f)-C D(f)\sqrt k
 \]
 
-在 `k=n` 时要求
+at `k=n` would require
 
 \[
 R_\varepsilon(G_{n,n}^n)
@@ -366,25 +366,25 @@ n\,a(G_{n,n})-C D(G_{n,n})\sqrt n
 =\Omega(n^3),
 \]
 
-但左边的显式上界是 `\widetilde O_\varepsilon(n^2)=o(n^3)`，矛盾。故这种加性 `O(D\sqrt k)` 界在无承诺 total Boolean 函数上同样失败。
+but the explicit upper bound on the left is `\widetilde O_\varepsilon(n^2)=o(n^3)`, a contradiction. Hence such additive `O(D\sqrt k)` bounds also fail for promise-free total Boolean functions.
 
-固定 `n` 后，按上界比较，当 `t r_n` 达到确定性零错误算法的 `D(G_{n,n})=O(n^2\log n)` 时，可直接改跑该零错误算法，回到固定单块尺度。由 `r_n=O(n\log^2 n)`，对应转折尺度约为
+After fixing `n`, comparing the upper bounds, when `t r_n` reaches `D(G_{n,n})=O(n^2\log n)` of the deterministic zero-error algorithm, one can switch directly to that zero-error algorithm and return to the fixed single-block scale. Since `r_n=O(n\log^2 n)`, the corresponding transition scale is approximately
 
 \[
 k\asymp \exp\!\left(\Omega\!\left(\frac{n}{\polylog n}\right)\right),
 \]
 
-而本文取 `k=n`，远小于指数级转折尺度，因此给出的是 `n` 与 `k` 同时增长时的统一反例，与固定 `n`、令 `k→∞` 的极限定理并不冲突。
+while this paper takes `k=n`, far below the exponential transition scale; thus this gives a uniform counterexample when `n` and `k` grow together, and does not conflict with the limit theorem for fixed `n` and `k→∞`.
 
-## 5. 传播边界
+## 5. Scope of propagation
 
-- `G_{n,n}` 定义在完整布尔立方体上，每个输入均输出一个布尔值；
-- 查询是编码后的位坐标，属于标准判定树模型；
-- 没有 promise、没有多输出合法关系、没有辅助输入；
-- 下界 `Ω(n²)` 是无条件随机零错误查询下界，上界 `Õ(n)` 是显式随机查询算法。
+- `G_{n,n}` is defined on the entire Boolean cube, and every input outputs a Boolean value;
+- queries are encoded bit coordinates, in the standard decision-tree model;
+- there is no promise, no multi-output valid relation, and no auxiliary input;
+- the lower bound `Ω(n²)` is an unconditional randomized zero-error query lower bound, and the upper bound `Õ(n)` is an explicit randomized query algorithm.
 
-## 6. 复算
+## 6. Reproduction
 
-- `research/amortized-query/total_boolean_counterexample.mjs` 实现格子定义、平衡树路径遍历、完整正负判定和 `Good(j)` 候选消去；它核对 1,020 次 `Good(j)` 决策对照、192 个随机扰动输入、带垃圾候选的消去轮次、零错误势函数常数与批量并集界，并保留 8 个基础正负例检查；
-- 结果写入 `research/amortized-query/total_boolean_results.json`；
-- 运行 `node research/amortized-query/verify-all.mjs` 可连同固定有限任务、`Search_n`、`Exclude_n`、`Gap_n` 一起全量复算，摘要写入 `verification-summary.json`。
+- `research/amortized-query/total_boolean_counterexample.mjs` implements the cell definition, balanced-tree path traversal, full positive/negative decision procedure, and `Good(j)` candidate elimination; it checks 1,020 `Good(j)` decision comparisons, 192 randomly perturbed inputs, elimination rounds with junk candidates, the zero-error potential-function constant and the batch union bound, and retains 8 basic positive/negative checks;
+- results are written to `research/amortized-query/total_boolean_results.json`;
+- running `node research/amortized-query/verify-all.mjs` performs a full recalculation together with the fixed finite tasks, `Search_n`, `Exclude_n`, and `Gap_n`, and writes the summary to `verification-summary.json`.

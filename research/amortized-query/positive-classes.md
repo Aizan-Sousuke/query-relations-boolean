@@ -1,32 +1,32 @@
-# 增长任务族的正面可证类：固定块直积与承诺搜索 `S_{n,m}`
+# Provable Positive Classes of Growing Task Families: Fixed-Block Direct Products and Promise Search `S_{n,m}`
 
-日期：2026-12-23。承接 `general-case.md`、`general-family.md` 与 `uniform-direct-sum.md`。前文已经给出固定有限任务的精确摊销极限、一般增长族的剖面判据和三类反例；本文补上“除了判据和反例，哪些增长族可以正面证明强直和”的整类结果。
+Date: 2026-12-23. Building on `general-case.md`, `general-family.md`, and `uniform-direct-sum.md`, earlier work has given the exact amortized limit for fixed finite tasks, the profile criterion for general growing families, and three classes of counterexamples; this paper adds whole-class results answering “besides criteria and counterexamples, which growing families admit a positive proof of strong direct sum”.
 
-本文所有证明都针对硬预算随机查询复杂度 `R_ε`，不需要调用 Blais–Brody 或 Suruga 的期望成本定理，也不把通信复杂度结论搬进查询模型。
+All proofs in this paper concern the hard-budget randomized query complexity `R_ε`; they do not invoke the expected-cost theorems of Blais–Brody or Suruga, nor do they transfer communication-complexity conclusions into the query model.
 
-## 0. 两类正面结果
+## 0. Two Classes of Positive Results
 
-记 `f_m = ∏_{i=1}^s g_i^{m_i}` 为固定有限查询任务 `g_1,...,g_s` 的直积，`N=∑m_i`，批量大小为 `k`。
+Write `f_m = ∏_{i=1}^s g_i^{m_i}` for the direct product of fixed finite query tasks `g_1,...,g_s`, with `N=∑m_i` and batch size `k`.
 
-1. **固定块直积类（定理 1）。** 对任意固定有限任务库 `{g_1,...,g_s}`（允许关系、promise、多输出），只要 `a(g_i)>0`，就有只依赖任务库与 `ε` 的常数 `C_ε`，使任意非零重数 `(m_1,...,m_s)`、任意 `k≥1` 都满足
+1. **The fixed-block direct-product class (Theorem 1).** For any fixed finite library of tasks `{g_1,...,g_s}` (relations, promises, and multiple outputs allowed), as long as `a(g_i)>0`, there is a constant `C_ε` depending only on the task library and `ε` such that every nonzero multiplicity vector `(m_1,...,m_s)` and every `k≥1` satisfy
    \[
    \left|\frac{R_\varepsilon(f_m^k)}{k\,a(f_m)}-1\right|
    \le \frac{C_\varepsilon}{\sqrt{kN}}.
    \tag{0.1}
    \]
-   特别地，`k=1` 时也有
+   In particular, for `k=1` one also has
    \[
    R_\varepsilon(g^N)=N\,a(g)\pm O_{\varepsilon,g}(\sqrt N).
    \tag{0.2}
    \]
-   因此“规模增长”本身并不破坏硬预算强直和；只要增长来自固定有限积木的重复，误差就是总块数的 `-1/2` 次方，而不是判据。
+   Thus “scale growth” by itself does not destroy the hard-budget strong direct sum; as long as the growth comes from repetitions of a fixed finite set of building blocks, the error is the `-1/2` power of the total number of blocks rather than a criterion.
 
-2. **承诺搜索族 `S_{n,m}`（定理 2）。** 输入满足 `S⊆[n]`、`|S|≥m`（`1≤m<n`），成员查询后输出任一 `i∈S`。其单块零错误最坏期望复杂度精确为
+2. **The promise search family `S_{n,m}` (Theorem 2).** The input is a set `S⊆[n]` with `|S|≥m` (`1≤m<n`); after membership queries, the algorithm outputs any `i∈S`. Its exact single-block zero-error worst-case expected complexity is
    \[
    a_{n,m}=\frac{n+1}{m+1}-\frac{1}{\binom{n}{m}}.
    \tag{0.3}
    \]
-   对所有 `n,m,k,ε`，只要
+   For all `n,m,k,ε`, whenever
    \[
    k\ge \frac{c_\varepsilon}{C_0}
    \max\left\{1,\frac{(m+1)^4}{n^2}\right\},
@@ -35,7 +35,7 @@
    C_0=\frac{7e}{2},
    \tag{0.4}
    \]
-   就有
+   we have
    \[
    \left|\frac{R_\varepsilon(S_{n,m}^k)}{k\,a_{n,m}}-1\right|
    \le \frac{C_\varepsilon}{\sqrt k},
@@ -43,121 +43,121 @@
    C_\varepsilon=\max\left\{\sqrt{14e\,c_\varepsilon},\ \sqrt{\frac8\varepsilon}+1\right\}.
    \tag{0.5}
    \]
-   右侧不依赖 `n` 或 `m`。固定 `m`、`m≤c√n` 等情形中 (0.4) 自动满足或只需常数级 `k`；即使 `m=Θ(n)`，条件也仅要求 `k≳_ε n²`，仍是一整片可无限增长的正面区域。
+   The right-hand side does not depend on `n` or `m`. For fixed `m`, for `m≤c√n`, and in similar cases, (0.4) is automatically satisfied or requires only constant-order `k`; even when `m=Θ(n)`, the condition requires only `k≳_ε n²`, which is still an entire positive region capable of unbounded growth.
 
-两类结果覆盖不同方向：定理 1 允许任意有限任务（多输出、promise 均可）作积木，限制是积木本身不随 `n` 变化；定理 2 允许积木规模 `n` 和阈值 `m` 一起增长，限制是任务属于承诺搜索族并满足显式批量门槛。
+The two classes cover different directions: Theorem 1 allows arbitrary finite tasks (including multiple outputs and promises) as building blocks, with the restriction that the building blocks themselves do not vary with `n`; Theorem 2 allows the block size `n` and threshold `m` to grow together, with the restriction that the task belongs to the promise search family and satisfies an explicit batch threshold.
 
-## 1. 固定块直积类
+## 1. The Fixed-Block Direct-Product Class
 
-### 1.1 有限任务的局部二次线性化
+### 1.1 Local Quadratic Linearization of Finite Tasks
 
-对任意有限查询任务 `g`，定义
+For any finite query task `g`, define
 
 \[
 V_g(t)=\max_{p\in\Delta(\mathcal T)}\min_x
-\mathbb E_{T\sim p}\!\left[e^{-tQ_T(x)}\mathbf 1\{T(x)\text{ 合法}\}\right],
+\mathbb E_{T\sim p}\!\left[e^{-tQ_T(x)}\mathbf 1\{T(x)\text{ legal}\}\right],
 \qquad K_g(t)=-\ln V_g(t).
 \tag{1.1}
 \]
 
-**引理 1.** 若 `a(g)>0`，则存在 `t_g>0`、`C_g>0`，使
+**Lemma 1.** If `a(g)>0`, then there exist `t_g>0` and `C_g>0` such that
 \[
 K_g(t)\ge a(g)\,t-C_g t^2,
 \qquad 0<t\le t_g.
 \tag{1.2}
 \]
 
-**证明.** 删去重复查询后，总可以把确定性树限制在一个有限集合 `\mathcal T` 中，且存在统一深度上界 `B<∞`。记 `\mathcal T_{\rm bad}=\mathcal T\setminus\mathcal T_0`，其中 `\mathcal T_0` 是全局零错误树；令 `M_{\rm bad}=|\mathcal T_{\rm bad}|`（空集时取 `1`）。
+**Proof.** After removing repeated queries, deterministic trees can always be restricted to a finite set `\mathcal T`, and there is a uniform depth bound `B<∞`. Write `\mathcal T_{\rm bad}=\mathcal T\setminus\mathcal T_0`, where `\mathcal T_0` is the set of globally zero-error trees; let `M_{\rm bad}=|\mathcal T_{\rm bad}|` (take `1` if the set is empty).
 
-对一个分布 `p`，记它在坏树上的总质量为 `α`，记
+For a distribution `p`, let its total mass on bad trees be `α`, and write
 \[
-v(p,t)=\min_x\mathbb E_{T\sim p}[e^{-tQ_T(x)}\mathbf 1\{T(x)\text{ 合法}\}].
+v(p,t)=\min_x\mathbb E_{T\sim p}[e^{-tQ_T(x)}\mathbf 1\{T(x)\text{ legal}\}].
 \]
-若 `α>0`，取一棵 `p`-质量至少为 `α/M_{\rm bad}` 的坏树；它在某个输入 `x_0` 上给出非法输出，故
+If `α>0`, choose a bad tree of `p`-mass at least `α/M_{\rm bad}`; it produces an illegal output on some input `x_0`, so
 \[
 v(p,t)\le 1-\frac{\alpha}{M_{\rm bad}}.
 \tag{1.3}
 \]
-若 `α=0`，即 `p` 支撑在零错误树上，取使 `\mathbb E_pQ(x_0)\ge a(g)` 的输入（由 `a(g)` 的定义）。由于 `0≤Q≤B`，`e^{-tq}` 的凸性给出弦上界
+If `α=0`, that is, `p` is supported on zero-error trees, choose an input x_0 with `\mathbb E_pQ(x_0)\ge a(g)` (by the definition of `a(g)`). Since `0≤Q≤B`, convexity of `e^{-tq}` gives the chord upper bound
 \[
 \mathbb E_{p}e^{-tQ(x_0)}
 \le 1-\frac{\mathbb E_pQ(x_0)}B(1-e^{-tB})
 \le 1-a(g)t+\frac{a(g)B}{2}t^2,
 \tag{1.4}
 \]
-其中用了 `1-e^{-u}≥u-u^2/2`。
+where we used `1-e^{-u}≥u-u^2/2`.
 
-对一般的 `α`，分两种情况：
+For general `α`, consider two cases:
 
-- 若 `α≥M_{\rm bad}a(g)t`，由 (1.3) 直接有 `v(p,t)≤1-a(g)t`；
-- 若 `0<α<M_{\rm bad}a(g)t`，写 `p=(1-α)p_0+α p_1`，其中 `p_0` 零错误。先取 (1.4) 中对应的 `x_0`，则
+- If `α≥M_{\rm bad}a(g)t`, then (1.3) directly gives `v(p,t)≤1-a(g)t`;
+- If `0<α<M_{\rm bad}a(g)t`, write `p=(1-α)p_0+α p_1`, where `p_0` is zero-error. First take the corresponding `x_0` in (1.4); then
   \[
   v(p,t)\le (1-\alpha)\mathbb E_{p_0}e^{-tQ(x_0)}+\alpha
   \le 1-a(g)t+M_{\rm bad}a(g)^2t^2+\frac{a(g)B}{2}t^2.
   \]
 
-所以对所有 `p` 有
+Thus for all `p`,
 \[
 V_g(t)\le 1-a(g)t+C_1t^2,
 \qquad
 C_1=M_{\rm bad}a(g)^2+\frac{a(g)B}{2}.
 \tag{1.5}
 \]
-取足够小的 `t_g>0`，使 `a(g)t_g+C_1t_g^2≤1/2` 且 `a(g)t-C_1t²≥0`。由 `-\ln(1-u)≥u` 得
+Take `t_g>0` sufficiently small that `a(g)t_g+C_1t_g^2≤1/2` and `a(g)t-C_1t²≥0`. Using `-\ln(1-u)≥u`, we obtain
 \[
 K_g(t)=-\ln V_g(t)\ge a(g)t-C_1t^2.
 \]
-取 `C_g=C_1` 即得 (1.2)。证毕。
+Setting `C_g=C_1` yields (1.2). ∎
 
-**引理 1′（混合直积的剖面可加性）.** 对任意两个有限任务 `h_1,h_2` 和任意 `t>0`，若乘积任务每次只查询其中一个分量的变量，则
+**Lemma 1′ (Profile Additivity for Mixed Direct Products).** For any two finite tasks `h_1,h_2` and any `t>0`, if the product task queries variables from only one component at a time, then
 \[
 V_{h_1\times h_2}(t)=V_{h_1}(t)V_{h_2}(t),
 \qquad
 K_{h_1\times h_2}(t)=K_{h_1}(t)+K_{h_2}(t).
 \]
 
-**证明.** 下界方向：分别取达到 `V_{h_1}(t)`、`V_{h_2}(t)` 的单块随机策略分布，并在两个分量上独立运行。权重与查询数都按分量相乘、相加，故对每个乘积输入，期望加权成功率分解为两个单块因子之积，至少为 `V_{h_1}(t)V_{h_2}(t)`。
+**Proof.** Lower-bound direction: take single-block randomized-strategy distributions attaining `V_{h_1}(t)` and `V_{h_2}(t)` respectively, and run them independently on the two components. Both the weight and the query count multiply and add across components, so for every product input the expected weighted success probability factors as the product of the two single-block factors, which is at least `V_{h_1}(t)V_{h_2}(t)`.
 
-上界方向：对任意单块输入分布 `\mu_1,\mu_2` 和任意允许跨分量交错查询的确定性乘积树 `T`，按 `T` 的高度归纳应用权重乘积引理，有
+Upper-bound direction: for any single-block input distributions `\mu_1,\mu_2` and any deterministic product tree `T` allowing interleaved queries across components, applying the weight-product lemma by induction on the height of `T` gives
 \[
 \mathbb E_{\mu_1\times\mu_2}\!\left[
-e^{-tQ_T}\mathbf 1\{T\text{ 在两个分量上都合法}\}
+e^{-tQ_T}\mathbf 1\{T\text{ is legal on both components}\}
 \right]\le W_{\mu_1}(t)W_{\mu_2}(t).
 \]
-对 `\mu_1,\mu_2` 取下确界，再用有限极小极大得到
+Taking the infimum over `\mu_1,\mu_2`, and then using finite minimax, yields
 \[
 V_{h_1\times h_2}(t)
 \le \min_{\mu_1,\mu_2}W_{\mu_1}(t)W_{\mu_2}(t)
 =V_{h_1}(t)V_{h_2}(t).
 \]
-结合下界即得 `V` 的乘积公式，取负对数得 `K` 的可加性。证毕。
+Combining with the lower bound gives the product formula for `V`, and taking negative logarithms gives additivity of `K`. ∎
 
-反复应用引理 1′，并结合同一任务幂的精确乘法性质 `K_{f^k}(t)=kK_f(t)`（见 `general-case.md`），得到
+Applying Lemma 1′ repeatedly, together with the exact multiplicativity property `K_{f^k}(t)=kK_f(t)` for powers of the same task (see `general-case.md`), yields
 \[
 K_{F_m^k}(t)
 =\sum_{i=1}^s k\,m_i K_{g_i}(t).
 \]
 
-### 1.2 定理 1
+### 1.2 Theorem 1
 
-设 `g_1,...,g_s` 是有限个固定有限查询任务，令 B(g_i) 为所用最优策略的路径深度上界，可取输入位置数。
+Let `g_1,...,g_s` be finitely many fixed finite query tasks, and let B(g_i) be an upper bound on the path depth of the optimal strategy used, which may be taken as the number of input positions.
 \[
 a_i=a(g_i)>0,\qquad B_i=B(g_i).
 \]
-由引理 1 取出 `t_i,C_i`，令
+By Lemma 1, choose `t_i,C_i`, and set
 \[
 t_*=\min_i t_i,\quad
 C_*=\max_i C_i,\quad
 a_{\min}=\min_i a_i,\quad
 B_{\max}=\max_i B_i.
 \]
-对非负整数向量 `m=(m_1,...,m_s)`，`N=∑_i m_i≥1`，记
+For the nonnegative integer vector `m=(m_1,...,m_s)`, with `N=∑_i m_i≥1`, write
 \[
 F_m=\prod_{i=1}^s g_i^{m_i},\qquad
 a(F_m)=\sum_i m_i a_i.
 \]
 
-**定理 1.** 对任意 `0<ε<1`、任意 `m` 和 `k≥1`，令
+**Theorem 1.** For any `0<ε<1`, any `m`, and any `k≥1`, let
 \[
 c_\varepsilon=-\ln(1-\varepsilon),\qquad
 C_{\rm low}=\max\left\{2\sqrt{C_*c_\varepsilon},\ \frac{2c_\varepsilon}{t_*}\right\},
@@ -169,7 +169,7 @@ C_\varepsilon=\max\left\{
 \right\}.
 \tag{1.6}
 \]
-则
+then
 \[
 \boxed{
 \left|\frac{R_\varepsilon(F_m^k)}{k\,a(F_m)}-1\right|
@@ -178,19 +178,19 @@ C_\varepsilon=\max\left\{
 \tag{1.7}
 \]
 
-**证明.**
+**Proof.**
 
-**上界。** 对 `F_m` 的每个 `g_i` 副本独立运行达到 `a_i` 的零错误最优随机策略。总查询数 `Q` 的均值至多为 `k a(F_m)`；每个 `g_i` 副本的查询数位于 `[0,B_i]`，故方差至多 `B_i²/4`。独立性给出
+**Upper bound.** On each copy of `g_i` in `F_m`, run independently an optimal zero-error randomized strategy attaining `a_i`. The total query count `Q` has mean at most `k a(F_m)`; on each copy of `g_i`, the query count lies in `[0,B_i]`, so its variance is at most `B_i²/4`. Independence gives
 \[
 \operatorname{Var}(Q)\le \frac{k}{4}\sum_i m_iB_i^2\le \frac{kN}{4}B_{\max}^2.
 \]
-Chebyshev 不等式给出
+Chebyshev's inequality gives
 \[
 R_\varepsilon(F_m^k)
 \le k a(F_m)+\frac{B_{\max}}2\sqrt{\frac{kN}{\varepsilon}}+1.
 \tag{1.8}
 \]
-除以 `A=k a(F_m)≥a_{\min}kN`，并用 `kN≥√(kN)`，得
+Dividing by `A=k a(F_m)≥a_{\min}kN` and using `kN≥√(kN)` yields
 \[
 \frac{R_\varepsilon(F_m^k)}{A}
 \le 1+
@@ -198,7 +198,7 @@ R_\varepsilon(F_m^k)
 \tag{1.9}
 \]
 
-**下界。** 令 `M=kN` 为总块数。对 `0<t≤t_*`，乘法性与引理 1 给出
+**Lower bound.** Let `M=kN` be the total number of blocks. For `0<t≤t_*`, multiplicativity and Lemma 1 give
 \[
 K_{F_m^k}(t)
 =\sum_i k m_i K_{g_i}(t)
@@ -206,71 +206,71 @@ K_{F_m^k}(t)
 \ge A t-C_*Mt^2.
 \tag{1.10}
 \]
-由通用剖面下界，
+By the general profile lower bound,
 \[
 R_\varepsilon(F_m^k)
 \ge \max_{0<t\le t_*}\frac{K_{F_m^k}(t)-c_\varepsilon}{t}
 \ge A-\min_{0<t\le t_*}\left(C_*Mt+\frac{c_\varepsilon}{t}\right).
 \tag{1.11}
 \]
-若 `M≥c_\varepsilon/(C_*t_*²)`，二次函数在 `t=\sqrt{c_\varepsilon/(C_*M)}` 处取最小值 `2\sqrt{C_*c_\varepsilon M}`；否则最小值在 `t=t_*` 处，且不超过 `2c_\varepsilon/t_*`。而 `M≥1`，所以两种情况统一给出
+If `M≥c_\varepsilon/(C_*t_*²)`, the quadratic attains its minimum `2\sqrt{C_*c_\varepsilon M}` at `t=\sqrt{c_\varepsilon/(C_*M)}`; otherwise the minimum occurs at `t=t_*` and is at most `2c_\varepsilon/t_*`. Since `M≥1`, both cases jointly yield
 \[
 R_\varepsilon(F_m^k)\ge A-C_{\rm low}\sqrt M.
 \tag{1.12}
 \]
-结合 `A≥a_{\min}M`，得到
+Combining this with `A≥a_{\min}M` yields
 \[
 \frac{R_\varepsilon(F_m^k)}{A}\ge 1-\frac{C_{\rm low}}{a_{\min}\sqrt M}.
 \tag{1.13}
 \]
-与 (1.9) 合并即得 (1.7)。证毕。
+Combining with (1.9) yields (1.7). ∎
 
-### 1.3 直接推论
+### 1.3 Immediate Consequences
 
-1. **固定任务的整批增长。** 取单一积木 `g`，`F_m=g^N`。则 `k=1` 也有 `R_ε(g^N)=Na(g)+O(√N)`；`k` 和 `N` 同时增长时误差为 `O(1/√(kN))`。这比只对固定 `g` 令 `k→∞` 更强，因为它显式允许“一次要输出的总副本数”随规模增长。
-2. **任意混合积木。** 只要任务库有限且每个积木 `a_i>0`，就可以按任意比例混合、任意顺序增长；常数不依赖各重数，只依赖有限库与 `ε`。
-3. **多输出、promise 与 total Boolean 均可作积木。** 引理 1 对总关系成立，所以 `Majority_3`（total Boolean）、`Search_3`（promise 关系）、`Exclude_3`（多输出）可放进同一个任务库。反例 `Exclude_n` 之所以失败，不是“块数增长”，而是它的单个块本身随 `n` 改变、零查询猜测成功 `1-1/n→1`，无法由固定有限库生成。
-4. 示例统一二次常数取 1/8。Majority_3 随机排列查到多数确定，Search_3 随机排列查到命中或可推断，每个输入的查询数范围长度至多 1。由 Hoeffding 引理得 K≥at−t²/8。Exclude_3 直接一问，K≥t 在 t≤0.08 成立。脚本只做抽样核对。
+1. **Whole-batch growth of a fixed task.** Take a single building block `g`, with `F_m=g^N`. Then even for `k=1`, `R_ε(g^N)=Na(g)+O(√N)`; when `k` and `N` grow together, the error is `O(1/√(kN))`. This is stronger than merely letting `k→∞` for fixed `g`, because it explicitly allows “the total number of copies to be output at once” to grow with scale.
+2. **Arbitrary mixed building blocks.** As long as the task library is finite and every building block has `a_i>0`, one may mix them in arbitrary proportions and grow them in any order; the constants do not depend on the multiplicities, only on the finite library and `ε`.
+3. **Multiple outputs, promises, and total Boolean tasks can all serve as building blocks.** Lemma 1 holds for total relations, so `Majority_3` (total Boolean), `Search_3` (a promise relation), and `Exclude_3` (multiple outputs) can be placed in the same task library. The counterexample `Exclude_n` fails not because of “growth in the number of blocks”, but because its individual block itself varies with `n`, and a zero-query guess succeeds with probability `1-1/n→1`, so it cannot be generated by a fixed finite library.
+4. For the examples, the uniform quadratic constant is taken as 1/8. For Majority_3, a random permutation finds the majority once it is determined; for Search_3, a random permutation finds a hit or allows inference; the range of the query count for each input has length at most 1. Hoeffding's lemma gives K≥at−t²/8. For Exclude_3, a single direct query gives K≥t, valid for t≤0.08. The script performs only sampling checks.
 
-## 2. 承诺搜索族 `S_{n,m}`
+## 2. The Promise Search Family `S_{n,m}`
 
-### 2.1 定义、精确单块复杂度与上界
+### 2.1 Definition, Exact Single-Block Complexity, and Upper Bound
 
-设 `1≤m<n`。任务 `S_{n,m}` 的输入是满足 `|S|≥m` 的集合 `S⊆[n]`，查询“`i∈S` 吗”，输出任一 `i∈S`。`m=1` 就是原有 `Search_n`；`m=n-1` 则退化为“排除一个编号后输出任意另一个编号”的 `Exclude_n` 型任务。
+Let `1≤m<n`. The input to the task `S_{n,m}` is a set `S⊆[n]` with `|S|≥m`; query “is `i∈S`?” and output any `i∈S`. The case `m=1` is the original `Search_n`; `m=n-1` degenerates to an `Exclude_n`-type task of “excluding one index and outputting any other index”.
 
-**命题 2.** `S_{n,m}` 的零错误最坏期望查询数为
+**Proposition 2.** The zero-error worst-case expected query count of `S_{n,m}` is
 \[
 a_{n,m}=\frac{n+1}{m+1}-\frac{1}{\binom{n}{m}}.
 \tag{2.1}
 \]
 
-**证明.** 上界：均匀随机排列 `[n]`，按该顺序查询直到首次命中；若已出现 `n-m` 个零，则剩余必全为 1，直接输出，不再查询。最坏输入为 `|S|=m`。记 `T` 为随机排列中首个 `S` 元素的位置，则查询数 `Q=\min(T,n-m)`。由尾概率
+**Proof.** Upper bound: take a uniformly random permutation of `[n]` and query in that order until the first hit; if `n-m` zeros have appeared, all remaining entries must be 1, so output directly without further queries. The worst-case inputs have `|S|=m`. Let `T` be the position of the first element of `S` in the random permutation; then the query count is `Q=\min(T,n-m)`. From the tail probability
 \[
 \Pr[T>q]=\frac{\binom{n-q}{m}}{\binom{n}{m}},
 \]
-得到
+we obtain
 \[
 \mathbb E Q
 =\sum_{q=0}^{n-m-1}\Pr[T>q]
 =\frac{\binom{n+1}{m+1}-1}{\binom{n}{m}}
 =\frac{n+1}{m+1}-\frac{1}{\binom{n}{m}}.
 \]
-下界：取均匀随机 `m` 元子集作为输入分布。任一确定性零错误树在未见 1 之前，下一个查询命中的条件概率只由剩余数量和剩余 1 的个数决定，与选择哪个元素无关；在剩余恰为 `m` 个全为 1 时可免费输出。因此每棵确定性零错误树在该分布下的期望查询数至少为上式，及时停止的树取等号。由 Yao 原理，零错误随机最坏期望至少为该值。证毕。
+Lower bound: take a uniformly random `m`-element subset as the input distribution. For any deterministic zero-error tree, before a 1 has been seen, the conditional probability that the next queried element is a hit depends only on the remaining count and the number of remaining 1s, not on which element is chosen; when exactly `m` remaining elements are all 1, the output can be given for free. Hence every deterministic zero-error tree has expected query count at least the expression above under this distribution, with equality for a tree that stops in time. By Yao's principle, the zero-error randomized worst-case expectation is at least this value. ∎
 
-再记 `τ=(n+1)/(m+1)`。随机排列的首个命中位置 `T` 满足
+Also write `τ=(n+1)/(m+1)`. The first-hit position `T` in the random permutation satisfies
 \[
 \mathbb E T=\tau,\qquad
 \operatorname{Var}(T)=\frac{m(n+1)(n-m)}{(m+1)^2(m+2)}\le\tau^2,
 \tag{2.2}
 \]
-故 `\mathbb E Q^2≤\mathbb E T^2≤2τ²`。又因 `τ≥1`、`\binom{n}{m}≥n`，有 `a_{n,m}≥τ-1/2≥τ/2`，即 `τ≤2a_{n,m}`。于是对每个输入（`|S|≥m` 时更强地随机占优），都有
+Hence `\mathbb E Q^2≤\mathbb E T^2≤2τ²`. Also, since `τ≥1` and `\binom{n}{m}≥n`, we have `a_{n,m}≥τ-1/2≥τ/2`, i.e. `τ≤2a_{n,m}`. Thus for every input (with a stronger stochastic domination when `|S|≥m`), one has
 \[
 \mathbb E Q\le a_{n,m},\qquad
 \mathbb E Q^2\le 8a_{n,m}^2,\qquad
 \operatorname{Var}(Q)\le 8a_{n,m}^2.
 \tag{2.3}
 \]
-对 `k` 个独立副本使用独立随机排列，总查询数的均值至多 `ka`、方差至多 `8ka²`。Chebyshev 不等式给出
+Using independent random permutations on `k` independent copies, the total query count has mean at most `ka` and variance at most `8ka²`. Chebyshev's inequality gives
 \[
 \boxed{
 R_\varepsilon(S_{n,m}^k)
@@ -279,9 +279,9 @@ R_\varepsilon(S_{n,m}^k)
 \tag{2.4}
 \]
 
-### 2.2 困难分布与剖面下界
+### 2.2 Hard Distribution and Profile Lower Bound
 
-取输入分布为“均匀随机 `m` 元子集”，记 `W_{N,M}(t)` 为还剩 `N` 个候选、其中 `M` 个为 1 时的最优加权成功率（省去 `n,m` 参数）。有递推
+Take the input distribution to be “a uniformly random `m`-element subset”, and let `W_{N,M}(t)` be the optimal weighted success probability when `N` candidates remain and `M` of them are 1 (suppressing the parameters `n,m`). It satisfies the recurrence
 \[
 W_{M,M}(t)=1,\qquad
 W_{N,M}(t)=\max\left\{
@@ -290,50 +290,50 @@ e^{-t}\left[\frac MN+\frac{N-M}{N}W_{N-1,M}(t)\right]
 \right\},\quad N>M.
 \tag{2.5}
 \]
-第一项是立即猜一个剩余元素，第二项是查询一个元素。
+The first term is to immediately guess one remaining element; the second is to query one element.
 
-**引理 2.** 对任意 `1≤M≤N` 和
+**Lemma 2.** For every `1≤M≤N` and
 \[
 0\le t\le T_M:=\ln\left(1+\frac1M\right),
 \tag{2.6}
 \]
-有
+one has
 \[
 W_{N,M}(t)
 =\mathbb E e^{-tQ_{N,M}},
 \tag{2.7}
 \]
-其中 `Q_{N,M}` 是“一直查询直到命中或剩余全为 1”的查询数。因此全查询树在此区间最优。
+where `Q_{N,M}` is the query count of “keep querying until a hit or until all remaining elements are 1”. Hence the full query tree is optimal on this interval.
 
-**证明.** 令 `x_N=W_{N,M}(t)/(M/N)`。递推化为
+**Proof.** Let `x_N=W_{N,M}(t)/(M/N)`. The recurrence becomes
 \[
 x_M=1,\qquad
 x_N=\max\left\{1,\ e^{-t}\left[1+\frac{N-M}{N-1}x_{N-1}\right]\right\}.
 \]
-对 `N` 归纳证明 `x_N≥1` 且第二项不小于 `1`。当 `N=M+1` 时，第二项为 `e^{-t}(1+1/M)≥1`，正是条件 `t≤\ln(1+1/M)`。当 `N>M+1` 且 `x_{N-1}≥1` 时，有 `(N-M)/(N-1)≥1/M`，于是
+Induct on `N` to prove `x_N≥1` and that the second term is at least `1`. When `N=M+1`, the second term is `e^{-t}(1+1/M)≥1`, which is exactly the condition `t≤\ln(1+1/M)`. When `N>M+1` and `x_{N-1}≥1`, we have `(N-M)/(N-1)≥1/M`, so
 \[
 e^{-t}\left[1+\frac{N-M}{N-1}x_{N-1}\right]
 \ge e^{-t}\left(1+\frac1M\right)\ge1.
 \]
-归纳完成。证毕。
+The induction is complete. ∎
 
-于是对 `t≤T_m`，均匀 `m` 元子集分布下的最优加权值就是全查询树的矩生成函数。记 `Y=Q/a_{n,m}`，则 `\mathbb E Y=1`、`0≤Y≤m+1`，并且
+Thus, for `t≤T_m`, the optimal weighted value under the uniform `m`-element subset distribution is the moment-generating function of the full query tree. Set `Y=Q/a_{n,m}`; then `\mathbb E Y=1`, `0≤Y≤m+1`, and
 \[
 \mathbb E(Y-1)^2=\frac{\mathbb E Q^2}{a_{n,m}^2}-1\le7.
 \tag{2.8}
 \]
-令 `s=a_{n,m}t≤1`、`Z=Y-1`。对 `Z≥0` 用 `e^{-sZ}≤1-sZ+s²Z²/2`；对 `Z<0`，因 `-Z≤1`，用 `e^{s(-Z)}≤1-sZ+e^s s²Z²/2`。合并后对一切 `Z` 有
+Let `s=a_{n,m}t≤1` and `Z=Y-1`. For `Z≥0`, use `e^{-sZ}≤1-sZ+s²Z²/2`; for `Z<0`, since `-Z≤1`, use `e^{s(-Z)}≤1-sZ+e^s s²Z²/2`. Combining them gives, for all `Z`,
 \[
 e^{-sZ}\le1-sZ+\frac{e^s}{2}s^2Z^2.
 \]
-取期望并用 `\mathbb E Z=0`、`s≤1`，得到
+Taking expectations and using `\mathbb E Z=0` and `s≤1` yields
 \[
 \mathbb E e^{-tQ}
 =e^{-s}\mathbb E e^{-sZ}
 \le e^{-s}\left(1+\frac{7e}{2}s^2\right).
 \tag{2.9}
 \]
-取负对数：
+Taking negative logarithms gives
 \[
 -\ln\mathbb E e^{-tQ}
 \ge s-\ln\left(1+C_0s^2\right)
@@ -341,9 +341,9 @@ e^{-sZ}\le1-sZ+\frac{e^s}{2}s^2Z^2.
 \qquad C_0=\frac{7e}{2},
 \tag{2.10}
 \]
-只要 `t≤T_m` 且 `s=a_{n,m}t≤1`。
+provided that `t≤T_m` and `s=a_{n,m}t≤1`.
 
-由于任务剖面 `V_{S_{n,m}}(t)` 是对所有输入分布取下确界，而这里选择了一个具体分布，故
+Since the task profile `V_{S_{n,m}}(t)` takes the infimum over all input distributions, and a specific distribution has been chosen here,
 \[
 K_{S_{n,m}}(t)\ge a_{n,m}t-C_0a_{n,m}^2t^2,
 \qquad
@@ -351,9 +351,9 @@ t\le T_m,\quad a_{n,m}t\le1.
 \tag{2.11}
 \]
 
-### 2.3 定理 2
+### 2.3 Theorem 2
 
-**定理 2.** 对 `1≤m<n`、`k≥1`、`0<ε<1`，若 (0.4) 成立，则 (0.5) 成立，即
+**Theorem 2.** For `1≤m<n`, `k≥1`, and `0<ε<1`, if (0.4) holds, then (0.5) holds, namely
 \[
 \left|\frac{R_\varepsilon(S_{n,m}^k)}{k\,a_{n,m}}-1\right|
 \le \frac{C_\varepsilon}{\sqrt k},
@@ -362,23 +362,23 @@ C_\varepsilon=\max\left\{\sqrt{14e\,c_\varepsilon},\ \sqrt{\frac8\varepsilon}+1\
 \tag{2.12}
 \]
 
-**证明.** 记 `a=a_{n,m}`、`T_m=\ln(1+1/m)`，并令
+**Proof.** Write `a=a_{n,m}`, `T_m=\ln(1+1/m)`, and let
 \[
 S_{n,m}:=\min\{1,aT_m\}.
 \]
-由 (0.4) 可推出
+From (0.4) one can deduce
 \[
 k\ge\frac{c_\varepsilon}{C_0S_{n,m}^2}.
 \tag{2.13}
 \]
-事实上，`a≥n/(m+1)` 且 `T_m≥1/(m+1)`，故 `aT_m≥n/(m+1)^2`，从而
+Indeed, `a≥n/(m+1)` and `T_m≥1/(m+1)`, so `aT_m≥n/(m+1)^2`, and hence
 \[
 \frac1{S_{n,m}^2}
 =\max\left\{1,\frac1{a^2T_m^2}\right\}
 \le\max\left\{1,\frac{(m+1)^4}{n^2}\right\}.
 \]
 
-现在的 `s_*=\sqrt{c_\varepsilon/(kC_0)}` 满足 `s_*≤S_{n,m}≤1`，取 `t_*=s_*/a`，则 `t_*≤T_m`。由 (2.11)、剖面乘法 `K_{S_{n,m}^k}=kK_{S_{n,m}}` 和通用下界，
+Now `s_*=\sqrt{c_\varepsilon/(kC_0)}` satisfies `s_*≤S_{n,m}≤1`; take `t_*=s_*/a`, so `t_*≤T_m`. By (2.11), profile multiplicativity `K_{S_{n,m}^k}=kK_{S_{n,m}}`, and the general lower bound,
 \[
 \begin{aligned}
 R_\varepsilon(S_{n,m}^k)
@@ -388,62 +388,62 @@ R_\varepsilon(S_{n,m}^k)
 \end{aligned}
 \tag{2.14}
 \]
-除以 `ka`：
+Dividing by `ka`:
 \[
 \frac{R_\varepsilon(S_{n,m}^k)}{ka}
 \ge1-2\sqrt{\frac{C_0c_\varepsilon}{k}}
 =1-\sqrt{\frac{14e\,c_\varepsilon}{k}}.
 \tag{2.15}
 \]
-另一方面，由 (2.4) 及 `a_{n,m}≥1`，
+On the other hand, by (2.4) and `a_{n,m}≥1`,
 \[
 \frac{R_\varepsilon(S_{n,m}^k)}{ka}
 \le1+\sqrt{\frac8{\varepsilon k}}+\frac1{ka}
 \le1+\frac{\sqrt{8/\varepsilon}+1}{\sqrt k}.
 \tag{2.16}
 \]
-合并 (2.15)、(2.16) 即得 (2.12)。证毕。
+Combining (2.15) and (2.16) yields (2.12). ∎
 
-### 2.4 定理 2 覆盖的区域
+### 2.4 Region Covered by Theorem 2
 
-- **固定 `m`。** `(m+1)^4/n²→0`，门槛 (0.4) 趋于常数 `c_ε/C_0`。因此每个固定 `m`（不只 `m=1`）在 `n` 足够大后，对任意固定常数以上大小的 `k` 都有与 `n,m` 无关的 `1±O_ε(k^{-1/2})`；有限个小 `k` 也可吸收进绝对误差的上界常数。
-- **`m=O(√n)`。** `(m+1)^4/n²=O(1)`，只需 `k≥O_ε(1)`。这是真正随 `n` 增长的二维子族，包含 `m=2,3,...` 乃至 `m=⌊c√n⌋`。
-- m=Θ(n) 时平方级门槛保证平方根速率，线性尺度决定一致收敛。
-- **与原 `Search_n` 比较。** `m=1` 时 (0.4) 对所有 `n≥4` 及 `k≥c_ε/C_0` 成立，得到常数不依赖 `n` 的两边界；`uniform-direct-sum.md` 的 `O(1/√k)` 常数更紧，定理 2 的价值在于覆盖整个 `m` 参数族。
+- **Fixed `m`.** `(m+1)^4/n²→0`, and the threshold (0.4) tends to the constant `c_ε/C_0`. Therefore, for every fixed `m` (not only `m=1`), once `n` is sufficiently large, every `k` above an arbitrary fixed constant has an `n,m`-independent `1±O_ε(k^{-1/2})`; finitely many small `k` can also be absorbed into the upper-bound constant of the absolute error.
+- **`m=O(√n)`.** `(m+1)^4/n²=O(1)`, so only `k≥O_ε(1)` is needed. This is a genuinely two-dimensional subfamily growing with `n`, containing `m=2,3,...` and even `m=⌊c√n⌋`.
+- When m=Θ(n), the quadratic threshold guarantees the square-root rate, and the linear scale determines uniform convergence.
+- **Comparison with the original `Search_n`.** When `m=1`, (0.4) holds for all `n≥4` and `k≥c_ε/C_0`, yielding two-sided bounds whose constants do not depend on `n`; the `O(1/√k)` constant in `uniform-direct-sum.md` is tighter, and the value of Theorem 2 lies in covering the entire `m` parameter family.
 
-## 3. 边界：为什么不是“所有增长族”
+## 3. Boundaries: Why It Is Not “All Growing Families”
 
-1. **固定块假设不能仅换成 `a,D` 有界。** `Exclude_n` 满足 `a=D=1`，但零查询猜测成功 `1-1/n→1`，且 `k_n=⌊λn⌋` 时精确相图为 `max{0,1-c_ε/λ}`。它不是固定有限库的直积：每个 `n` 的答案标签数与单块近似结构都在变化。这说明定理 1 中“固定库”不是形式条件。
-2. **定理 2 的批量门槛不能对整个 `m` 族取消。** 取 `m=n-1`，则 `S_{n,n-1}` 与 `Exclude_n` 等价，精确值
+1. **The fixed-block assumption cannot be replaced merely by bounded `a,D`.** `Exclude_n` satisfies `a=D=1`, but a zero-query guess succeeds with probability `1-1/n→1`, and for `k_n=⌊λn⌋` the exact phase diagram is `max{0,1-c_ε/λ}`. It is not a direct product of a fixed finite library: the number of answer labels and the single-block approximation structure change with each `n`. This shows that “fixed library” in Theorem 1 is not a merely formal condition.
+2. **The batch threshold in Theorem 2 cannot be removed for the entire `m` family.** Taking `m=n-1`, `S_{n,n-1}` is equivalent to `Exclude_n`, with exact value
    \[
    R_\varepsilon(S_{n,n-1}^k)
    =\max\left\{0,\ k-\left\lfloor\frac{c_\varepsilon}{-\ln(1-1/n)}\right\rfloor\right\}.
    \tag{3.1}
    \]
-   精确零问条件是 k≤⌊cε/t_n⌋。
-3. 固定误差下，全 m 一致相对误差为 Oε(1/√k+n/k)。沿 n→∞，一致收敛当且仅当 k/n→∞。中间区 n≪k≪n² 的极限为 1，但端点 m=n−1 排除了统一平方根速率。 证明如下。记 C=7e/2，c=−ln(1−ε)，h=min{1,a ln(1+1/m)}≥1/n。取 s=min{h,√(c/(Ck))}、t=s/a。由第 2 节的二次界，1−R/(ka)≤Cs+c/(ks)≤2√(Cc/k)+cn/k。上侧用式 (2.4)。必要性由式 (3.1) 得出，若 k/n 有有界子列则端点相对损失不趋零。
-4. **期望成本文献不覆盖这里的硬预算结论。** Blais–Brody 2019 的强直和定理针对总单值布尔函数的期望查询 `\bar R_ε`，Suruga 的精确极限也针对期望成本；本文定理 1、2 直接处理逐路径硬预算 `R_ε`，且允许关系与 promise。
+   The exact zero-query condition is k≤⌊cε/t_n⌋.
+3. For fixed error, the uniform relative error over all m is Oε(1/√k+n/k). Along n→∞, uniform convergence holds if and only if k/n→∞. The limit in the intermediate regime n≪k≪n² is 1, but the endpoint m=n−1 rules out a uniform square-root rate. The proof is as follows. Write C=7e/2, c=−ln(1−ε), and h=min{1,a ln(1+1/m)}≥1/n. Take s=min{h,√(c/(Ck))} and t=s/a. By the quadratic bound in Section 2, 1−R/(ka)≤Cs+c/(ks)≤2√(Cc/k)+cn/k. The upper side uses (2.4). Necessity follows from (3.1): if k/n has a bounded subsequence, then the endpoint relative loss does not tend to zero.
+4. **The expected-cost literature does not cover the hard-budget results here.** The strong direct-sum theorem of Blais–Brody 2019 concerns expected queries `\bar R_ε` for total single-valued Boolean functions, and Suruga's exact limit also concerns expected cost; Theorems 1 and 2 here directly handle per-path hard budget `R_ε` and allow relations and promises.
 
-## 4. 仍未解决
+## 4. Still Open
 
-1. **一般变块族的统一剖面下界。** 如何用证书复杂度、灵敏度、多项式次数等结构量，给出自然全布尔函数族上不经过判据的 `K_f(t)≥a t-γ t²` 统一常数，仍开放。
-2. 对不同 m 的有限批量精确值仍可研究。
-3. **更多固定形状之外的积木族。** 例如块大小有界但每块类型随 `n` 变化，或按树/图结构而非直积组合的任务族，是否能从“局部剖面一致线性化”获得整类定理，仍待研究。
+1. **A unified profile lower bound for general variable-block families.** It remains open how to use structural quantities such as certificate complexity, sensitivity, and polynomial degree to obtain a uniform constant for `K_f(t)≥a t-γ t²` on natural total Boolean function families without going through a criterion.
+2. Exact finite-batch values for different m remain open for study.
+3. **More building-block families beyond fixed shapes.** For example, whether task families whose block sizes are bounded but whose block type varies with `n`, or which are combined according to tree/graph structure rather than direct products, admit whole-class theorems via “uniform local profile linearization”, remains to be studied.
 
-## 5. 复算
+## 5. Recomputation
 
-新增 `research/amortized-query/positive_class_checks.mjs`，最近一次运行结果为 `status: "ok"`，共 `3936` 项断言，覆盖：
+Added `research/amortized-query/positive_class_checks.mjs`; its most recent run returned `status: "ok"`, with `3936` assertions covering:
 
-- `S_{n,m}` 的均值公式、尾部二阶矩、`8a²` 上界和全查询树最优区间；
-- `K_{S_{n,m}}(t)≥a t-C_0a²t²` 的 880 组抽样，以及满足门槛 (0.4) 后的 42 组显式双边界；
-- `m=n-1` 且零查询已满足误差要求的 24 组反例边界，核对 `R_ε=0<ka` 及门槛确实未满足；
-- 固定库 `{Majority_3, Search_3, Exclude_3}` 的 252 组直积剖面检查，以及多种重数与批量下的定理 1 显式误差带。
+- The mean formula for `S_{n,m}`, the second tail moment, the `8a²` upper bound, and the optimal interval of the full query tree;
+- 880 sampled cases for `K_{S_{n,m}}(t)≥a t-C_0a²t²`, and 42 explicit two-sided bounds after satisfying threshold (0.4);
+- 24 counterexample-boundary cases with `m=n-1` where zero queries already meet the error requirement, verifying `R_ε=0<ka` and that the threshold is indeed not satisfied;
+- 252 direct-product profile checks for the fixed library `{Majority_3, Search_3, Exclude_3}`, together with explicit error bands for Theorem 1 under various multiplicities and batch sizes.
 
-运行：
+Run:
 
 ```powershell
 node research\amortized-query\positive_class_checks.mjs
 node research\amortized-query\verify-all.mjs
 ```
 
-机器可读结果写入 `research/amortized-query/positive_class_results.json`。
+Machine-readable results are written to `research/amortized-query/positive_class_results.json`.

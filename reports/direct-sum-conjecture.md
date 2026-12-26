@@ -1,63 +1,62 @@
-# 直和猜想研究报告（最终汇总）
+# Direct Sum Conjecture Research Report (Final Summary)
 
-日期：2026-12-23。本文把本仓库关于摊销查询的完整证明与反例，同通信复杂度、张量秩的截至当日文献状态汇总在一起。查询复杂度部分给出可检查的证明与复算脚本；通信复杂度和张量部分明确区分“独立证明”“文献结论”和“近期预印本”，未把预印本长证明冒充为已独立复核。
+Date: 2026-12-23. This document brings together the complete proofs and counterexamples on amortized query complexity developed in this repository, together with the literature status as of that date on communication complexity and tensor rank. For query complexity, it provides checkable proofs and verification scripts; for communication complexity and tensors, it explicitly distinguishes "independent proof," "literature result," and "recent preprint," and does not present long preprint proofs as independently verified.
 
-新增 [固定分布的两项极限证明与投稿审校](query-publication-review.md)，对应 Suruga 定理 1 的式 (3)、(5)。下文第 2.1.2 节只讨论式 (6)。这些推导尚未经过独立同行审查。
+We added [Two fixed-distribution limit proofs and submission audit](query-publication-review.md), corresponding to equations (3) and (5) of Theorem 1 of Suruga. Section 2.1.2 below discusses only equation (6). These derivations have not undergone independent peer review.
 
-## 0. 核心结论
+## 0. Core Conclusions
 
-单值布尔版本见[审校补充](../research/amortized-query/boolean-audit.md)。允许承诺仍有精确对数损失反例。完整立方体上，任意不交阈值门的异或以及长度至少 √k 的对称布尔函数满足平方根上界。任意全布尔函数尚未统一判定。
+For the single-valued Boolean version, see the [audit supplement](../research/amortized-query/boolean-audit.md). Exact logarithmic-loss counterexamples still exist under promises. On the full cube, arbitrary XORs of disjoint threshold gates and symmetric Boolean functions of length at least √k satisfy the square-root upper bound. The general case of arbitrary total Boolean functions has not yet been settled uniformly.
 
-[有限批量审校版](../research/amortized-query/finite-batch-sharpness.md) 补充精确误差尺度上的单侧上界及搜索族精确公式。设 S 为 k 个独立单元素随机排列搜索成本之和，则预算 B 下最优最坏成功率为 E[2^{−(S−B)₊}]。因此固定 0<ε<1、N≥3 时，
+The [finite-batch audit version](../research/amortized-query/finite-batch-sharpness.md) supplements the one-sided upper bound at the exact error scale and an exact formula for the search family. Let S be the sum of the costs of k independent random-permutation searches for a single element; then the optimal worst-case success probability under budget B is E[2^{−(S−B)₊}]. Therefore, for fixed 0<ε<1 and N≥3,
 \[
 R_\varepsilon(Search_N^k)=ka_N+\sigma_N\Phi^{-1}(1-\varepsilon)\sqrt{k}+O_\varepsilon(N).
 \]
-σ_N 是单块标准差。ε<1/2 时证明平方根正向损失不可普遍消除。对一般关系，精确 δ_k 尺度的 √log k 因子不可统一消除。见[英文预印本](../paper/manuscript.pdf)及[审校记录](log-penalty-audit.md)。固定任意 0<ε<1，对所有有限关系取上确界，(Rε−kb(δ_k))/a 的量级为 Θ(√(k ln k))。该结论仅针对有符号的上侧差值。
+Here σ_N is the single-block standard deviation. For ε<1/2, this proves that the square-root positive loss cannot be eliminated in general. For general relations, the √log k factor at the exact δ_k scale cannot be eliminated uniformly. See the [English preprint](../paper/manuscript.pdf) and the [audit record](log-penalty-audit.md). For any fixed 0<ε<1, taking the supremum over all finite relations, (Rε−kb(δ_k))/a has order Θ(√(k ln k)). This conclusion concerns only the signed upper-side difference.
 
-| 对象 | 状态 | 结论 |
+| Object | Status | Conclusion |
 |---|---|---|
-| 确定性查询 | 完整证明 | 有限任务满足精确直和 `D(f^k)=kD(f)`。 |
-| 零错误随机查询 | 完整证明 | 有限任务满足精确直和 `a(f^k)=ka(f)`。 |
-| 固定有限任务、固定误差 | 完整证明 | `lim_{k→∞}R_ε(f^k)/k=a(f)=` zero-error worst-case expected，并有通用集中上界与精确剖面下界；同时闭合 arXiv:2608.04152v1 在查询硬预算 `R_ε` 上的 worst-case 间隙。 |
-| 随机查询、任务规模同时增长 | 反例、精确相图与剖面判据 | 统一 `R/k→a` 与 `ka-O(D√k)` 型界均为假；`Exclude_n` 沿 `k_n=⌊λn⌋` 给出精确相图且可实现 `[0,1]` 中任意摊销比；`K_{f^k}=kK_f`，下界判据等价于 `k a τ_f(η)→∞`；`G_{n,n}` 在 `k=2` 已失败。 |
-| `Search_n` 全族 | 完整证明 | 对任意 `n≥2`，`R_ε(Search_n^k)/(k a_n)=1±O_ε(k^{-1/2})`，无 `n,k` 耦合门槛。 |
-| 固定有限库直积增长族 | 完整证明 | 对任意固定有限任务库 `{g_i}`，`F_m=∏g_i^{m_i}`、`N=∑m_i`，任意 `k≥1` 有 `R_ε(F_m^k)/(k a(F_m))=1±C_ε/√(kN)`；`k=1` 即 `R_ε(g^N)=N a(g)±O_ε(√N)`。 |
-| 承诺搜索族 `S_{n,m}` | 完整证明 | 精确 `a_{n,m}=(n+1)/(m+1)-1/C(n,m)`；当 `k≥(c_ε/C_0)max{1,(m+1)^4/n²}` 时 `R_ε(S_{n,m}^k)/(k a_{n,m})=1±C_ε/√k`，常数不依赖 `n,m`；固定 `m` 或 `m=O(√n)` 只需常数级门槛。 |
-| 多输出关系反例 `Exclude_n` | 完整证明 | `a=D=1`，`R_ε(f_n^k)=max{0,k-⌊c_ε/t_n⌋}`；`k_n=⌊λn⌋` 时比值趋于 `max{0,1-c_ε/λ}`，可精确取遍 `[0,1]`；硬预算 `k R_{δ_k}` 强直和可差无界因子。 |
-| 单值 promise 反例 `Gap_n` | 完整证明 | `a=D=n/2+1`，取 `k=n` 时 `R_ε(Gap_n^n)=O_ε(n log n)=o(n a)`。 |
-| 无承诺 total Boolean 反例 `G_{n,n}` | 完整证明 | 零错误 `Ω(n²)`，单边错误 `Õ(n)`；取 `k=n` 后 `R_ε(G^n)=Õ_ε(n²)=o(n a)`，加性 `O(D√k)` 界也失败。 |
-| 确定性通信，全函数 | 文献反例 | 强直和已被反驳；统一线性下界仍开放。 |
-| 随机通信，全函数最坏输入 | 部分反例与预印本 | 整组误差双侧线性界已被反驳；统一线性下界仍未解决。 |
-| 复三阶张量 | 文献反例与部分证明 | 普通秩、边界秩均有严格次可加例子；同一张量重复直和部分开放。 |
+| Deterministic query | Complete proof | Finite tasks satisfy exact direct sum `D(f^k)=kD(f)`. |
+| Zero-error randomized query | Complete proof | Finite tasks satisfy exact direct sum `a(f^k)=ka(f)`. |
+| Fixed finite task, fixed error | Complete proof | `lim_{k→∞}R_ε(f^k)/k=a(f)=` zero-error worst-case expected, with a general concentration upper bound and an exact profile lower bound; this also closes the worst-case gap of arXiv:2608.04152v1 for the hard query budget `R_ε`. |
+| Randomized query, task size growing simultaneously | Counterexamples, exact phase diagram, and profile criterion | Uniform `R/k→a` and bounds of the form `ka-O(D√k)` are both false; `Exclude_n` along `k_n=⌊λn⌋` gives an exact phase diagram and realizes every amortized ratio in `[0,1]`; `K_{f^k}=kK_f`, and the lower-bound criterion is equivalent to `k a τ_f(η)→∞`; `G_{n,n}` already fails at `k=2`. |
+| Full family `Search_n` | Complete proof | For every `n≥2`, `R_ε(Search_n^k)/(k a_n)=1±O_ε(k^{-1/2})`, with no coupled threshold between `n` and `k`. |
+| Growing direct-product family from a fixed finite library | Complete proof | For any fixed finite task library `{g_i}`, with `F_m=∏g_i^{m_i}` and `N=∑m_i`, every `k≥1` satisfies `R_ε(F_m^k)/(k a(F_m))=1±C_ε/√(kN)`; for `k=1` this is `R_ε(g^N)=N a(g)±O_ε(√N)`. |
+| Promise search family `S_{n,m}` | Complete proof | Exact `a_{n,m}=(n+1)/(m+1)-1/C(n,m)`; when `k≥(c_ε/C_0)max{1,(m+1)^4/n²}`, we have `R_ε(S_{n,m}^k)/(k a_{n,m})=1±C_ε/√k`, with constants independent of `n,m`; fixed `m` or `m=O(√n)` requires only a constant-order threshold. |
+| Multi-output relation counterexample `Exclude_n` | Complete proof | `a=D=1`, `R_ε(f_n^k)=max{0,k-⌊c_ε/t_n⌋}`; for `k_n=⌊λn⌋` the ratio tends to `max{0,1-c_ε/λ}`, realizing all of `[0,1]` exactly; for the hard budget `k R_{δ_k}`, the strong direct-sum inequality can differ by an unbounded factor. |
+| Single-valued promise counterexample `Gap_n` | Complete proof | `a=D=n/2+1`; for `k=n`, `R_ε(Gap_n^n)=O_ε(n log n)=o(n a)`. |
+| Promise-free total Boolean counterexample `G_{n,n}` | Complete proof | Zero-error `Ω(n²)`, one-sided error `Õ(n)`; for `k=n`, `R_ε(G^n)=Õ_ε(n²)=o(n a)`, and the additive `O(D√k)` bound also fails. |
+| Deterministic communication, total functions | Literature counterexample | Strong direct sum has been refuted; a uniform linear lower bound remains open. |
+| Randomized communication, total functions, worst-case input | Partial counterexamples and preprint | The two-sided linear bound for block error has been refuted; a uniform linear lower bound remains unresolved. |
+| Complex third-order tensors | Literature counterexamples and partial proofs | Strict subadditivity examples exist for both ordinary rank and border rank; direct sum for repeated copies of the same tensor remains partly open. |
+## 1. Models, Error, and Quantifiers
 
-## 1. 模型、误差与量词
+Let `X` be a finite input set and let `f(x)⊆Y` be nonempty; single-valued functions are a special case. The batched task `f^k` requires outputting all `k` answers at once.
 
-设 `X` 为有限输入集，`f(x)⊆Y` 非空，单值函数是其特例。批量任务 `f^k` 要求一次输出全部 `k` 个答案。
-
-- `D(f)`：确定性最坏查询数。 B(f) 为去重后可用的统一深度上界，可取输入位置数，区别于最小确定性最坏深度 D(f)。
-- `a(f)`：零错误随机算法的最坏期望查询数，
+- `D(f)`: deterministic worst-case query count. `B(f)` is a uniform depth bound available after deduplication, and may be taken as the number of input positions; it differs from the minimum deterministic worst-case depth `D(f)`.
+- `a(f)`: the worst-case expected query count of a zero-error randomized algorithm,
   \[
   a(f)=\inf_{\mathcal A}\max_x \mathbb E_{\mathrm{coins}}[Q_{\mathcal A}(x)].
   \]
-- `R_ε(f^k)`：公开随机币算法在每个输入、每个随机币结果上统一不超过的硬查询预算，且对每个输入以至少 `1-ε` 概率输出整组正确答案。
-- `\bar R_ε`：先对币取期望、再对输入取最大的版本。
+- `R_ε(f^k)`: the hard query budget that a public-coin randomized algorithm may not exceed uniformly on every input and every random-coin outcome, while outputting the entire correct answer tuple with probability at least `1-ε` on every input.
+- `\bar R_ε`: the version that first takes expectation over the coins and then the maximum over inputs.
 
-查询复杂度中，“格子查询”一次读取整个 `(v,L,R,\pi)` 四元组；“位查询”一次读取一位。把指针和值按二进制编码后，一次格子查询可用 `O(log n)` 次位查询模拟。因此格子模型越强，同一下界对位模型仍成立。
+In query complexity, a "cell query" reads the entire tuple `(v,L,R,\pi)` at once; a "bit query" reads one bit. After binary encoding the pointers and values, one cell query can be simulated by `O(log n)` bit queries. Therefore the cell model is stronger, and the same lower bound remains valid for the bit model.
 
-## 2. 查询复杂度
+## 2. Query Complexity
 
-### 2.1 固定有限任务：精确直和与通用剖面
+### 2.1 Fixed Finite Tasks: Exact Direct Sum and the General Profile
 
-对任意固定有限查询任务和 `k` 份独立实例：
+For any fixed finite query task and `k` independent instances:
 
-1. 确定性查询精确可加：`D(f^k)=kD(f)`。
-2. 零错误随机查询精确可加：`a(f^k)=ka(f)`。
-3. 对固定 `0<ε<1`，有完整证明
+1. Deterministic queries are exactly additive: `D(f^k)=kD(f)`.
+2. Zero-error randomized queries are exactly additive: `a(f^k)=ka(f)`.
+3. For fixed `0<ε<1`, we have the complete proof
    \[
    \lim_{k\to\infty}\frac{R_\varepsilon(f^k)}{k}=a(f).
    \]
 
-有限 `k` 的通用上下界为
+For finite `k`, the general upper and lower bounds are
 \[
 \left\lceil\max_{t>0}\frac{kK_f(t)-c_\varepsilon}{t}\right\rceil
 \le R_\varepsilon(f^k)
@@ -65,31 +64,31 @@ R_\varepsilon(Search_N^k)=ka_N+\sigma_N\Phi^{-1}(1-\varepsilon)\sqrt{k}+O_\varep
 \left\lceil k a(f)+\frac{B(f)}2\sqrt{\frac{k}{\varepsilon}}\right\rceil,
 \qquad c_\varepsilon=-\ln(1-\varepsilon),
 \]
-其中通用剖面
+where the general profile is
 \[
 V_f(t)=\max_{p\in\Delta(\mathcal T)}\min_x
-\mathbb E_{T\sim p}\!\left[e^{-tQ_T(x)}\mathbf 1\{T(x)\text{ 合法}\}\right],
+\mathbb E_{T\sim p}\!\left[e^{-tQ_T(x)}\mathbf 1\{T(x)\text{ is valid}\}\right],
 \qquad K_f(t)=-\ln V_f(t).
 \]
-由有限极小极大定理，`V_f(t)=\min_\mu W_\mu(t)`，所以该下界已经囊括所有只以 `W_\mu(t)^k` 为唯一乘积上界的证明。
+By the finite minimax theorem, `V_f(t)=\min_\mu W_\mu(t)`, so this lower bound already subsumes every proof whose only product upper bound is `W_\mu(t)^k`.
 
-固定 f 时 K_f(t)=a(f)t+O(t²)，见 positive-classes.md 引理 1。若 B(f_n)/√k_n→0，则有如下充分条件
+For fixed f, `K_f(t)=a(f)t+O(t²)`; see Lemma 1 of positive-classes.md. If `B(f_n)/√k_n→0`, we have the following sufficient condition:
 \[
 \frac{R_\varepsilon(f_n^{k_n})}{k_n}-a(f_n)\to0
 \Longleftarrow
 \max_{t>0}\left\{\frac{K_{f_n}(t)}t-\frac{c_\varepsilon}{k_n t}\right\}_+-a(f_n)\to0.
 \]
-这里不声称绝对误差的逆向。
+We do not claim the converse for absolute error here.
 
-进一步，剖面本身对直和严格乘法：
+Moreover, the profile itself is strictly multiplicative under direct sums:
 \[
 V_{f^k}(t)=V_f(t)^k,\qquad K_{f^k}(t)=kK_f(t).
 \]
-同时，对 `0<alpha<1`，令 `c_alpha=-ln(1-(1-alpha)epsilon)`、`ell_alpha=ln(1/(alpha epsilon))` 且 `t_{alpha,k}=sup{t:kK_f(t)<=c_alpha}`，有剖面反演上界
+Also, for `0<alpha<1`, let `c_alpha=-ln(1-(1-alpha)epsilon)`, `ell_alpha=ln(1/(alpha epsilon))`, and `t_{alpha,k}=sup{t:kK_f(t)<=c_alpha}`; then there is the profile-inversion upper bound
 \[
 R_\varepsilon(f^k)\le \left\lceil\frac{\ell_\alpha}{t_{\alpha,k}}\right\rceil.
 \]
-取 `alpha=1/2` 并与通用下界、Markov 界、Chebyshev 界合并即得
+Taking `alpha=1/2` and combining with the general lower bound, the Markov bound, and the Chebyshev bound gives
 \[
 \max\left\{0,\left\lceil\max_{t>0}\frac{kK_f(t)-c_\varepsilon}{t}\right\rceil\right\}
 \le R_\varepsilon(f^k)
@@ -99,54 +98,52 @@ R_\varepsilon(f^k)\le \left\lceil\frac{\ell_\alpha}{t_{\alpha,k}}\right\rceil.
 \left\lceil k a(f)+\frac{B(f)}2\sqrt{\frac{k}{\varepsilon}}\right\rceil
 \right\}.
 \]
+#### 2.1.1 General Threshold: Linearization Radius
 
-#### 2.1.1 一般阈值：线性化半径
-
-定义 `tau_f(eta)=sup{t>0:K_f(t)>=(1-eta)a(f)t}`（`0<eta<1`）。令 `ell_epsilon(f,k):=a(f)-inf_{t>0}(Delta_f(t)/t+c_epsilon/(k t))`，其中 `Delta_f(t)=a(f)t-K_f(t)>=0`。则对任意任务序列 `(f_n,k_n)`，
+Define `tau_f(eta)=sup{t>0:K_f(t)>=(1-eta)a(f)t}` (`0<eta<1`). Let `ell_epsilon(f,k):=a(f)-inf_{t>0}(Delta_f(t)/t+c_epsilon/(k t))`, where `Delta_f(t)=a(f)t-K_f(t)>=0`. Then for any task sequence `(f_n,k_n)`,
 \[
 \frac{\ell_\varepsilon(f_n,k_n)}{a(f_n)}\to1
 \iff
 \forall\eta>0,\quad k_n a(f_n)\tau_{f_n}(\eta)\to\infty.
 \]
-因此若再有一致零错误集中界（例如 `B(f_n)/(a(f_n)sqrt(k_n))->0`，或更弱地用最优零错误策略的方差 `v(f_n)` 满足 `v(f_n)/(a(f_n)^2 k_n)->0`），就有
+Therefore, if there is also a uniform zero-error concentration bound (for example, `B(f_n)/(a(f_n)sqrt(k_n))->0`, or, more weakly, the variance `v(f_n)` of an optimal zero-error strategy satisfies `v(f_n)/(a(f_n)^2 k_n)->0`), then
 \[
 \frac{R_\varepsilon(f_n^{k_n})}{k_n a(f_n)}\to1.
 \]
-当 k→∞ 且 a>0 时，真实相对直和、单份最坏期望成本 b(1/k)/a→1、剖面下界相对收敛和所有 0<η<1 的 kaτ(η)→∞ 四者等价。固定 k 的逆向推论不成立。见 [增长批量定理](../research/amortized-query/growing-batches.md)。
+When k→∞ and a>0, the following four conditions are equivalent: true relative direct sum, single-copy worst-case expected cost b(1/k)/a→1, relative convergence of the profile lower bound, and kaτ(η)→∞ for every 0<η<1. The converse implication for fixed k does not hold. See the [growing-batch theorem](../research/amortized-query/growing-batches.md).
 
-随机停止并在中止时重做，给出任意任务的单侧估计
+Random stopping with restart on abort gives the following one-sided estimate for an arbitrary task:
 \[
 \frac{R_\varepsilon(f^k)}{ka}\le\frac{b(\varepsilon/(2k))}{a}
 +\frac{\ln(4/\varepsilon)+4/\varepsilon}{\sqrt{k}}+\frac1{ka}.
 \]
-若能以最坏期望成本 v 精确验证答案，则相对误差绝对值至多 v/a+Oε(1/√k)。此处 v 是验证成本。单靠零错误策略的方差或逐任务零点曲率无法推出相对收敛，见 [审校及反例](../research/amortized-query/growing-necessity.md)。
+If an answer can be verified exactly with worst-case expected cost v, then the absolute relative error is at most v/a+Oε(1/√k). Here v is the verification cost. The variance of a zero-error strategy alone, or the per-task curvature at zero, cannot imply relative convergence; see the [audit and counterexamples](../research/amortized-query/growing-necessity.md).
 
-此外，对任意任务与 `k>=2` 有 `R_epsilon(f^k)<=k R_{delta_k}(f)`，其中 `delta_k=1-(1-epsilon)^{1/k}`。因此 `G_{n,n}` 在固定 `k=2` 时已经满足 `R_epsilon(G_{n,n}^2)=O_epsilon(R_epsilon(G_{n,n}))=o(2a(G_{n,n}))`：强摊销直和的失败并不需要 `k` 增长。完整推导与统一阈值表见 `research/amortized-query/general-case.md`。
+In addition, for any task and `k>=2`, we have `R_epsilon(f^k)<=k R_{delta_k}(f)`, where `delta_k=1-(1-epsilon)^{1/k}`. Hence `G_{n,n}` already satisfies `R_epsilon(G_{n,n}^2)=O_epsilon(R_epsilon(G_{n,n}))=o(2a(G_{n,n}))` at fixed `k=2`: the failure of strong amortized direct sum does not require `k` to grow. The complete derivation and unified threshold table appear in `research/amortized-query/general-case.md`.
+#### 2.1.2 Closing the Hard-Budget Gap for Fixed Tasks and the Exact Phase Diagram for Growing Families
 
-#### 2.1.2 固定任务硬预算间隙的闭合与增长族精确相图
-
-Daiki Suruga，[Zero-error expectation equals amortized query complexity](https://arxiv.org/abs/2608.04152v1)（2026 预印本），对有限 total relation 证明期望成本精确极限 `lim_k \bar R_ε(f^k)/k=(1-ε)\bar R_0(f)`，并对硬预算 worst-case 成本只给出
+Daiki Suruga, [Zero-error expectation equals amortized query complexity](https://arxiv.org/abs/2608.04152v1) (2026 preprint), proves for finite total relations the exact expectation-cost limit `lim_k \bar R_ε(f^k)/k=(1-ε)\bar R_0(f)`, and gives only
 
 \[
 (1-\varepsilon)\bar R_0(f)\le\liminf_k\frac{R_\varepsilon(f^k)}k\le\limsup_k\frac{R_\varepsilon(f^k)}k\le\bar R_0(f),
 \]
 
-并把最坏情形极限是否存在的问题列为开放问题。该论文的 `R_ε` 与本仓库硬预算 `R_ε` 定义完全一致。本仓库已证的固定任务极限 `R_ε(f^k)/k→a(f)` 与 `a(f)=\bar R_0(f)` 对齐后，直接得到
+for the hard-budget worst-case cost, leaving the existence of the worst-case limit as an open problem. The paper's `R_ε` has exactly the same definition as the hard-budget `R_ε` in this repository. Aligning the fixed-task limit `R_ε(f^k)/k→a(f)` already proved in this repository with `a(f)=\bar R_0(f)` immediately yields
 
 \[
 \boxed{\lim_{k\to\infty}\frac{R_\varepsilon(f^k)}k=\bar R_0(f)}
 \]
 
-对任意有限 total relation 与 `0<ε<1` 成立。因此查询模型中的 worst-case 间隙已经闭合：极限存在并等于上端点，`(1-ε)\bar R_0(f)` 下端点对 `ε>0` 且 `a(f)>0` 严格不紧。期望成本极限仍为 `(1-ε)\bar R_0(f)`，二者差一个 `1/(1-ε)` 因子。该结论不涉及 Suruga 的通信论文 `arXiv:2608.04141`、分布最坏成本分支或量子查询。完整证明见 `research/amortized-query/general-family.md` 第 1 节。
+for every finite total relation and `0<ε<1`. Thus the worst-case gap in the query model is closed: the limit exists and equals the upper endpoint, while the lower endpoint `(1-ε)\bar R_0(f)` is strictly not tight for `ε>0` and `a(f)>0`. The expectation-cost limit remains `(1-ε)\bar R_0(f)`; the two differ by a factor of `1/(1-ε)`. This conclusion does not involve Suruga's communication paper `arXiv:2608.04141`, the distributional worst-case-cost branch, or quantum queries. See Section 1 of `research/amortized-query/general-family.md` for the complete proof.
 
-本仓库进一步给出增长族上非判据型的定量结论。对 `Exclude_n`，记 `c_ε=-ln(1-ε)`、`t_n=-ln(1-1/n)`，取 `k_n=⌊λn⌋`，精确值 `R_ε(f_n^k)=max{0,k-⌊c_ε/t_n⌋}` 给出
+This repository further gives quantitative conclusions for growing families that do not rely on the criterion. For `Exclude_n`, write `c_ε=-ln(1-ε)` and `t_n=-ln(1-1/n)`, and take `k_n=⌊λn⌋`; the exact value `R_ε(f_n^k)=max{0,k-⌊c_ε/t_n⌋}` gives
 
 \[
 \lim_{n\to\infty}\frac{R_\varepsilon(f_n^{k_n})}{k_n a(f_n)}
 =\max\left\{0,1-\frac{c_\varepsilon}{\lambda}\right\}.
 \]
 
-令 `λ` 变化，该比值取遍 `[0,1]`；而 `a(f_n)=D(f_n)=1`。因此不存在任何只依赖 `a,D` 的统一正常数下界。更进一步，硬预算模型下 `R_ε(f^k)` 不满足 `R_ε(f^k)≥C k R_{δ_k}(f)`（`δ_k=1-(1-ε)^{1/k}`）：在 `k_n=⌊c_ε/t_n⌋+1` 处 `R_ε(f_n^{k_n})=1`，但 `R_{δ_n}(f_n)=1` 且 `k_n \asymp c_ε n`，比值以 `1/n` 速率趋零。作为上界侧替代，对任意有限任务有误差分配定理
+As `λ` varies, this ratio ranges over all of `[0,1]`, while `a(f_n)=D(f_n)=1`. Therefore no uniform positive constant lower bound depending only on `a,D` exists. Moreover, in the hard-budget model, `R_ε(f^k)` does not satisfy `R_ε(f^k)≥C k R_{δ_k}(f)` (`δ_k=1-(1-ε)^{1/k}`): at `k_n=⌊c_ε/t_n⌋+1`, we have `R_ε(f_n^{k_n})=1`, while `R_{δ_n}(f_n)=1` and `k_n \asymp c_ε n`, so the ratio tends to zero at rate `1/n`. On the upper-bound side, for every finite task there is an error-allocation theorem:
 
 \[
 R_\varepsilon(f^k)\le
@@ -155,15 +152,15 @@ R_\varepsilon(f^k)\le
 \qquad R_0(f)=D(f),
 \]
 
-它在 `Exclude_n` 上取到精确值。完整证明与复算见 `research/amortized-query/general-family.md`。
+and it attains the exact value on `Exclude_n`. See `research/amortized-query/general-family.md` for the complete proof and verification.
 
-### 2.2 `Search_n`：规模增长时的均匀解
+### 2.2 `Search_n`: A Uniform Solution as the Scale Grows
 
-输入为非空 `S⊆[n]`，查询 `i∈S`，输出任一 `i∈S`。单实例零错误复杂度为
+The input is a nonempty `S⊆[n]`; a query is `i∈S`, and the output is any `i∈S`. The single-instance zero-error complexity is
 \[
 a_n=\frac{(n-1)(n+2)}{2n}.
 \]
-该任务的权重剖面没有小 `t` 平台，由此得到对所有 `n≥2` 同时成立的显式界
+The weight profile of this task has no small-`t` plateau, which yields the explicit bound holding simultaneously for all `n≥2`:
 \[
 \left|\frac{R_\varepsilon(\mathrm{Search}_n^k)}{k\,a_n}-1\right|
 \le
@@ -171,39 +168,38 @@ a_n=\frac{(n-1)(n+2)}{2n}.
 +\frac{2\sqrt{c_\varepsilon/6}}{\sqrt{k}}
 +\frac{8\sqrt e\,c_\varepsilon+1}{k}.
 \]
-右侧不依赖 `n`，所以对任意满足 `k→∞` 的序列 `n=n(k)`，都有
+The right-hand side is independent of `n`, so for every sequence `n=n(k)` with `k→∞`,
 \[
 \frac{R_\varepsilon(\mathrm{Search}_n^k)}{k\,a_n}\longrightarrow1
 \]
-且误差为统一的 `O_ε(k^{-1/2})`。完整推导与数值核对见 `uniform-direct-sum.md`。
+with uniform error `O_ε(k^{-1/2})`. See `uniform-direct-sum.md` for the complete derivation and numerical verification.
+### 2.3 Two Whole Provable Classes: Fixed-Block Direct Products and Promise Search `S_{n,m}`
 
-### 2.3 正面可证的两整类：固定块直积与承诺搜索 `S_{n,m}`
+Earlier results reduced general growing families to profile/radius criteria and provided counterexamples. Here we add two positive regions that hold directly for whole classes without any criterion and come with explicit bounds; see `research/amortized-query/positive-classes.md` for the complete proofs.
 
-之前的结果把一般增长族化成剖面/半径判据，并给出反例。这里补上两片无需判据、直接对整类成立且带显式界的正面区域；完整证明见 `research/amortized-query/positive-classes.md`。
+#### 2.3.1 The Direct-Product Class from a Fixed Finite Library
 
-#### 2.3.1 固定有限库的直积类
-
-**引理（有限任务局部线性化）。** 对任意有限任务 `g` 且 `a(g)>0`，存在 `t_g>0`、`C_g>0`，使
+**Lemma (local linearization of a finite task).** For any finite task `g` with `a(g)>0`, there exist `t_g>0` and `C_g>0` such that
 \[
 K_g(t)\ge a(g)t-C_gt^2,\qquad 0<t\le t_g.
 \]
-证明只用有限决策树集合：将分布 `p` 分成零错误部分与坏树质量 `α`；若 `α` 大，则某个输入上的合法概率直接低于 `1-a(g)t`；若 `α` 小，则用零错误策略在某输入上的均值至少 `a(g)`，再对 `e^{-tq}` 用 `[0,B]` 上的凸函数弦上界。两种情形都给出 `V_g(t)≤1-a(g)t+C_1t²`，取负对数即得引理。
+The proof uses only the finite set of decision trees: split the distribution `p` into its zero-error part and a bad-tree mass `α`. If `α` is large, the validity probability on some input is directly below `1-a(g)t`; if `α` is small, use the fact that the zero-error strategy has mean at least `a(g)` on some input, and then apply to `e^{-tq}` the chord upper bound of a convex function on `[0,B]`. Both cases give `V_g(t)≤1-a(g)t+C_1t²`, and taking negative logarithms proves the lemma.
 
-设固定有限任务库为 `g_1,...,g_s`，`a_i=a(g_i)>0`、`B_i=B(g_i)`；取引理中的 `t_i,C_i`，其中 B_i 取所用最优策略的深度上界。令
+Let the fixed finite task library be `g_1,...,g_s`, with `a_i=a(g_i)>0` and `B_i=B(g_i)`; take `t_i,C_i` from the lemma, where `B_i` is the depth bound of the optimal strategy used. Let
 \[
 t_*=\min_i t_i,\quad C_*=\max_i C_i,\quad
 a_{\min}=\min_i a_i,\quad B_{\max}=\max_i B_i.
 \]
-对非零重数 `m=(m_1,...,m_s)`，`N=∑m_i`，记 `F_m=∏g_i^{m_i}`、`a(F_m)=∑m_i a_i`。
+For a nonzero multiplicity vector `m=(m_1,...,m_s)`, let `N=∑m_i`, and write `F_m=∏g_i^{m_i}`, `a(F_m)=∑m_i a_i`.
 
-**定理.** 对任意 `k≥1`、`0<ε<1`，
+**Theorem.** For every `k≥1` and `0<ε<1`,
 \[
 \boxed{
 \left|\frac{R_\varepsilon(F_m^k)}{k\,a(F_m)}-1\right|
 \le\frac{C_\varepsilon}{\sqrt{kN}},
 }
 \]
-其中
+where
 \[
 c_\varepsilon=-\ln(1-\varepsilon),\qquad
 C_{\rm low}=\max\left\{2\sqrt{C_*c_\varepsilon},\frac{2c_\varepsilon}{t_*}\right\},
@@ -215,35 +211,34 @@ C_\varepsilon=\max\left\{
 \right\}.
 \]
 
-**证明要点.** 上界：独立运行每块的最优零错误随机策略，总查询数均值至多 `A=ka(F_m)`、方差不超过 `kN B_max²/4`，Chebyshev 截断给出 `A+(B_max/2)√(kN/ε)+1`。下界：混合直积的剖面可加性 `K_{g×h}=K_g+K_h` 与幂乘法给出 `K_{F_m^k}(t)=∑k m_iK_{g_i}(t)≥At-C_*kNt²`（`0<t≤t_*`）；再用通用剖面下界，对 `t≤t_*` 最大化 `(At-C_*kNt²-c_ε)/t`，最优损失在 `M=kN` 大时为 `2√(C_*c_εM)`、在 `M` 小时由 `2c_ε/t_*` 控制，统一得 `R≥A-C_low√M`。合并两侧并除以 `A≥a_min kN` 即得结论。
+**Proof sketch.** Upper bound: run the optimal zero-error randomized strategy for each block independently. The total query count has mean at most `A=ka(F_m)` and variance at most `kN B_max²/4`; Chebyshev truncation gives `A+(B_max/2)√(kN/ε)+1`. Lower bound: additivity of the profile under direct products, `K_{g×h}=K_g+K_h`, together with power multiplicativity gives `K_{F_m^k}(t)=∑k m_iK_{g_i}(t)≥At-C_*kNt²` (`0<t≤t_*`). Then use the general profile lower bound: maximize `(At-C_*kNt²-c_ε)/t` over `t≤t_*`. When `M=kN` is large, the optimal loss is `2√(C_*c_εM)`; when `M` is small, it is controlled by `2c_ε/t_*`, giving uniformly `R≥A-C_low√M`. Combining both sides and dividing by `A≥a_min kN` proves the claim.
 
-三个直接推论：
+Three immediate corollaries:
 
-- 取单一积木 `g` 和 `k=1`，得到 `R_ε(g^N)=N a(g)±O_{\varepsilon,g}(√N)`；规模增长本身并不导致摊销比值下降。
-- 任意有限混合、任意重数增长都有一致 `O(1/√(kN))` 误差，常数只依赖任务库与 `ε`。
-- 积木可以是多输出关系、promise 任务或 total Boolean 函数。反例 `Exclude_n` 不在该库中：它的答案标签数和零查询成功率 `1-1/n` 都随 `n` 变化，不能由固定有限库生成。
+- Taking a single block `g` and `k=1` gives `R_ε(g^N)=N a(g)±O_{\varepsilon,g}(√N)`; growth in scale alone does not cause the amortized ratio to drop.
+- Any finite mixture and any growth of multiplicities has uniform `O(1/√(kN))` error, with constants depending only on the task library and `ε`.
+- The blocks may be multi-output relations, promise tasks, or total Boolean functions. The counterexample `Exclude_n` is not in this library: both its answer-label count and its zero-query success probability `1-1/n` vary with `n`, so it cannot be generated by a fixed finite library.
+#### 2.3.2 The Full-Parameter Promise Search Family `S_{n,m}`
 
-#### 2.3.2 承诺搜索全参数族 `S_{n,m}`
-
-对 `1≤m<n`，输入满足 `S⊆[n]`、`|S|≥m`，查询成员关系并输出任一 `i∈S`。`m=1` 是 `Search_n`，`m=n-1` 退化为 `Exclude_n` 型任务。随机排列直到命中（或在 `n-m` 次未命中后直接输出剩余元素）给出精确零错误期望
+For `1≤m<n`, the input satisfies `S⊆[n]` and `|S|≥m`; a query tests membership, and the output is any `i∈S`. For `m=1` this is `Search_n`; for `m=n-1` it degenerates to an `Exclude_n`-type task. Sampling a random permutation until a hit (or, after `n-m` misses, outputting the remaining element) gives the exact zero-error expectation
 \[
 a_{n,m}=\frac{n+1}{m+1}-\frac{1}{\binom{n}{m}}.
 \]
-对均匀 `m` 元子集分布，设 `Q=min(T,n-m)`，则 `ET=(n+1)/(m+1)`、`Var(T)≤(ET)²`，故 `EQ²≤8a_{n,m}²`。独立运行 `k` 份并由 Chebyshev 得无条件上界
+For the uniform `m`-element subset distribution, let `Q=min(T,n-m)`; then `ET=(n+1)/(m+1)` and `Var(T)≤(ET)²`, so `EQ²≤8a_{n,m}²`. Running `k` copies independently and applying Chebyshev gives the unconditional upper bound
 \[
 R_\varepsilon(S_{n,m}^k)\le k a_{n,m}+a_{n,m}\sqrt{\frac{8k}{\varepsilon}}+1.
 \]
-下界侧，记 `T_m=ln(1+1/m)`、`C_0=7e/2`。在均匀 `m` 元子集分布上，所有 `t≤T_m` 时“继续查询到命中”的树最优（对剩余 `N,M` 的递推归纳），其矩生成函数满足
+On the lower-bound side, write `T_m=ln(1+1/m)` and `C_0=7e/2`. Under the uniform `m`-element subset distribution, for all `t≤T_m` the "keep querying until a hit" tree is optimal (by induction on the remaining `N,M`), and its moment-generating function satisfies
 \[
 -\ln\mathbb E e^{-tQ}\ge a_{n,m}t-C_0a_{n,m}^2t^2,
 \qquad t\le T_m,\quad a_{n,m}t\le1.
 \]
-把该分布代入任务剖面，再与通用剖面下界合并，可得：只要
+Substituting this distribution into the task profile and combining with the general profile lower bound yields: as soon as
 \[
 k\ge\frac{c_\varepsilon}{C_0}
 \max\left\{1,\frac{(m+1)^4}{n^2}\right\},
 \]
-就有
+we have
 \[
 \boxed{
 \left|\frac{R_\varepsilon(S_{n,m}^k)}{k\,a_{n,m}}-1\right|
@@ -251,227 +246,223 @@ k\ge\frac{c_\varepsilon}{C_0}
 C_\varepsilon=\max\left\{\sqrt{14e\,c_\varepsilon},\ \sqrt{\frac8\varepsilon}+1\right\}.
 }
 \]
-这里用到 `a_{n,m}≥n/(m+1)`、`a_{n,m}≥1`、`T_m≥1/(m+1)` 与 `R≤ka+a√(8k/ε)+1`；常数完全不依赖 `n,m`。
+Here we use `a_{n,m}≥n/(m+1)`, `a_{n,m}≥1`, `T_m≥1/(m+1)`, and `R≤ka+a√(8k/ε)+1`; the constants are completely independent of `n,m`.
 
-覆盖区域：固定 `m` 或 `m=O(√n)` 时门槛只需 `k≥O_ε(1)`；`m=Θ(n)` 时充分条件是 `k≳_ε n²`。在 `m=n-1` 边界，任务等价于 `Exclude_n`，精确值为
+Covered region: for fixed `m` or `m=O(√n)`, the threshold only requires `k≥O_ε(1)`; for `m=Θ(n)`, a sufficient condition is `k≳_ε n²`. At the boundary `m=n-1`, the task is equivalent to `Exclude_n`, with exact value
 \[
 R_\varepsilon(S_{n,n-1}^k)=\max\left\{0,\ k-\left\lfloor\frac{c_\varepsilon}{-\ln(1-1/n)}\right\rfloor\right\}.
 \]
-固定误差下，全 m 一致相对误差为 Oε(1/√k+n/k)。沿 n→∞，一致收敛当且仅当 k/n→∞。中间区 n≪k≪n² 的极限为 1，但端点 m=n−1 排除了统一平方根速率。 证明见 positive-classes.md 第 3 节。
-### 2.4 规模增长时统一强直和的反例
+For fixed error, the uniform relative error over all m is `Oε(1/√k+n/k)`. As n→∞, uniform convergence holds if and only if k/n→∞. In the intermediate regime n≪k≪n² the limit is 1, but the endpoint m=n−1 rules out a uniform square-root rate. See Section 3 of positive-classes.md for the proof.
+### 2.4 Counterexamples to Uniform Strong Direct Sum as the Scale Grows
 
-#### 2.4.1 多输出关系 `Exclude_n`
+#### 2.4.1 Multi-Output Relation `Exclude_n`
 
-取 `X_n={e_1,...,e_n}`，`f_n(e_i)=[n]\setminus{i}`，即输出任意一个不等于隐藏编号的编号。一次查询即可零错误完成，故
+Take `X_n={e_1,...,e_n}` and `f_n(e_i)=[n]\setminus{i}`, i.e., output any index different from the hidden index. A single query solves the task with zero error, so
 \[
 a(f_n)=D(f_n)=1.
 \]
-令
+Let
 \[
 t_n=-\ln\!\left(1-\frac1n\right),\qquad
 m_{n,\varepsilon}=\left\lfloor\frac{c_\varepsilon}{t_n}\right\rfloor.
 \]
-零查询猜输出对每块成功率为 `1-1/n`，而任何批量协议至少必须查询 `k-m` 块。因此对任意 `k,ε` 有精确值
+Guessing the output without queries succeeds on each block with probability `1-1/n`, while any batched protocol must query at least `k-m` blocks. Hence, for every `k,ε`, we have the exact value
 \[
 \boxed{R_\varepsilon(f_n^k)=\max\{0,k-m_{n,\varepsilon}\}.}
 \]
-取 `k=n`，有 `m_{n,ε}~c_ε n`，故
+Taking `k=n`, we have `m_{n,ε}~c_ε n`, so
 \[
 \frac{R_\varepsilon(f_n^n)}n\longrightarrow
 \max\{0,1-c_\varepsilon\}
 =\max\{0,1+\ln(1-\varepsilon)\}<1=a(f_n).
 \]
-其通用剖面恰为 `K_{f_n}(t)=min{t,t_n}`；`t≈1/n` 处的平台正是反例原因。
+Its general profile is exactly `K_{f_n}(t)=min{t,t_n}`; the plateau at `t≈1/n` is precisely the source of the counterexample.
+#### 2.4.2 Single-Valued Promise Function `Gap_n`
 
-#### 2.4.2 单值 promise 函数 `Gap_n`
-
-取偶数 `n≥4`、`r=n/2`，输入域为
+Take even `n≥4` and `r=n/2`, with input domain
 \[
-\mathcal X_n=\{S\subseteq[n]:|S|=0\text{ 或 }|S|\ge r\},
+\mathcal X_n=\{S\subseteq[n]:|S|=0\text{ or }|S|\ge r\},
 \qquad
 g_n(S)=\mathbf 1\{S\ne\varnothing\}.
 \]
-这是输入集上的单值布尔函数，但仍有 promise。空输入上每条零错误路径至少查询 `r+1` 位：否则未查位置可取 `r` 个构成非空合法集合，与空输入记录一致。固定查询 `r+1` 位即可判定，因此
+This is a single-valued Boolean function on the input set, but it still has a promise. On the empty input, every zero-error path must query at least `r+1` bits: otherwise the unqueried positions could contain `r` elements forming a nonempty valid set consistent with the transcript on the empty input. Querying `r+1` fixed bits suffices to decide, so
 \[
 a(g_n)=D(g_n)=\frac n2+1.
 \]
-批量中对每块均匀采样 `q` 位，采样到 `1` 就接受；正块漏检率至多 `2^{-q}`。取 `q=⌈log₂(k/ε)⌉` 并对 `k` 块取并集界，
+In the batched setting, sample `q` bits uniformly from each block and accept if a sampled bit is `1`; the false-negative rate on positive blocks is at most `2^{-q}`. Taking `q=⌈log₂(k/ε)⌉` and applying a union bound over `k` blocks gives
 \[
 R_\varepsilon(g_n^k)\le
 k\min\left\{\frac n2+1,\left\lceil\log_2\frac{k}{\varepsilon}\right\rceil\right\}.
 \]
-固定 `k=n` 时
+With `k=n` fixed,
 \[
 \frac{R_\varepsilon(g_n^n)}{n\,a(g_n)}
 \le
 \frac{\lceil\log_2(n/\varepsilon)\rceil}{n/2+1}\longrightarrow0.
 \]
-该例已满足单值布尔，但仍依赖 promise；下一例去掉 promise。
+This example is already single-valued Boolean, but still relies on a promise; the next example removes the promise.
 
-#### 2.4.3 无承诺 total Boolean 函数 `G_{n,n}`
+#### 2.4.3 Promise-Free Total Boolean Function `G_{n,n}`
 
-取偶数 `n≥8` 和一棵有 `n` 个带标号叶子的平衡有向二叉树 `T`，树高 `O(log n)`。在 `[n]×[n]` 每个格子放四元组
+Take even `n≥8` and a balanced directed binary tree `T` with `n` labeled leaves and height `O(log n)`. Place the tuple
 \[
 (v,L,R,\pi)\in\{0,1\}\times(M\cup\{\bot\})^3,\qquad M=[n]^2.
 \]
-定义 `g_{n,n}` 输出 `1` 当且仅当：
+in each cell of `[n]×[n]`. Define `g_{n,n}` to output `1` if and only if:
 
-1. 恰有一列 `b` 的所有格子值为 `1`；
-2. 列 `b` 中恰有一个格子 `a` 的四元组不同于 `(1,⊥,⊥,⊥)`；
-3. 对每个 `j≠b`，从 `a` 按路径 `T(j)` 沿左右指针无中断到达第 `j` 列某个值为 `0` 的格子 `z_j`；
-4. `G={j≠b:\pi(z_j)=a}` 的大小恰好为 `n/2`。
+1. exactly one column `b` has all cell values equal to `1`;
+2. in column `b`, exactly one cell `a` has a tuple different from `(1,⊥,⊥,⊥)`;
+3. for each `j≠b`, following the left/right pointers from `a` along path `T(j)` reaches, without interruption, a cell `z_j` of value `0` in column `j`;
+4. `G={j≠b:\pi(z_j)=a}` has size exactly `n/2`.
 
-每个输入上都有确定输出，因此它是定义在整个立方体上的 total Boolean 函数，无 promise。
+Every input has a definite output, so this is a total Boolean function defined on the entire cube, with no promise.
 
-**零错误下界。** 对每个偶数 `n≥8`，完整势函数证明给出
+**Zero-error lower bound.** For every even `n≥8`, a complete potential-function proof gives
 \[
 R_0^{\mathrm{cell}}(g_{n,n})\ge\frac{n^2}{64}.
 \]
-证明使用难分布：每列独立均匀放一个零、所有指针为 `⊥`。若一段记录只发现 `<n/2` 个零且查询不超过 `n(n-1)-2n`，可删掉未发现零列中的目标叶，把剩余满二叉树嵌入未查询格，补成一个与全部回答一致的正输入。定义失守列数 `A_t`、未失守列查询数 `B_t` 及势函数
+The proof uses the hard distribution in which each column independently places one zero uniformly at random and all pointers are `⊥`. If a transcript has discovered only `<n/2` zeros and has made at most `n(n-1)-2n` queries, one can delete the target leaf from a column whose zero has not been discovered, embed the remaining full binary tree into unqueried cells, and complete it to a positive input consistent with all answers. Define the number of compromised columns `A_t`, the query count in uncompromised columns `B_t`, and the potential function
 \[
 I_t=A_t+\frac2n B_t.
 \]
-按“已失守列”“刚好越过 `n/2` 次查询阈值”“仍不超过阈值”三种情况逐项计算，得到
+Checking the three cases—"already compromised column," "just crossed the `n/2`-query threshold," and "still not above the threshold"—term by term yields
 \[
 \mathbb E[I_{t+1}-I_t]\le\frac4n.
 \]
-取 `t_0=⌊n²/16⌋`，则 `E[I_{t_0}]≤n/4`，Markov 不等式使至少一半难输入满足 `I_{t_0}<n/2`；在这些输入上若提前停机就会由补全引理产生矛盾。因此
+Taking `t_0=⌊n²/16⌋` gives `E[I_{t_0}]≤n/4`; Markov's inequality implies that at least half of the hard inputs satisfy `I_{t_0}<n/2`, and stopping early on such inputs contradicts the completion lemma. Therefore
 \[
 \mathbb E_{\mathsf{hard}}[Q]\ge\frac12\left\lfloor\frac{n^2}{16}\right\rfloor\ge\frac{n^2}{64},
 \]
-再由 Yao 原理得到随机零错误下界。完整推导逐步展开在 `total-boolean-counterexample.md` 第 2.2 节。
-
-**单边错误上界。** 对给定列 `j`，扫描第 `j` 列得到候选特殊格集合 `C`，记候选列集合 `B={col(a):a∈C}`。当 `|B|≥2` 时，取候选 `a` 与另一候选列 `k`，按 `T(k)` 走指针：若到达第 `k` 列零格，则该列不可能全 `1`，删去该列全部候选；否则 `a` 不可能是特殊格，删去 `a`。每轮删去至少一个候选或一整列候选，至多 `n` 轮、每轮 `O(log n)` 次查询。最后扫描剩余列验证唯一特殊格，再从该格核验所有 `n-1` 条路径并统计 `|G|`。该确定性判定器 `Good(j)` 精确判定“输入为正且 `j∈G`”，用 `O(n log n)` 次格子查询。均匀随机取 `j` 得到单边错误 `1/2` 算法；重复两次得单边错误 `1/4`，故位查询上界为
+and Yao's principle then gives the randomized zero-error lower bound. The complete step-by-step derivation appears in Section 2.2 of `total-boolean-counterexample.md`.
+**One-sided error upper bound.** For a given column `j`, scan column `j` to obtain the candidate special-cell set `C`, and let `B={col(a):a∈C}` be the set of candidate columns. When `|B|≥2`, take a candidate `a` and another candidate column `k`, and follow the pointers according to `T(k)`: if a zero cell in column `k` is reached, that column cannot be all `1`, so delete all candidates in that column; otherwise `a` cannot be the special cell, so delete `a`. Each round deletes at least one candidate or an entire column of candidates; there are at most `n` rounds, each using `O(log n)` queries. Finally, scan the remaining columns to verify the unique special cell, then verify all `n-1` paths from that cell and count `|G|`. The deterministic decider `Good(j)` decides exactly "the input is positive and `j∈G`," using `O(n log n)` cell queries. Choosing `j` uniformly at random gives a one-sided error `1/2` algorithm; repeating twice gives one-sided error `1/4`, hence the bit-query upper bound
 \[
 R_{1/4}(G_{n,n})=\widetilde O(n).
 \]
-每个格子编码为 `1+3⌈log₂(n²+1)⌉=O(log n)` 位，输入长度为 `N_n=O(n² log n)`，且函数定义在完整布尔立方体上。
+Each cell is encoded in `1+3⌈log₂(n²+1)⌉=O(log n)` bits, the input length is `N_n=O(n² log n)`, and the function is defined on the full Boolean cube.
 
-**批量反例。** 对 `k` 块独立重复上述单边错误 `1/4` 算法
+**Batched counterexample.** For `k` blocks, independently repeat the above one-sided error `1/4` algorithm
 \[
 t=\left\lceil\log_4\frac{4k}{\varepsilon}\right\rceil=O\!\left(\log\frac{k}{\varepsilon}\right)
 \]
-次并取 OR。负块永不误收，正块错误率至多 `(1/4)^t≤ε/(4k)`，对 `k` 块用并集界即得
+times and take OR. Negative blocks are never falsely accepted, and a positive block has error at most `(1/4)^t≤ε/(4k)`; applying a union bound over `k` blocks yields
 \[
 R_\varepsilon(G_{n,n}^k)
 \le
 O_\varepsilon\!\left(kn\log^2 n\log\frac{k}{\varepsilon}\right)
 =\widetilde O_\varepsilon\!\left(kn\log\frac{k}{\varepsilon}\right).
 \]
-取 `k=n`：
+Taking `k=n`:
 \[
 R_\varepsilon(G_{n,n}^n)=\widetilde O_\varepsilon(n^2),
 \qquad
 n\,a(G_{n,n})=\Omega(n^3),
 \]
-从而
+hence
 \[
 \frac{R_\varepsilon(G_{n,n}^n)}{n\,a(G_{n,n})}
 \le
 O_\varepsilon\!\left(\frac{\log^2 n\log(n/\varepsilon)}n\right)\longrightarrow0.
 \]
-又因 `D(G_{n,n})≤N_n=O(n² log n)`，有
+Also, since `D(G_{n,n})≤N_n=O(n² log n)`, we have
 \[
 D(G_{n,n})\sqrt n=O(n^{2.5}\log n)=o(n^3),
 \]
-所以 `R_ε(f^k)≥ka(f)-C D(f)√k` 型加性直和界对任意常数 `C` 也在该 total Boolean 函数族上失败。完整证明与 `Good(j)` 消去证明见 `total-boolean-counterexample.md`。
+so additive direct-sum bounds of the form `R_ε(f^k)≥ka(f)-C D(f)√k` fail on this total Boolean family for every constant `C`. See `total-boolean-counterexample.md` for the complete proof and the `Good(j)` elimination proof.
 
-### 2.5 查询模型状态表
+### 2.5 Query Model Status Table
 
-| 模型/限制 | 固定有限任务 | 规模同时增长 |
+| Model/restriction | Fixed finite task | Scale growing simultaneously |
 |---|---|---|
-| 确定性 | 精确可加 | 可由总深度/查询数界定 |
-| 零错误随机 | 精确可加 | 统一强极限不自动成立 |
-| 常数误差随机，一般关系 | `R/k→a` | `Exclude_n` 使强形式失败 |
-| 常数误差随机，单值布尔 | 同上 | `Gap_n`（promise）失败 |
-| 常数误差随机，total Boolean | 同上 | `G_{n,n}` 无 promise 失败 |
-| `Search_n` 全族 | 精确单块 `a_n` | 已证统一 `1±O_ε(k^{-1/2})` |
-| 固定有限库直积 `∏g_i^{m_i}` | 精确单块 `Σm_i a_i` | 已证统一 `1±C_ε/√(kN)`，含 `k=1` 的整批增长 |
-| 承诺搜索 `S_{n,m}` | 精确单块 `a_{n,m}` | 条件 `k≥(c_ε/C_0)max{1,(m+1)^4/n²}` 下已证统一 `1±C_ε/√k`，常数不依赖 `n,m` |
+| Deterministic | Exactly additive | Bounded by total depth/query count |
+| Zero-error randomized | Exactly additive | Uniform strong limit does not hold automatically |
+| Constant-error randomized, general relations | `R/k→a` | `Exclude_n` makes the strong form fail |
+| Constant-error randomized, single-valued Boolean | Same as above | `Gap_n` (promise) fails |
+| Constant-error randomized, total Boolean | Same as above | `G_{n,n}` fails without a promise |
+| Full `Search_n` family | Exact single-block `a_n` | Uniform `1±O_ε(k^{-1/2})` proved |
+| Fixed finite library direct product `∏g_i^{m_i}` | Exact single-block `Σm_i a_i` | Uniform `1±C_ε/√(kN)` proved, including whole-batch growth at `k=1` |
+| Promise search `S_{n,m}` | Exact single-block `a_{n,m}` | Under `k≥(c_ε/C_0)max{1,(m+1)^4/n²}`, uniform `1±C_ε/√k` proved, constants independent of `n,m` |
+## 3. Communication Complexity: Literature Status as of That Date
 
-## 3. 通信复杂度：截至当日的文献状态
+The following are not consequences of this round's query proofs; the communication model allows arbitrary messages across blocks, so quantifiers and conclusions must be handled separately.
 
-以下不是本轮查询证明的推论；通信模型允许跨块发送任意消息，量词和结论必须分别处理。
+### 3.1 Deterministic Communication
 
-### 3.1 确定性通信
-
-- **强形式已被反例反驳。** Simon Mackenzie、Abdallah Saffidine，[Refuting the Direct Sum Conjecture for Total Functions in Deterministic Communication Complexity](https://arxiv.org/pdf/2411.19003) 给出复杂度无界的全布尔函数族，在修订预印本第 5 节取 `k=178` 已可节省固定正比例。因此精确直和及 `D(f^k)≥k(D(f)-C)` 均不成立。
-- 对固定 `f`，令 `a_k=D(f^k)`。分批得次可加性 `a_{qm+r}≤q a_m+a_r`，故 `lim_k a_k/k=inf_m a_m/m`；一次严格节省即可否定该函数的精确极限。
-- **仍未解决：** 对所有全函数统一的线性下界。已知
+- **The strong form has been refuted by a counterexample.** Simon Mackenzie and Abdallah Saffidine, [Refuting the Direct Sum Conjecture for Total Functions in Deterministic Communication Complexity](https://arxiv.org/pdf/2411.19003), give a family of total Boolean functions with unbounded complexity for which taking `k=178` in Section 5 of the revised preprint already saves a fixed positive proportion. Therefore neither exact direct sum nor `D(f^k)≥k(D(f)-C)` holds.
+- For fixed `f`, let `a_k=D(f^k)`. Batching gives subadditivity `a_{qm+r}≤q a_m+a_r`, hence `lim_k a_k/k=inf_m a_m/m`; a single strict saving refutes the exact limit for that function.
+- **Still unresolved:** a uniform linear lower bound for all total functions. It is known that
   \[
   \max\{D(f),k(\sqrt{D(f)/2}-\log_2 n-O(1))\}
   \le D(f^k)\le kD(f),
   \]
-  以及 `D(f^k)≥k log₂ rank_{\mathbb R}M_f`。根号项远弱于线性，且 `D=O(log rank)` 的族才有常数因子下界。
+  and also `D(f^k)≥k log₂ rank_{\mathbb R}M_f`. The square-root term is far weaker than linear, and only families with `D=O(log rank)` have a constant-factor lower bound.
 
-### 3.2 随机化通信
+### 3.2 Randomized Communication
 
-- **有限批量部分进展。** Minbo Gao、Penghui Yao、Yifan Zhou，[An Almost Tight Compression for Interactive Communication](https://arxiv.org/html/2612.20520v1)（2026 预印本）在固定 `0<ε<ρ<1/2`、单份复杂度足够大时给出逐坐标误差的 `Ω_{ε,ρ}(k D_ρ^μ(f)/log(2+k))` 压缩下界。固定常数误差下，已知
+- **Partial progress for finite batches.** Minbo Gao, Penghui Yao, and Yifan Zhou, [An Almost Tight Compression for Interactive Communication](https://arxiv.org/html/2612.20520v1) (2026 preprint), give, for fixed `0<ε<ρ<1/2` and sufficiently large single-copy complexity, a per-coordinate-error compression lower bound `Ω_{ε,ρ}(k D_ρ^μ(f)/log(2+k))`. For fixed constant error, it is known that
   \[
   R_\varepsilon^{\mathrm{per}}(f^k)\le R_\varepsilon(f^k)
   \le\min\{kD(f),O_\varepsilon(k\log(2k)R_\varepsilon(f))\}.
   \]
-- **整组误差双侧线性已被反驳。** Blais、Brody，[Optimal Separation and Strong Direct Sum for Randomized Query Complexity](https://arxiv.org/abs/1908.01020) 通过查询到通信提升给出全函数达到 `Θ(k log k R_{1/3}(f))` 的族。
-- **指定分布版已被反驳。** Gao–Yao–Zhou 基于 Rao–Sinha 构造，存在随 `k` 变化的布尔函数与分布，使 `D_ρ^μ=Ω(log k)` 而 `D_ε^{μ,k}=O(k log log k)`；这是分布下界，不是全函数最坏输入下界。
-- **固定任务、整组误差：预印本与条件性结果。** Daiki Suruga，[Zero-error information equals amortized communication complexity](https://arxiv.org/html/2608.04141v1) 用零错误内部信息复杂度 `I_0` 给出
+- **The two-sided linear bound for block error has been refuted.** Blais and Brody, [Optimal Separation and Strong Direct Sum for Randomized Query Complexity](https://arxiv.org/abs/1908.01020), use a query-to-communication lifting to give total functions attaining `Θ(k log k R_{1/3}(f))`.
+- **The fixed-distribution version has been refuted.** Based on the Rao–Sinha construction, Gao–Yao–Zhou show that there exist Boolean functions and distributions varying with `k` such that `D_ρ^μ=Ω(log k)` while `D_ε^{μ,k}=O(k log log k)`; this is a distributional lower bound, not a worst-case-input lower bound for total functions.
+- **Fixed task, block error: preprint and conditional results.** Daiki Suruga, [Zero-error information equals amortized communication complexity](https://arxiv.org/html/2608.04141v1), uses zero-error internal information complexity `I_0` to give
   \[
   \lim_k\bar R_\varepsilon(f^k)/k=(1-\varepsilon)I_0(f),\qquad
   (1-\varepsilon)I_0(f)\le\liminf_k R_\varepsilon(f^k)/k\le\limsup_k R_\varepsilon(f^k)/k\le I_0(f).
   \]
-  一般搜索关系已有 `I_0=O(s)`、`R_ε=2^{Ω(s)}` 的分离；但关系可用多答案，不能据此裁定 total 单值函数。最坏输入全函数随机通信的统一线性下界仍未解决。
-- 指定分布的零错误平均通信也有反例：Kol–Moran–Shpilka–Yehudayoff，Direct Sum Fails for Zero Error Average Communication（ITCS 2014）。
+  A separation `I_0=O(s)`, `R_ε=2^{Ω(s)}` already exists for general search relations; however, relations may have multiple answers, so this does not settle total single-valued functions. A uniform linear lower bound for worst-case-input randomized communication on total functions remains unresolved.
+- There are also counterexamples for zero-error average communication under a specified distribution: Kol–Moran–Shpilka–Yehudayoff, Direct Sum Fails for Zero Error Average Communication (ITCS 2014).
+## 4. Tensor Rank
 
-## 4. 张量秩
+Consider finite-dimensional third-order tensors over the complex field, where `R` is ordinary rank and `\underline R` is border rank.
 
-取复数域有限维三阶张量，`R` 为普通秩，`\underline R` 为边界秩。
-
-- **反例。** Yaroslav Shitov，[A counterexample to Strassen's direct sum conjecture](https://arxiv.org/abs/1712.08660)，Acta Mathematica 222（2019），给出普通秩严格次可加；Arnold Schönhage（1981）给出边界秩严格次可加。
-- **两分量常数因子已解决。** 投影与拼接给出
+- **Counterexample.** Yaroslav Shitov, [A counterexample to Strassen's direct sum conjecture](https://arxiv.org/abs/1712.08660), Acta Mathematica 222 (2019), gives strict subadditivity for ordinary rank; Arnold Schönhage (1981) gives strict subadditivity for border rank.
+- **The constant factor for two components is settled.** Projection and concatenation give
   \[
   \frac{R(A)+R(B)}2\le\max\{R(A),R(B)\}\le R(A\oplus B)\le R(A)+R(B),
   \]
-  边界秩同理。多分量最大值法只给平均值。
-- **同一张量重复直和仍有缺口。** 展平秩给出
+  and similarly for border rank. The multi-component maximum argument gives only the average.
+- **Direct sum for repeated copies of the same tensor still has a gap.** Flattening rank gives
   \[
   \max\{R(T),k\,d(T)\}\le R(T^{\oplus k})\le kR(T).
   \]
-  一般相同张量 `T` 是否对所有 `k` 精确可加尚未统一判定；`2×2` 矩阵乘法张量两副本为 `14=2×7`（Rupniewski，2022）。
-- Kronecker 幂的渐近秩由 Strassen 渐近谱定理满足 `\widetilde R(T^{\oplus k})=k\widetilde R(T)`；这里依赖文献定理，不把渐近秩加性误当成普通秩直和。
+  Whether a general tensor `T` is exactly additive for all `k` has not been settled uniformly; for the `2×2` matrix multiplication tensor, two copies have rank `14=2×7` (Rupniewski, 2022).
+- The asymptotic rank of Kronecker powers satisfies `\widetilde R(T^{\oplus k})=k\widetilde R(T)` by Strassen's asymptotic spectral theorem; this relies on a literature theorem, and does not mistake asymptotic rank additivity for ordinary-rank direct sum.
 
-## 5. 仍开放的问题与可验收目标
+## 5. Open Problems and Acceptance Targets
 
-| 问题 | 当前障碍 | 最小可验收目标 |
+| Problem | Current obstacle | Minimal acceptance target |
 |---|---|---|
-| 一般增长任务族的线性化半径 | `K_{f_n}(t)` 与 `τ_{f_n}(η)` 在自然全布尔函数族上缺少复杂度不变量刻画 | 用证书复杂度/块敏感度/多项式次数等给出 `τ_f(η)` 上下界，或给出新的显式半径族 |
-| 承诺搜索 | 已确定全 m 一致收敛门槛 | 求各参数的有限批量精确值 |
-| 确定性通信统一线性界 | 矩形覆盖转协议损失平方，跨块消息混合输入 | 对 `D/log rank` 无界的显式族证明每份下界超过 `√D` 的无界因子 |
-| 最坏输入随机通信 | 逐坐标误差与整组误差的聚合不同，分布版反例不能直接使用 | 在全函数族上同时给出低成本协议与单份随机下界；或证明统一线性下界 |
-| 通信固定任务整组误差 | Suruga 夹逼未证明硬上限极限存在，且 `I_0` 与单份 `R_ε` 关系未定 | 对全函数给出 `I_0=o(R_ε)` 的族，判定 `R_ε(f^k)/k` 极限 |
-| 同一张量重复普通秩 | 简单项可跨块混合与抵消 | 找 `d(T)<R(T)` 的张量并证明双副本秩至多 `2R-1` |
+| Linearization radius for general growing task families | `K_{f_n}(t)` and `τ_{f_n}(η)` lack characterizations by complexity invariants on natural total Boolean function families | Give upper/lower bounds on `τ_f(η)` using certificate complexity, block sensitivity, polynomial degree, etc., or give a new explicit radius family |
+| Promise search | Uniform convergence threshold over all m is settled | Find exact finite-batch values for each parameter |
+| Uniform linear bound for deterministic communication | Converting rectangle covers to protocols loses a square, and cross-block messages mix inputs | For an explicit family with unbounded `D/log rank`, prove a per-copy lower bound exceeding `√D` by an unbounded factor |
+| Worst-case-input randomized communication | Per-coordinate error and block error aggregate differently, so distributional counterexamples cannot be used directly | Simultaneously give a low-cost protocol and a single-copy randomized lower bound on a total function family; or prove a uniform linear lower bound |
+| Block error for fixed communication tasks | Suruga's sandwich does not prove existence of the hard upper limit, and the relation between `I_0` and single-copy `R_ε` is undetermined | Give a total-function family with `I_0=o(R_ε)` to determine the limit of `R_ε(f^k)/k` |
+| Ordinary rank for repeated copies of the same tensor | Simple terms can mix across blocks and cancel | Find a tensor with `d(T)<R(T)` and prove that the two-copy rank is at most `2R-1` |
 
-边界：`k=1` 退化为原任务；常值函数和零张量不取成本比；没有把通信模型中的跨块消息结论推到逐块查询模型，也没有把关系反例推到 total 单值函数。
+Boundary: `k=1` degenerates to the original task; constant functions and the zero tensor are excluded from cost ratios; conclusions about cross-block messages in the communication model are not transferred to the block-by-block query model, nor are relation counterexamples transferred to total single-valued functions.
 
-## 6. 复算与文件索引
+## 6. Verification and File Index
 
-一键运行全部确定性核对：
+Run all deterministic checks with one command:
 
 ```powershell
 node research\amortized-query\verify-all.mjs
 ```
 
-最近一次运行结果写入 `research/amortized-query/verification-summary.json`，状态为 `ok`，包括：
+The latest run result is written to `research/amortized-query/verification-summary.json` with status `ok`, and includes:
 
-- 固定有限任务的 24 行代表性数值界、5 组精确小状态核对；
-- `Search_n` 均匀界的 180 组检查，零失败；
-- `Exclude_n` 592 项、`Gap_n` 18,097 项断言；
-- 平衡指针函数 8 个基础正负例；
-- `Good(j)` 判定 1,020 项对照、192 个随机扰动输入、8 轮带垃圾候选的消去测试，最大查询数 21；
-- 零错误势函数常数检查 4,270 项、批量并集界检查 32 项；
-- 一般剖面 537 项检查：`Exclude_n` 121 组精确夹逼、18 组 `tau(eta)` 边界、`Search_n` 40 组相容性、28 组固定 `k` 放大参数；
-- 一般增长族相图 295 项检查：75 组 `Exclude_n` 相图、20 组 `k=m+1` 阈值跳跃、80 组误差分配上界紧性；
-- 正面类 3,936 项检查：`S_{n,m}` 55 组精确均值与二阶矩/全查询最优区、880 组局部线性化抽样、42 组满足门槛的显式双边界、24 组 `m=n-1` 零查询边界，以及固定库 `{Majority_3,Search_3,Exclude_3}` 的 252 组直积剖面核对。
+- 24 rows of representative numerical bounds for fixed finite tasks and 5 sets of exact small-state checks;
+- 180 checks of the uniform bound for `Search_n`, with zero failures;
+- 592 assertions for `Exclude_n` and 18,097 assertions for `Gap_n`;
+- 8 basic positive and negative tests for the balanced-pointer function;
+- 1,020 comparisons for `Good(j)` decisions, 192 randomly perturbed inputs, and 8 rounds of elimination tests with garbage candidates, with a maximum of 21 queries;
+- 4,270 checks of zero-error potential-function constants and 32 checks of batched union bounds;
+- 537 checks of general profiles: 121 exact sandwich checks for `Exclude_n`, 18 `tau(eta)` boundary checks, 40 `Search_n` consistency checks, and 28 fixed-`k` amplification-parameter checks;
+- 295 checks of growing-family phase diagrams: 75 `Exclude_n` phase-diagram checks, 20 `k=m+1` threshold-jump checks, and 80 tightness checks for the error-allocation upper bound;
+- 3,936 checks of the positive classes: 55 exact mean and second-moment/full-query optimal-region checks for `S_{n,m}`, 880 local-linearization samples, 42 explicit two-sided bounds satisfying the threshold, 24 zero-query boundary checks at `m=n-1`, and 252 direct-product profile checks for the fixed library `{Majority_3,Search_3,Exclude_3}`.
 
-单独运行：
+Run separately:
 
 ```powershell
 node research\amortized-query\amortized_query.mjs
@@ -485,22 +476,22 @@ node research\amortized-query\general_family_checks.mjs
 node research\amortized-query\positive_class_checks.mjs
 ```
 
-- 新增增长批量检查，含 40 输入深度反例、505 组随机停止路径和 225 组夹逼参数。
+- New growing-batch checks include depth counterexamples for 40 inputs, 505 random stopping paths, and 225 sandwich parameters.
 
-核心文件：
+Core files:
 
-- `research/amortized-query/growing-batches.md` 与 `growing_batch_checks.mjs` 给出增长批量充要定理、可验证任务类及数值核对。
+- `research/amortized-query/growing-batches.md` and `growing_batch_checks.mjs` give the growing-batch necessary-and-sufficient theorem, verifiable task classes, and numerical checks.
 
-- `research/amortized-query/report.md`：固定有限任务的极限定理与 `Search_n`、`Majority_3` 数值界；
-- `research/amortized-query/uniform-direct-sum.md`：`Search_n` 全族均匀界；
-- `research/amortized-query/general-profile.md`：通用剖面 `K_f(t)`、`Exclude_n`、`Gap_n` 与总状态表；
-- `research/amortized-query/general-case.md`：剖面乘法、反演上界、线性化半径 `tau_f(eta)` 与一般阈值判据；
-- `research/amortized-query/total-boolean-counterexample.md`：total Boolean 平衡指针函数的完整定义、零错误势函数证明、`Good(j)` 单边错误算法与批量直和反例；
-- `research/amortized-query/total_boolean_counterexample.mjs`：正例、硬负例、`Good(j)`、候选消去、随机扰动、解析常数与批量并集界复算；
-- `research/amortized-query/general_profile_checks.mjs`：一般剖面反演上界与线性化半径的数值核对；
-- `research/amortized-query/general-family.md`：硬预算 worst-case 间隙的闭合、增长族精确相图、误差分配上界与 `k R_{δ_k}` 强直和失败；
-- `research/amortized-query/general_family_checks.mjs` / `general_family_results.json`：上述三项新结论的复算；
-- `research/amortized-query/positive-classes.md`：固定有限库直积类与承诺搜索 `S_{n,m}` 的完整证明、显式常数和边界；
-- `research/amortized-query/positive_class_checks.mjs` / `positive_class_results.json`：正面类 3,936 项数值与结构核对；
-- `research/amortized-query/verify-all.mjs`：统一复算入口；
-- `research/amortized-query/verification-summary.json`：统一复算的机器可读摘要。
+- `research/amortized-query/report.md`: limit theorem for fixed finite tasks and numerical bounds for `Search_n` and `Majority_3`;
+- `research/amortized-query/uniform-direct-sum.md`: uniform bound for the full `Search_n` family;
+- `research/amortized-query/general-profile.md`: general profile `K_f(t)`, `Exclude_n`, `Gap_n`, and the status table;
+- `research/amortized-query/general-case.md`: profile multiplicativity, inversion upper bound, linearization radius `tau_f(eta)`, and the general threshold criterion;
+- `research/amortized-query/total-boolean-counterexample.md`: full definition of the total Boolean balanced-pointer function, the zero-error potential-function proof, the `Good(j)` one-sided error algorithm, and the batched direct-sum counterexample;
+- `research/amortized-query/total_boolean_counterexample.mjs`: verification of positive examples, hard negative examples, `Good(j)`, candidate elimination, random perturbations, analytic constants, and batched union bounds;
+- `research/amortized-query/general_profile_checks.mjs`: numerical checks of general profile inversion upper bounds and the linearization radius;
+- `research/amortized-query/general-family.md`: closing the hard-budget worst-case gap, the exact phase diagram for growing families, the error-allocation upper bound, and the failure of `k R_{δ_k}` strong direct sum;
+- `research/amortized-query/general_family_checks.mjs` / `general_family_results.json`: verification of the three new conclusions above;
+- `research/amortized-query/positive-classes.md`: complete proofs, explicit constants, and boundaries for the fixed finite library direct-product class and the promise search family `S_{n,m}`;
+- `research/amortized-query/positive_class_checks.mjs` / `positive_class_results.json`: 3,936 numerical and structural checks for the positive classes;
+- `research/amortized-query/verify-all.mjs`: unified verification entry point;
+- `research/amortized-query/verification-summary.json`: machine-readable summary of unified verification.

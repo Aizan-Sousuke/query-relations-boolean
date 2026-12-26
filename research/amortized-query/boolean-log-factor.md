@@ -1,11 +1,11 @@
-# 审校前稿存档
+# Archive of the Pre-Review Draft
 
-以下不是已通过的证明。式 (1.2) 的误差分配方向错误，AND 的十二点均值论证不成立，第 4 节复核路线缺少保证。请引用[审校记录第 3 至 5 节](boolean-audit.md)与[英文补充稿命题 C、D](../../paper/boolean.pdf)。原始推导仅供追溯。
+The following is not an approved proof. The error allocation in equation (1.2) points in the wrong direction, the twelve-point mean argument for AND is invalid, and the review route in Section 4 lacks justification. Cite [Sections 3–5 of the audit record](boolean-audit.md) and [Propositions C and D of the English supplement](../../paper/boolean.pdf) instead. The original derivation is retained for reference only.
 
-# 单值全布尔函数的精确误差尺度：两个可去对数区域与剩余中段
+# Exact Error Scale for Single-Valued Total Boolean Functions: Two Regimes Where the Logarithm Can Be Removed and the Remaining Middle Regime
 
-日期：2026-12-24。本文只讨论定义在整个布尔立方体上的单值布尔函数
-\(f:\{0,1\}^n\to\{0,1\}\)，不允许多输出、关系或 promise。记
+Date: 2026-12-24. This document considers only single-valued Boolean functions defined on the entire Boolean cube
+\(f:\{0,1\}^n\to\{0,1\}\), and does not allow multiple outputs, relations, or promises. Write
 
 \[
 a_f=b_f(0),\qquad
@@ -14,45 +14,45 @@ b=b_f(\delta_k),\qquad
 \Delta=a_f-b\ge 0 .
 \]
 
-目标问题是：是否对每个固定 \(0<\varepsilon<1\) 和所有全布尔函数 \(f\) 都有
+The question is whether, for every fixed \(0<\varepsilon<1\) and every total Boolean function \(f\), one has
 
 \[
 R_\varepsilon(f^k)\le k b_f(\delta_k)+O_\varepsilon\!\bigl(a_f\sqrt{k}\bigr),
 \tag{0.1}
 \]
 
-还是存在增长中的单值全布尔函数族使左边减去右边为
-\(\omega_\varepsilon(a_f\sqrt{k})\)，特别是 \(\Omega_\varepsilon(a_f\sqrt{k\log k})\)。
+or whether there exists a growing family of single-valued total Boolean functions for which the left-hand side minus the right-hand side is
+\(\omega_\varepsilon(a_f\sqrt{k})\), and in particular \(\Omega_\varepsilon(a_f\sqrt{k\log k})\).
 
-**结论摘要。** 本文没有完成全称肯定或全称否定，但把问题严格压缩到一个可检验的中段：
+**Summary of conclusions.** This document establishes neither a universal affirmative nor a universal negative, but it rigorously reduces the problem to a testable middle regime:
 
-1. 若 \(b_f(\delta_k)=O_\varepsilon(a_f/\sqrt{k})\)，则三次多数表决配合常余量截断直接给出 (0.1)。
-2. 若 \(a_f-b_f(\delta_k)=O_\varepsilon(a_f/\sqrt{k})\)，则混合块加几何重启给出 (0.1)。特别地，固定有限 \(f\) 以及所有满足 \(a_f-s(f)=o(a_f/\sqrt{k})\) 的增长族都在此区，其中 \(s(f)\) 是最大块敏感度；\({\rm OR}_n\)、\({\rm AND}_n\)、奇偶校验及其补函数都属于这一类。
-3. 任何反例都必须落在中段
+1. If \(b_f(\delta_k)=O_\varepsilon(a_f/\sqrt{k})\), then threefold majority voting together with a constant-margin truncation directly gives (0.1).
+2. If \(a_f-b_f(\delta_k)=O_\varepsilon(a_f/\sqrt{k})\), then mixed blocks with geometric restarts give (0.1). In particular, every fixed finite \(f\) and every growing family satisfying \(a_f-s(f)=o(a_f/\sqrt{k})\) lie in this regime, where \(s(f)\) is the maximum block sensitivity; \({\rm OR}_n\), \({\rm AND}_n\), parity, and its complement all belong to this class.
+3. Any counterexample must lie in the middle regime
    \[
    b_f(\delta_k)=\omega\!\left(\frac{a_f}{\sqrt{k}}\right),
    \qquad
    a_f-b_f(\delta_k)=\omega\!\left(\frac{a_f}{\sqrt{k}}\right).
    \tag{0.2}
    \]
-4. 最自然的多答案关系的两种单值化
+4. The two most natural single-valued versions of the multi-answer relation
    \[
    F_\oplus(x,y)={\rm Maj}_3(x)\oplus y_1,\qquad
    F_\wedge(x,y)={\rm Maj}_3(x)\wedge\neg y_1
    \]
-   都严格失败：它们的临界支持只有 \(12\) 个输入，树计数迫使
-   \(b_f(\delta_k)=a_f-O(\delta_k a_f)\)，因而自动落在第二个正区域，并不产生对数损失。
-5. 这个失败不是记号问题，而是单值性的结构障碍：一个决定输出的单坐标若被漏查，两个相反补全中至少一个会出错；因此“少查一次而每点只错 \(1/k\)”不能代替多答案关系里“随机选一个合法编号”的 \(n-1/n\) 优势。要进入中段，布尔函数既要有多答案关系那样线性增长的临界支持，又必须让错误分支上的零错误复核也昂贵；现有平衡指针函数只满足前者，不满足后者。
+   both fail decisively: their critical support has only \(12\) inputs, and tree counting forces
+   \(b_f(\delta_k)=a_f-O(\delta_k a_f)\), so they automatically fall into the second positive regime and produce no logarithmic loss.
+5. This failure is not a notational issue but a structural obstruction of single-valuedness: if a single coordinate that determines the output is missed, then at least one of the two opposite completions is wrong; therefore, "saving one query at per-input error \(1/k\)" cannot replace the \(n-1/n\) advantage of "choose a random legal index" in the multi-answer relation. To enter the middle regime, a Boolean function must have both a linearly growing critical support as in the multi-answer relation and an expensive zero-error review on erroneous branches; the existing balanced pointer function satisfies only the former, not the latter.
 
-下面给出可复核的证明和范围。
+Below we give checkable proofs and the scope of the results.
 
 ---
 
-## 1. 两块可去的对数区域
+## 1. Two Regimes Where the Logarithm Can Be Removed
 
-### 1.1 一个带参数的混合块界
+### 1.1 A Parametric Mixed-Block Bound
 
-回忆原稿的混合不等式：对 \(0<d\le \delta<1\)，
+Recall the mixing inequality from the original draft: for \(0<d\le \delta<1\),
 
 \[
 0\le b_f(d)-b_f(\delta)
@@ -60,11 +60,10 @@ R_\varepsilon(f^k)\le k b_f(\delta_k)+O_\varepsilon\!\bigl(a_f\sqrt{k}\bigr),
 \tag{1.1}
 \]
 
-固定 \(0<\rho\le1\)。在 \(r=\lfloor(1-\rho)k\rfloor\) 块上使用达到
-\(b_f(\delta_k)\) 的误差策略，在其余 \(\lceil\rho k\rceil\) 块上使用零错误策略。
-取预算截断余量 \(\eta:=\varepsilon\rho\)，令 \(L=\ln(1/\eta)\)。原稿引理 2 的
-几何中断加零错误恢复论证逐字适用，只把基准期望成本从 \(kb_f\) 换成
-\(kb+k\rho\Delta\)。于是对充分大的 \(k\)（\(k\ge4L\)）有
+Fix \(0<\rho\le1\). On \(r=\lfloor(1-\rho)k\rfloor\) blocks use an error strategy achieving
+\(b_f(\delta_k)\), and on the remaining \(\lceil\rho k\rceil\) blocks use a zero-error strategy.
+Take the budget-truncation margin \(\eta:=\varepsilon\rho\), and let \(L=\ln(1/\eta)\). The argument of Lemma 2 of the original draft—geometric interruption followed by zero-error recovery—applies verbatim, with only the baseline expected cost changed from \(kb_f\) to
+\(kb+k\rho\Delta\). Therefore, for sufficiently large \(k\) (\(k\ge4L\)),
 
 \[
 \boxed{
@@ -79,7 +78,7 @@ R_\varepsilon(f^k)
 \tag{1.2}
 \]
 
-这里只有一个细节值得写清楚。误差块整批答错的概率至多
+One detail is worth spelling out here. The probability that the batch of error blocks contains at least one error is at most
 
 \[
 1-(1-\delta_k)^{(1-\rho)k}
@@ -87,27 +86,27 @@ R_\varepsilon(f^k)
  \le (1-\rho)\varepsilon ,
 \]
 
-故留下的错误余量确为 \(\rho\varepsilon\)，足够支付概率至多
-\(\eta=\varepsilon\rho\) 的预算截断。几何重启的恢复块为零错误，因此中断不会
-改变最终答案的错误率。取整至多增加一个零错误块，只多付 \(O(a_f)\)。式
-(1.2) 对交错算法同样成立，因为它只在块之间分配策略，不限制执行顺序。
+so the remaining error margin is indeed \(\rho\varepsilon\), enough to pay for a budget truncation of probability at most
+\(\eta=\varepsilon\rho\). The recovery blocks in the geometric restart are zero-error, so interruptions do not
+change the final error rate. Rounding adds at most one zero-error block, costing only an extra \(O(a_f)\). Equation
+(1.2) also holds for interleaved algorithms, since it allocates strategies only among blocks and does not restrict the execution order.
 
-### 1.2 接近零错误成本的区域
+### 1.2 The Regime Near the Zero-Error Cost
 
-若
+If
 
 \[
 \Delta\le \frac{a_f}{\sqrt{k}},
 \tag{1.3}
 \]
 
-则在 (1.2) 中取 \(\rho=1\)。此时 \(L=\ln(1/\varepsilon)=O_\varepsilon(1)\)，且
+then set \(\rho=1\) in (1.2). In this case \(L=\ln(1/\varepsilon)=O_\varepsilon(1)\), and
 
 \[
 k\Delta\le a_f\sqrt{k},
 \]
 
-所以
+so
 
 \[
 \boxed{
@@ -117,29 +116,28 @@ R_\varepsilon(f^k)
 \tag{1.4}
 \]
 
-这覆盖了原稿所谓固定任务，以及下面第 1.4 节的敏感度饱和族。它比一般
-定理只强一步，但这一步恰好是完全去掉对数的第一个区域。
+This covers the fixed tasks of the original draft and the sensitivity-saturated families of Section 1.4 below. It strengthens the general
+theorem by only one step, but that step is exactly the first regime in which the logarithm is completely removed.
 
-### 1.3 极便宜误差策略的区域
+### 1.3 The Regime of Very Cheap Error Strategies
 
-现在假设
+Now suppose
 
 \[
 b=b_f(\delta_k)\le C_\varepsilon\,\frac{a_f}{\sqrt{k}}
 \tag{1.5}
 \]
 
-（常数可以任意固定并吸收进 \(O_\varepsilon\)）。取三份独立的达到 \(b\) 的
-\(\delta_k\)-误差策略，对三个布尔答案取多数。由于输出只有一位，多数表决的
-误差界不需要独立性以外的任何条件。对每个输入，三份全错或恰有两份错的概率
-至多
+(the constant can be fixed arbitrarily and absorbed into \(O_\varepsilon\)). Take three independent \(\delta_k\)-error strategies achieving \(b\),
+and take the majority of the three Boolean answers. Since the output has only one bit, the error bound for majority voting
+requires no condition beyond independence. For each input, the probability that all three are wrong or exactly two are wrong is at most
 
 \[
 3\delta_k^2+\delta_k^3\le 4\delta_k^2 .
 \tag{1.6}
 \]
 
-批次内不截断时的总错误率因此至多
+Thus, without truncation within the batch, the total error rate is at most
 
 \[
 1-(1-4\delta_k^2)^k\le 4k\delta_k^2
@@ -148,12 +146,12 @@ b=b_f(\delta_k)\le C_\varepsilon\,\frac{a_f}{\sqrt{k}}
 \tag{1.7}
 \]
 
-其中用了 \(1-e^{-x}\le x\) 和
-\(\delta_k=1-e^{-c/k}\le c/k\)。对充分大的 \(k\)，式 (1.7) 至多
-\(\varepsilon/2\)。把剩余 \(\varepsilon/2\) 全部留给固定常数参数
-\(\eta=\varepsilon/2\) 的预算截断；原稿引理 2 给出额外
-\(O(a_f\sqrt{k\ln(2/\varepsilon)})=O_\varepsilon(a_f\sqrt{k})\)。三次
-表决的基准成本是 \(3kb\)，故
+where we used \(1-e^{-x}\le x\) and
+\(\delta_k=1-e^{-c/k}\le c/k\). For sufficiently large \(k\), the right-hand side of (1.7) is at most
+\(\varepsilon/2\). Leave the entire remaining \(\varepsilon/2\) for budget truncation with the fixed constant parameter
+\(\eta=\varepsilon/2\); Lemma 2 of the original draft gives an extra
+\(O(a_f\sqrt{k\ln(2/\varepsilon)})=O_\varepsilon(a_f\sqrt{k})\). The baseline cost of threefold
+voting is \(3kb\), so
 
 \[
 R_\varepsilon(f^k)
@@ -162,7 +160,7 @@ R_\varepsilon(f^k)
 \tag{1.8}
 \]
 
-最后一步正是 (1.5)。这给出第二个可去对数的区域：
+The last step is exactly (1.5). This gives the second regime in which the logarithm can be removed:
 
 \[
 \boxed{
@@ -173,49 +171,48 @@ R_\varepsilon(f^k)\le k b_f(\delta_k)+O_\varepsilon(a_f\sqrt{k}).
 \tag{1.9}
 \]
 
-这里三次重复之所以足够，是因为目标单块误差已经是 \(O(1/k)\)，平方后整批
-误差只有 \(O(1/k)\)，不再需要用 \(O(\log k)\) 次重复去换常数余量。这是精确
-误差尺度 \(\delta_k\) 与常数误差尺度之间一个实质差异。
+Threefold repetition suffices here because the target single-block error is already \(O(1/k)\); after squaring, the batch
+error is only \(O(1/k)\), so there is no longer a need for \(O(\log k)\) repetitions to gain a constant margin. This is a substantial
+difference between the exact error scale \(\delta_k\) and a constant error scale.
 
-### 1.4 最大敏感度接近零错误成本的增长族
+### 1.4 Growing Families Whose Maximum Sensitivity Is Close to the Zero-Error Cost
 
-对输入 \(x\) 定义块敏感度
+For an input \(x\), define the block sensitivity
 \[
 s_x(f)=|\{i:f(x\oplus e_i)\ne f(x)\}|,
 \qquad s(f)=\max_x s_x(f).
 \]
-固定达到最大值的 \(x^\ast\)，令 \(s=s(f)\)，并把 \(x^\ast\) 的 \(s\) 个敏感坐标
-记为 \(P\)。
+Fix an \(x^\ast\) attaining the maximum, write \(s=s(f)\), and denote by \(P\) the \(s\) sensitive coordinates of \(x^\ast\).
 
-#### 引理 1（敏感坐标必须被高概率查到）
+#### Lemma 1 (Sensitive coordinates must be queried with high probability)
 
-对任意 \(0\le u<1/2\)，
+For every \(0\le u<1/2\),
 
 \[
 \boxed{\qquad b_f(u)\ge s(f)(1-2u).\qquad}
 \tag{1.10}
 \]
 
-**证明。** 把 \(u\)-误差随机算法看成确定性树的分布。固定一棵树 \(T\)，令
-\(U_T\) 为它沿 \(x^\ast\) 路径漏查的 \(P\) 中坐标数。
+**Proof.** View a randomized \(u\)-error algorithm as a distribution over deterministic trees. Fix a tree \(T\), and let
+\(U_T\) be the number of coordinates in \(P\) that it misses along the path for \(x^\ast\).
 
-若 \(T(x^\ast)=f(x^\ast)\)，则对每个漏查的敏感坐标 \(i\)，树在
-\(x^\ast\oplus e_i\) 上经过同一路径且输出旧值，故在该邻居上出错。若
-\(T(x^\ast)\ne f(x^\ast)\)，则该树在 \(x^\ast\) 自身出错，并且至多漏查 \(s\)
-个坐标。于是
+If \(T(x^\ast)=f(x^\ast)\), then for every missed sensitive coordinate \(i\), the tree follows the same path on
+\(x^\ast\oplus e_i\) and outputs the old value, hence errs on that neighbor. If
+\(T(x^\ast)\ne f(x^\ast)\), then the tree errs on \(x^\ast\) itself and misses at most \(s\)
+coordinates. Therefore
 
 \[
 \mathbb E[U_T]
- \le \sum_i \Pr\bigl[T\text{ 在 }x^\ast\oplus e_i\text{ 出错}\bigr]
-     + s\,\Pr[T\text{ 在 }x^\ast\text{ 出错}]
+ \le \sum_i \Pr\bigl[T\text{ at }x^\ast\oplus e_i\text{ errs}\bigr]
+     + s\,\Pr[T\text{ at }x^\ast\text{ errs}]
  \le 2su .
 \tag{1.11}
 \]
 
-沿 \(x^\ast\) 至少查询了 \(s-U_T\) 个 \(P\) 中坐标，取期望得
-\(\mathbb E[Q_T(x^\ast)]\ge s(1-2u)\)，再对最坏输入取下界即可。 \(\square\)
+Along \(x^\ast\), at least \(s-U_T\) coordinates in \(P\) are queried; taking expectations gives
+\(\mathbb E[Q_T(x^\ast)]\ge s(1-2u)\), and taking the lower bound over the worst-case input completes the proof. \(\square\)
 
-于是
+Hence
 
 \[
 \Delta=a_f-b_f(\delta_k)
@@ -224,37 +221,36 @@ s_x(f)=|\{i:f(x\oplus e_i)\ne f(x)\}|,
 \tag{1.12}
 \]
 
-因此，对任何随 \(k\) 变化的族，只要
+Therefore, for any family varying with \(k\), as long as
 
 \[
 a_f-s(f)=o\!\left(\frac{a_f}{\sqrt{k}}\right),
 \tag{1.13}
 \]
 
-就有充分大的 \(k\) 使 \(\Delta\le a_f/\sqrt{k}\)，从而由 (1.4) 得到 (0.1)。
-这是一个真正的无限增长族条件，而不只是“固定 \(f\)”的重述。
+for all sufficiently large \(k\) we have \(\Delta\le a_f/\sqrt{k}\), and hence (1.4) yields (0.1).
+This is a genuine condition on infinitely growing families, not merely a restatement of "fixed \(f\)."
 
-典型例子：
+Typical examples:
 
-- 奇偶校验及其补函数：每个非空坐标都敏感，故 \(s=a=n\)。
-- \({\rm OR}_n\) 与 \({\rm AND}_n\)：全零/全一输入处 \(s=a=n\)。
-- 更一般地，任何满足 \(a_f=s(f)+O(a_f/\sqrt{k})\) 的族。注意平衡阈值的
-  \(a_f\) 是随机排列找到最后一张必需证书的期望，可能显著大于
-  \(\max(t+1,n-t)=s(f)\)，所以本引理不声称覆盖所有对称函数；它只覆盖
-  (1.13) 的精确实例。
+- Parity and its complement: every nonempty coordinate is sensitive, so \(s=a=n\).
+- \({\rm OR}_n\) and \({\rm AND}_n\): at the all-zero/all-one inputs, \(s=a=n\).
+- More generally, any family satisfying \(a_f=s(f)+O(a_f/\sqrt{k})\). Note that for balanced thresholds,
+  \(a_f\) is the expected position in a random permutation at which the last required certificate is found, which may be significantly larger than
+  \(\max(t+1,n-t)=s(f)\), so this lemma does not claim to cover all symmetric functions; it covers only
+  the exact instances of (1.13).
 
 ---
 
-## 2. 为什么两种最直接的单值化失败
+## 2. Why the Two Most Direct Single-Valued Versions Fail
 
-原稿反例的排除组件是多答案关系：当 \(y\) 的重量为 \(1\) 时，合法输出是除
-“1 所在位置”之外的任意编号。令 \(n=\lceil1/\delta_k\rceil\)、\(p=1-1/n\)。
-零查询地随机返回一个编号，在重量一的输入上失败概率只有 \(1/n\)，在其它
-输入上失败概率为 \(0\)。这正是它能在单块误差 \(O(1/k)\) 下省掉一次查询的
-原因。
+The exclusion component of the original counterexample is a multi-answer relation: when \(y\) has weight \(1\), the legal output is any index other than
+"the position of the 1." Let \(n=\lceil1/\delta_k\rceil\) and \(p=1-1/n\).
+Returning a random index with zero queries fails with probability only \(1/n\) on weight-one inputs, and with probability \(0\) on other
+inputs. This is precisely why it can save one query at single-block error \(O(1/k)\).
 
-若只允许一个布尔答案，最自然的替代是先把多数值 \(M={\rm Maj}_3(x)\) 与某个
-稀有比特 \(y_1\) 组合。考虑
+If only one Boolean answer is allowed, the most natural substitute is to combine the majority value \(M={\rm Maj}_3(x)\) with a
+rare bit \(y_1\). Consider
 
 \[
 F_\oplus(x,y)=M(x)\oplus y_1,
@@ -263,12 +259,12 @@ F_\wedge(x,y)=M(x)\wedge\neg y_1 .
 \tag{2.1}
 \]
 
-这里把 \(y_1\) 看作“被排除位置是否恰好为 1”的指示位；在重量一的硬分布下，
-它只以 \(1/n\) 的概率为 1。
+Here \(y_1\) is viewed as the indicator of whether "the excluded position contains a 1"; under the weight-one hard distribution,
+it equals 1 with probability only \(1/n\).
 
-### 引理 2（常数临界支持迫使误差节省为 \(O(\delta a)\)）
+### Lemma 2 (Constant critical support forces error savings of order \(O(\delta a)\))
 
-对 \(F_\oplus\) 与 \(F_\wedge\)，有
+For \(F_\oplus\) and \(F_\wedge\),
 
 \[
 b_F(\delta)\ge (1-12\delta)a_F,
@@ -276,25 +272,25 @@ b_F(\delta)\ge (1-12\delta)a_F,
 \tag{2.2}
 \]
 
-更准确地，把多数输入限制在六个非恒定三位串上，并令 \(y_1\) 独立均匀，则
-该十二点分布上的每个确定性零错误树都至少查询 \(m+1\) 次，其中
-\(m=8/3\)；而任一在十二点上至少犯一次错的树，只能获得总概率质量至多
-\(12\delta\)。
+More precisely, restrict the majority input to the six nonconstant 3-bit strings and let \(y_1\) be independent and uniform. Then
+every deterministic zero-error tree on this twelve-point distribution has expected query cost at least \(m+1\), where
+\(m=8/3\); while the collection of trees that err on at least one of the twelve points has total distribution mass at most
+\(12\delta\).
 
-**证明。** 十二点上的总错误概率至多 \(\delta\)，故错误树的分布质量 \(\mu_{\rm bad}\)
-满足
+**Proof.** The total error probability over the twelve points is at most \(\delta\), so the distribution mass \(\mu_{\rm bad}\)
+of erroneous trees satisfies
 
 \[
 \mu_{\rm bad}\cdot 1
- \le \sum_{(x,y_1)}\Pr[\text{错}]
+ \le \sum_{(x,y_1)}\Pr[\text{wrong}]
  \le 12\delta .
 \tag{2.3}
 \]
 
-一棵零错误树必须查询 \(y_1\)，否则对同一 \(x\) 无法同时给出两个相反的
-\(F\) 值。查询 \(y_1\) 后，在相应分支上输出值决定 \(M(x)\)，因此它的 \(x\)-查询
-部分构成六个非恒定串上的多数零错误树，期望至少 \(m=8/3\)。故好树成本至少
-\(m+1\)。坏树的期望成本非负，于是
+A zero-error tree must query \(y_1\), otherwise it cannot give two opposite
+\(F\) values for the same \(x\). After querying \(y_1\), the output value on the corresponding branch determines \(M(x)\), so its
+\(x\)-query part forms a zero-error majority tree on the six nonconstant strings, with expectation at least \(m=8/3\). Hence a good tree has expected cost at least
+\(m+1\). The expected cost of a bad tree is nonnegative, so
 
 \[
 \mathbb E[Q]\ge (1-\mu_{\rm bad})(m+1)
@@ -302,52 +298,49 @@ b_F(\delta)\ge (1-12\delta)a_F,
 \tag{2.4}
 \]
 
-由 Yao 原理，不等式对最坏输入期望成本 \(b_F(\delta)\) 也成立；取
-\(a_F\ge m+1\) 即得 (2.2)。 \(\square\)
+By Yao's principle, the inequality also holds for the worst-case expected cost \(b_F(\delta)\); taking
+\(a_F\ge m+1\) gives (2.2). \(\square\)
 
-因此，对这两个函数，
+Therefore, for these two functions,
 
 \[
 a_F-b_F(\delta_k)=O(\delta_k a_F)=O(a_F/k)
  \le \frac{a_F}{\sqrt{k}}
 \]
 
-对所有充分大的 \(k\) 成立，故它们都在第 1.2 节的正区域，绝不产生
-\(\Omega(a_F\sqrt{k\log k})\) 的超出。
+for all sufficiently large \(k\); hence both lie in the positive regime of Section 1.2 and never produce an excess of
+\(\Omega(a_F\sqrt{k\log k})\).
 
-### 结构性解释
+### Structural Explanation
 
-式 (2.3) 的关键是临界支持大小只有 \(12\)。原稿多答案反例的排除场有
-\(n=\Theta(k)\) 个重量一输入，树计数只能给
+The key to (2.3) is that the critical support has size only \(12\). The exclusion domain of the multi-answer counterexample in the original draft has
+\(n=\Theta(k)\) weight-one inputs, so tree counting can give only
 
 \[
 \mu_{\rm bad}\le n\delta_k=O_\varepsilon(1),
 \tag{2.5}
 \]
 
-不能迫使坏树质量趋零。相反，对常有效位数布尔函数，临界支持是常数，
-\(\mu_{\rm bad}=O(\delta_k)\)，于是坏策略只能贡献 \(O(\delta_ka)\) 的
-一阶节省。
+and cannot force the bad-tree mass to tend to zero. By contrast, for a Boolean function with a constant number of effective bits, the critical support is constant and
+\(\mu_{\rm bad}=O(\delta_k)\), so bad strategies can contribute only a first-order saving of \(O(\delta_ka)\).
 
-更直接地说：若一个单坐标在某个转录处决定输出，而两条相反补全都可能出现，
-则不对该坐标进行任何查询的随机输出分布必须在两个相反值上同时给出至少
-\(1-\delta\) 的命中率；当 \(\delta<1/2\) 时二者概率之和大于一，不可能。多答案
-排除关系没有这个矛盾，因为“除一个之外的所有编号”都是合法的，前 \(n-1\) 个
-默认答案共享同一个正确性区域。单值性把“任选合法答案”的容错空间压缩成一条
-分界线。
+More directly: if a single coordinate determines the output at some transcript and both opposite completions can occur, then a randomized output distribution that makes no query to that coordinate must achieve hit probability at least
+\(1-\delta\) on both opposite values; when \(\delta<1/2\), the sum of the two probabilities exceeds one, which is impossible. The multi-answer
+exclusion relation avoids this contradiction because "all indices except one" are legal, and the first \(n-1\)
+default answers share the same correctness region. Single-valuedness compresses the error tolerance of "choose any legal answer" down to a single dividing line.
 
-因此，任何想保留对数反例的布尔化都必须：
+Therefore, any Booleanization intended to preserve the logarithmic counterexample must:
 
-1. 有一个随 \(k\) 增长的临界支持，使坏树的总质量不必趋零；
-2. 这些坏树出现的输入上，零错误复核依然要付出与 \(a_f\) 同阶的成本。
+1. have a critical support growing with \(k\), so that the total mass of bad trees need not tend to zero;
+2. on the inputs where these bad trees occur, zero-error review must still incur cost of the same order as \(a_f\).
 
-式 (2.1) 的模板违反第 1 点。下一节说明现有指针函数模板在第 2 点上失败。
+The templates in (2.1) violate point 1. The next section explains why the existing pointer-function template fails point 2.
 
 ---
 
-## 3. 剩余中段的严格形态
+## 3. Precise Shape of the Remaining Middle Regime
 
-由第 1.2、1.3 节，任何可能的单值反例都必须满足
+By Sections 1.2 and 1.3, any possible single-valued counterexample must satisfy
 
 \[
 \boxed{
@@ -358,17 +351,16 @@ b_f(\delta_k)=\omega\!\left(\frac{a_f}{\sqrt{k}}\right),
 \tag{3.1}
 \]
 
-当 \(a_f\) 与 \(k\) 无特殊关系时，这通常意味着 \(b\) 与 \(\Delta\) 两者都达到
-零错误成本的一个非消失比例；较弱情形是它们都比 \(a_f/\sqrt{k}\) 慢得多地
-增长，但仍远离两个端点。
+When \(a_f\) and \(k\) have no special relationship, this usually means that both \(b\) and \(\Delta\) attain
+a nonvanishing fraction of the zero-error cost; in the weaker case, both grow much more slowly than \(a_f/\sqrt{k}\), yet remain far from the two endpoints.
 
-一般混合块公式 (1.2) 在中段的直接极限也可以写清。令
+The direct limit of the general mixed-block formula (1.2) in the middle regime can also be written explicitly. Let
 
 \[
 X:=\frac{\Delta\sqrt{k}}{a_f}.
 \]
 
-若 \(X\ge1\)，取 \(\rho=1/X\)，则
+If \(X\ge1\), take \(\rho=1/X\); then
 
 \[
 k\rho\Delta=a_f\sqrt{k},
@@ -376,118 +368,116 @@ k\rho\Delta=a_f\sqrt{k},
 \ln\frac1{\varepsilon\rho}\le \frac12\ln k+\ln\frac1\varepsilon ,
 \]
 
-从而得到通常的 \(\sqrt{k\ln k}\) 上界。要在中段进一步降到
-\(a_f\sqrt{k}\)，新的论证必须做到以下至少一件事：
+which yields the usual \(\sqrt{k\ln k}\) upper bound. To improve this to
+\(a_f\sqrt{k}\) in the middle regime, a new argument must accomplish at least one of the following:
 
-- **减少复核成本：** 把 (1.2) 中零错误恢复的 \(a_f\) 换成某个
-  \(r_f=o(a_f\sqrt{\log k})\) 的复核程序，而且复核失败率也计入
-  \(\varepsilon\)；
-- **利用单值性制造余量：** 证明多数表决、重查、两次答案一致性检验或其他
-  仅对单值输出成立的机制，可以在只增加 \(O(a_f\sqrt{k})\) 总预算时，把整批
-  错误率从 \(\varepsilon\) 降到 \(\varepsilon-\Theta(1/\sqrt{k})\)，同时把截断
-  需求一并吸收；
-- **构造真正的中段反例：** 找到全布尔 \(f\) 与硬分布，使任何达到
-  \(b_f(\delta_k)\) 的策略在决定错误的关键输入上都存在尺度 \(\Theta(a_f)\)
-  的不可压缩成本波动，且零错误复核也必须有同一尺度。
+- **Reduce the review cost:** replace the zero-error recovery cost \(a_f\) in (1.2) by a
+  review procedure with \(r_f=o(a_f\sqrt{\log k})\), while also counting the review failure rate toward
+  \(\varepsilon\);
+- **Exploit single-valuedness to create margin:** prove that majority voting, requerying, two-answer consistency checks, or another
+  mechanism valid only for single-valued outputs can reduce the batch
+  error rate from \(\varepsilon\) to \(\varepsilon-\Theta(1/\sqrt{k})\) while adding only \(O(a_f\sqrt{k})\) to the total budget and absorbing the truncation
+  requirement as well;
+- **Construct a genuine middle-regime counterexample:** find a total Boolean \(f\) and a hard distribution such that every strategy achieving
+  \(b_f(\delta_k)\) has incompressible cost fluctuations of scale \(\Theta(a_f)\)
+  on the critical inputs where errors are decided, and zero-error review must also have the same scale.
 
-现有两类受限对象分别说明了为什么上述步骤不容易自动成立。
+The two restricted classes considered below explain why these steps do not hold automatically.
 
-### 3.1 平衡指针函数不落第 2 点
+### 3.1 The Balanced Pointer Function Fails Point 2
 
-现有增长全布尔族 \(G_{n,n}\) 有
+The existing growing total Boolean family \(G_{n,n}\) satisfies
 
 \[
 a(G_{n,n})=\Omega(n^2),\qquad
 R_{1/4}(G_{n,n})=\widetilde O(n).
 \]
 
-把其中一个常数误差算法重复 \(t=\lceil\log_2(1/\delta_k)\rceil=\Theta(\log k)\)
-次并取“任一次接受”，得到单块 \(\delta_k\)-误差策略，成本
-\(\widetilde O(n\log k)\)。因此：
+Repeating one of its constant-error algorithms \(t=\lceil\log_2(1/\delta_k)\rceil=\Theta(\log k)\)
+times and accepting if any run accepts gives a single-block \(\delta_k\)-error strategy with cost
+\(\widetilde O(n\log k)\). Therefore:
 
-- 当 \(k\) 至多多项式级（例如 \(k\le n^2/\operatorname{polylog}n\)）时，
-  \(\widetilde O(n\log k)\le a/\sqrt{k}\)，由第 1.3 节得到 \(\sqrt{k}\) 界；
-- 在更大 \(k\) 上，它可能进入中段。但该族的错误只发生在正输入上；为了把单侧
-  错误压到 \(1/k\)，需要做 \(\Theta(\log k)\) 次独立见证搜索。若搜索失败，
-  对应正输入的**零错误**答案只需找到一个见证即可用与单次搜索同阶的成本
-  核出，而不必支付 \(\Omega(n^2)\)。坏分支上的昂贵对象是“不存在见证”的
-  负输入，但便宜的见证算法在负输入上从不出错。也就是说，昂贵复核与错误
-  发生在这里是反相关的，不满足中段反例所需的第 2 点。
+- When \(k\) is at most polynomial (for example, \(k\le n^2/\operatorname{polylog}n\)),
+  \(\widetilde O(n\log k)\le a/\sqrt{k}\), and Section 1.3 gives the \(\sqrt{k}\) bound;
+- For larger \(k\), it may enter the middle regime. However, errors in this family occur only on positive inputs; to push the one-sided
+  error down to \(1/k\), one needs \(\Theta(\log k)\) independent witness searches. If the searches fail,
+  the **zero-error** answer for the corresponding positive input needs only one witness and can be verified at the same order of cost as a single search,
+  without paying \(\Omega(n^2)\). The expensive objects on bad branches are negative inputs where "no witness exists,"
+  but the cheap witness algorithm never errs on negative inputs. In other words, expensive review and error
+  occurrence are anticorrelated here, so point 2 required for a middle-regime counterexample is not satisfied.
 
-这不是对指针函数中段行为的完整形式化下界，但它指出：仅把原稿的
-“多数 \(+\) 排除”改写成指针式单侧搜索，不能直接搬运对数机制。
+This is not a complete formal lower bound for the middle-regime behavior of the pointer function, but it shows that merely rewriting the original draft's
+"majority \(+\) exclusion" as a pointer-style one-sided search does not directly transfer the logarithmic mechanism.
 
-### 3.2 错误可检测为何不等于错误可修复
+### 3.2 Why Detectable Errors Are Not Necessarily Repairable
 
-单值输出允许比较两次独立运行的答案，但不能无代价判断哪一次正确。若两次
-答案一致，二者可能同时错；若不一致，零错误复核一次的成本又是 \(a_f\)。
-两次一致使错误率从 \(\delta\) 降到 \(O(\delta^2)\)，这正是第 1.3 节三次多数
-的依据；它只在 \(b_f(\delta_k)=O(a_f/\sqrt{k})\) 时足够便宜。进入中段后，
-单块策略本身已经要付 \(\Theta(a_f)\)，做常数倍重复会直接多付
-\(\Theta(k a_f)\)，远大于允许的 \(O(a_f\sqrt{k})\)。因此“可比较”本身并不
-解决中段，关键是能否以低于 \(a_f\) 的期望增量完成复核。
-
----
-
-## 4. 一个可供后续检验的条件性判据
-
-把上面的障碍写成如下“复核判据”。若存在一个单块 \(0\)-错误程序 \(V\) 和
-一个 \(\delta_k\)-误差程序 \(A\)，满足：
-
-1. 在 \(A\) 的每个可能错误事件上，运行 \(V\) 可以以概率至少
-   \(1-O(\delta_k)\) 检出该错误；
-2. 检出的期望增量成本为 \(r_k\)，未检出时 \(V\) 不改变输出；
-3. \(r_k\sqrt{k}=o(a_f\sqrt{k\ln k})\)（特别 \(r_k=o(a_f\sqrt{\ln k})\)），
-
-则把“出错检测”并入几何中断即可把恢复成本从 \(a_f\) 换成 \(r_k\)，并在中段
-得到 (0.1) 的 \(\sqrt{k}\) 界。证明方法是对每个被中断或未通过的块运行 \(V\)，
-把截断概率与未检出错误率相加后仍控制在 \(\varepsilon\) 内。
-
-但对一般全布尔函数，条件 1 没有理由成立：一个错误答案与正确答案只差一
-位，局部转录可能完全相同。多答案关系之所以能做到，是因为“返回一个被排除
-的编号”可以直接由一次查询识别；布尔输出没有这种多值证书。因此复核判据
-目前只能作为充分条件，不能冒充全称定理。
+A single-valued output allows one to compare the answers of two independent runs, but one cannot determine which run is correct at no cost. If the two
+answers agree, both may be wrong; if they disagree, a single zero-error review costs \(a_f\).
+Two agreeing runs reduce the error rate from \(\delta\) to \(O(\delta^2)\), which is the basis of the threefold majority
+in Section 1.3; it is cheap enough only when \(b_f(\delta_k)=O(a_f/\sqrt{k})\). After entering the middle regime,
+the single-block strategy itself already pays \(\Theta(a_f)\), so constant-factor repetition directly adds
+\(\Theta(k a_f)\), far exceeding the allowed \(O(a_f\sqrt{k})\). Thus "comparability" alone does not
+solve the middle regime; the key question is whether review can be completed with an expected incremental cost below \(a_f\).
 
 ---
 
-## 5. 逐项自检
+## 4. A Conditional Criterion for Further Testing
 
-1. **符号方向。** \(b_f\) 随允许误差增大而不增，故
-   \(\Delta=a_f-b_f(\delta_k)\ge0\)；混合不等式 (1.1) 的方向是
-   \(b_f(d)-b_f(\delta)\le a(\delta-d)/\delta\)，其中 \(d<\delta\)。
-2. **混合块界的误差预算。** 误差块贡献至多
-   \(1-(1-\varepsilon)^{1-\rho}\le(1-\rho)\varepsilon\)，截断预算
-   \(\eta=\varepsilon\rho\)，相加为 \(\varepsilon\)；没有重复计算。
-3. **三次多数的成本。** 三次策略总成本至多 \(3kb\)，故要把它压进
-   \(kb+O(a_f\sqrt{k})\)，必须且只需 \(2kb=O(a_f\sqrt{k})\)，即
-   \(b=O(a_f/\sqrt{k})\)；这正是 (1.5)，没有夸大覆盖范围。
-4. **三次多数的批次错误。** 单块误差至多 \(4\delta_k^2\)，用并集界为
-   \(4k\delta_k^2\le4c^2/k\to0\)；这利用了布尔多数对错误率平方，
-   不适用于多输出关系。
-5. **敏感度引理。** 若树在 \(x^\ast\) 上输出正确，则每个漏查敏感坐标对应
-   一个邻居错误；若输出错误，则贡献 \(s\Pr[\text{错}]\)。两者合计至多
-   \(2su\)，方向正确，且不要求树间独立。
-6. **敏感度饱和的常数。** 由 (1.12)，需
-   \(a_f-s(f)\le a_f/(4\sqrt{k})\) 才保证
-   \(\Delta\le a_f/\sqrt{k}\)；文中写成 \(o(a_f/\sqrt{k})\) 是充分的
-   渐近表述，不声称常数恰好为 1。
-7. **单值化反例的支撑大小。** \(F_\oplus\) 与 \(F_\wedge\) 实际只依赖
-   \(x\in\{0,1\}^3\) 和 \(y_1\)，其余 \(n-1\) 个坐标不影响函数值。把它们写进
-   输入长度不改变单块复杂度，也不改变临界分布只有十二个点的事实；因此
-   (2.3) 的常数 \(12\) 是正确的。
-8. **好树成本。** 在十二点分布上，零错误树必须查询 \(y_1\)，并在相应分支
-   确定 \(M(x)\)；六个非恒定三位串上多数函数的零错误期望为
-   \(m=8/3\)，所以好树至少 \(m+1\)。把 \(a_F\) 取作不小于该数的零错误最坏
-   复杂度，只会使下界更弱，不会反向。
-9. **中段结论的强度。** 第 3 节只给出必要条件 (3.1)，没有据此宣称存在或
-   不存在反例；第 3.1 节对指针函数的讨论仅说明“错误与昂贵复核反相关”，
-   没有把它写成中段下界定理。
-10. **范围。** 全文只处理无 promise 的单值全布尔函数；没有把多输出关系的
-    定理隐含地延伸过来，也没有把条件性复核判据当作已证明的一般上界。
+The obstruction above can be stated as the following "review criterion." Suppose there exist a single-block \(0\)-error procedure \(V\) and
+a \(\delta_k\)-error procedure \(A\) such that:
 
-综上，单值全布尔情形目前可以确定的是：两个极端区域都已严格去掉对数，
-增长族中至少奇偶校验、\({\rm OR}_n\)、\({\rm AND}_n\) 以及满足
-\(a_f-s(f)=o(a_f/\sqrt{k})\) 的函数族都服从 \(O_\varepsilon(a_f\sqrt{k})\)；
-任何真正的反例必须落在 (3.1) 的中段，并同时具备线性增长的临界支持与在
-错误分支上同样昂贵的零错误复核。原稿的多数 \(+\) 排除机制经 XOR 或 AND
-布尔化后不满足该条件，因此不能据此声称单值布尔情形的对数因子也不可去。
+1. on every possible error event of \(A\), running \(V\) detects that error with probability at least
+   \(1-O(\delta_k)\);
+2. the expected incremental cost of detection is \(r_k\), and if no error is detected then \(V\) leaves the output unchanged;
+3. \(r_k\sqrt{k}=o(a_f\sqrt{k\ln k})\) (in particular, \(r_k=o(a_f\sqrt{\ln k})\)),
+
+then merging "error detection" into geometric interruption replaces the recovery cost \(a_f\) by \(r_k\), yielding the \(\sqrt{k}\) bound of (0.1) in the middle regime. The proof runs \(V\) on every interrupted or failed block,
+and adds the truncation probability to the undetected error rate while keeping the sum at most \(\varepsilon\).
+
+However, for general total Boolean functions, there is no reason for condition 1 to hold: a wrong answer and the correct answer differ in only one
+bit, and their local transcripts may be identical. A multi-answer relation can do this because "returning an excluded
+index" can be recognized directly by one query; a Boolean output has no such multi-valued certificate. Hence the review criterion
+is currently only a sufficient condition and must not be passed off as a universal theorem.
+
+---
+
+## 5. Item-by-Item Self-Check
+
+1. **Signs.** \(b_f\) is nonincreasing as the allowed error increases, so
+   \(\Delta=a_f-b_f(\delta_k)\ge0\); the direction of the mixing inequality (1.1) is
+   \(b_f(d)-b_f(\delta)\le a(\delta-d)/\delta\), where \(d<\delta\).
+2. **Error budget of the mixed-block bound.** The error blocks contribute at most
+   \(1-(1-\varepsilon)^{1-\rho}\le(1-\rho)\varepsilon\), the truncation budget is
+   \(\eta=\varepsilon\rho\), and their sum is \(\varepsilon\); there is no double counting.
+3. **Cost of threefold majority.** The total cost of three strategies is at most \(3kb\), so fitting it into
+   \(kb+O(a_f\sqrt{k})\) requires exactly \(2kb=O(a_f\sqrt{k})\), i.e.,
+   \(b=O(a_f/\sqrt{k})\); this is precisely (1.5), and the coverage is not overstated.
+4. **Batch error of threefold majority.** The single-block error is at most \(4\delta_k^2\), and the union bound gives
+   \(4k\delta_k^2\le4c^2/k\to0\); this uses the fact that Boolean majority squares the error rate,
+   and does not apply to multi-output relations.
+5. **Sensitivity lemma.** If a tree outputs correctly on \(x^\ast\), then each missed sensitive coordinate corresponds
+   to a neighbor error; if it outputs incorrectly, it contributes \(s\Pr[\text{wrong}]\). The two together total at most
+   \(2su\), with the correct direction, and no independence between trees is required.
+6. **Constant in sensitivity saturation.** By (1.12), one needs
+   \(a_f-s(f)\le a_f/(4\sqrt{k})\) to ensure
+   \(\Delta\le a_f/\sqrt{k}\); writing \(o(a_f/\sqrt{k})\) in the text is a sufficient
+   asymptotic statement and does not claim that the constant is exactly 1.
+7. **Support size of the single-valued counterexamples.** \(F_\oplus\) and \(F_\wedge\) actually depend only on
+   \(x\in\{0,1\}^3\) and \(y_1\); the remaining \(n-1\) coordinates do not affect the function value. Including them in
+   the input length does not change the single-block complexity or the fact that the critical distribution has only twelve points; hence
+   the constant \(12\) in (2.3) is correct.
+8. **Cost of good trees.** On the twelve-point distribution, a zero-error tree must query \(y_1\) and
+   determine \(M(x)\) on the corresponding branch; the zero-error expectation of majority on the six nonconstant 3-bit strings is
+   \(m=8/3\), so a good tree has cost at least \(m+1\). Taking \(a_F\) to be the zero-error worst-case
+   complexity, which is at least this number, only weakens the lower bound and does not reverse it.
+9. **Strength of the middle-regime conclusion.** Section 3 gives only the necessary condition (3.1) and does not claim on that basis that a counterexample exists or
+   does not exist; the discussion of the pointer function in Section 3.1 only shows that "error and expensive review are anticorrelated,"
+   and does not turn it into a middle-regime lower-bound theorem.
+10. **Scope.** The entire document treats only single-valued total Boolean functions without a promise; it neither implicitly extends
+    theorems for multi-output relations nor treats the conditional review criterion as a proved general upper bound.
+
+In summary, what is currently established for the single-valued total Boolean setting is this: in both extreme regimes the logarithm has been rigorously removed,
+and among growing families at least parity, \({\rm OR}_n\), \({\rm AND}_n\), and every family satisfying
+\(a_f-s(f)=o(a_f/\sqrt{k})\) obey \(O_\varepsilon(a_f\sqrt{k})\);
+any genuine counterexample must lie in the middle regime (3.1) and must have both a linearly growing critical support and
+zero-error review that is equally expensive on erroneous branches. The majority \(+\) exclusion mechanism of the original draft does not satisfy this condition after Booleanization by XOR or AND, so it cannot be used to claim that the logarithmic factor is irreducible in the single-valued Boolean setting.

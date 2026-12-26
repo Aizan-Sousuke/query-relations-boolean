@@ -1,10 +1,10 @@
-# 任意有限查询任务随批量增长的相对直和
+# Relative Direct Sums for Arbitrary Finite Query Tasks with Growing Batch Size
 
-设每次查询只读一个分量中的一个位置。输入集合有限，允许承诺与多答案，批量要求全部答对。记 a 为单份零错误最坏期望成本，假定 a>0（故 a≥1），记 b(δ) 为逐输入错误率至多 δ 的单份最坏期望成本。R 是逐路径硬预算。固定 0<ε<1，记 c=−ln(1−ε)。
+Each query reads one position in one component. The input set is finite, promises and multiple answers are allowed, and the batch requires all answers to be correct. Let a be the single-instance zero-error worst-case expected cost, assume a>0 (hence a≥1), and let b(δ) be the single-instance worst-case expected cost with per-input error at most δ. R is a per-path hard budget. Fix 0<ε<1 and set c=−ln(1−ε).
 
-## 有限批量夹逼
+## Finite-batch squeeze
 
-任意 0<u<1，任意 k≥2，令 L=⌈a k^{1/3}⌉。则
+For any 0<u<1 and any k≥2, set L=⌈a k^{1/3}⌉. Then
 \[
 \boxed{\frac{b(u)}a-\frac{c}{ku}
 \le\frac{K_f(u/a)}u-\frac{c}{ku}
@@ -12,52 +12,52 @@
 \le\frac{b(\varepsilon/(2k))}a+
 \sqrt{\frac{4L}{\varepsilon ka}}+\frac{4a}{\varepsilon L}+\frac1{ka}.}
 \]
-最后三项合计为 Oε(k^{-1/3})，与任务规模无关。
+The last three terms sum to Oε(k^{-1/3}), independent of the task size.
 
-**下界。** 取达到 V(t)=exp(−K(t)) 的单份随机树。每次即将查询时以概率 1−exp(−t) 独立放弃并输出任意答案。条件于原路径长度 q，未放弃的概率为 exp(−tq)，实际查询数的条件期望为
+**Lower bound.** Take a single-instance randomized tree attaining V(t)=exp(−K(t)). Just before each query, independently abort with probability 1−exp(−t) and output an arbitrary answer. Conditioned on an original path of length q, the probability of not aborting is exp(−tq), and the conditional expected number of actual queries is
 \[
 \sum_{j=1}^q e^{-tj}=(1-e^{-tq})/(e^t-1).
 \]
-故逐输入错误至多 1−V，期望成本至多 (1−V)/(exp(t)−1)≤K(t)/t。由零错误最优策略和 Jensen 不等式，K(t)≤at。取 t=u/a，得到 b(u)≤K(t)/t。第二个不等式来自 general-case.md 的加权乘积界，对交错查询同样成立。
+Thus the per-input error is at most 1−V, and the expected cost is at most (1−V)/(exp(t)−1)≤K(t)/t. By the optimal zero-error strategy and Jensen's inequality, K(t)≤at. Taking t=u/a gives b(u)≤K(t)/t. The second inequality follows from the weighted product bound in general-case.md, which also holds for interleaved queries.
 
-**上界。** 每块独立运行达到 b(ε/(2k)) 的策略，做完 L 问后若还需查询，就放弃这次尝试，用独立新币从头运行零错误最优策略。原尝试错误的并集概率至多 ε/2。固定任意整组输入，首轮成本 X_i≤L，均值至多 b≤a，方差至多 La。由独立性与 Chebyshev，总首轮成本超过 kb+√(4kLa/ε) 的概率至多 ε/4。每块重做概率至多 a/L，重做总成本期望至多 ka²/L，由 Markov 超过 4ka²/(εL) 的概率至多 ε/4。将两个预算之和向上取整，触顶仍需查询才中断。三类失败合计至多 ε。此论证没有假设最优树深度受 D 控制。
+**Upper bound.** Independently on each block, run the strategy attaining b(ε/(2k)); after L queries, if another query is still needed, abandon that attempt and restart the optimal zero-error strategy from scratch with fresh coins. The union bound for errors of the original attempts is at most ε/2. Fix any entire input tuple. The first-round cost satisfies X_i≤L, has mean at most b≤a, and variance at most La. By independence and Chebyshev's inequality, the probability that the total first-round cost exceeds kb+√(4kLa/ε) is at most ε/4. The restart probability per block is at most a/L, so the expected total restart cost is at most ka²/L; by Markov's inequality, the probability that it exceeds 4ka²/(εL) is at most ε/4. Round the sum of the two budgets upward, and interrupt only when a query is still needed at the cap. The three failure types total at most ε. This argument does not assume that the depth of the optimal tree is bounded by D.
 
-## 改进上界至平方根速率
+## Improving the upper bound to a square-root rate
 
-改用几何随机停止可以替代上文的固定 L。记 b=b(ε/(2k))，任取 t>0。每块独立运行达到 b 的策略，每次查询前以概率 1−exp(−t) 中止首轮，若中止就用独立新币从头零错误重做。令 X 为首轮实际查询数，条件于原策略本来要走 q 问的路径，则 Pr(X≥j)=exp(−tj)（1≤j≤q）。由望远镜求和，
+Geometric random stopping can replace the fixed L above. Write b=b(ε/(2k)) and take any t>0. Independently on each block, run the strategy attaining b, aborting the first round before each query with probability 1−exp(−t); if aborted, restart from scratch with independent fresh coins to run the zero-error strategy. Let X be the number of actual queries in the first round. Conditioned on a path on which the original strategy would make q queries, Pr(X≥j)=exp(−tj) (1≤j≤q). By a telescoping sum,
 \[
 E[e^{tX}\mid q]=1+\sum_{j=1}^q(e^{tj}-e^{t(j-1)})e^{-tj}
 =1+q(1-e^{-t}).
 \]
-所以逐输入 E exp(tX)≤exp(tb)。由独立性和指数 Markov 界，首轮总数超过 kb+ln(4/ε)/t 的概率至多 ε/4。单块重做概率为 E[1−exp(−tq)]≤tb，重做总成本期望至多 ktba。取重做预算 4ktba/ε，超支概率至多 ε/4。保留首轮答案中出现错误的概率至多 k·ε/(2k)，因为保留且错误蕴含原路径错误。合并预算向上取整，取 t=1/(a√k)，用 b≤a 得
+Thus, for each input, E exp(tX)≤exp(tb). By independence and the exponential Markov bound, the probability that the total first-round cost exceeds kb+ln(4/ε)/t is at most ε/4. The restart probability per block is E[1−exp(−tq)]≤tb, so the expected total restart cost is at most ktba. Set the restart budget to 4ktba/ε; the probability of exceeding it is at most ε/4. The probability that a retained first-round answer is wrong is at most k·ε/(2k), since being retained and wrong implies an error on the original path. Round the combined budget upward and set t=1/(a√k); using b≤a gives
 \[
 \boxed{\frac{R_\varepsilon(f^k)}{ka}
 \le\frac{b(\varepsilon/(2k))}{a}
 +\frac{\ln(4/\varepsilon)+4/\varepsilon}{\sqrt{k}}+\frac1{ka}.}
 \]
-这里只给单侧上界。若另有下文的精确验证器，合并两侧即得绝对相对误差至多 v/a+Oε(1/√k)。零错误策略本身的方差不能保证下侧，见 [方差反例](growing-necessity.md)。
+Only a one-sided upper bound is given here. If an exact verifier as below is also available, combining the two sides yields absolute relative error at most v/a+Oε(1/√k). The variance of the zero-error strategy itself cannot guarantee the lower side; see [variance counterexample](growing-necessity.md).
 
-## 充要定理
+## Characterization theorem
 
-任意序列 k→∞，各项 f 可自由变化。以下四项等价。
+For any sequence k→∞, with the instances f allowed to vary freely, the following four conditions are equivalent.
 
-1. Rε(f^k)/(ka)→1。
-2. b(1/k)/a→1。
-3. 对每个固定 0<η<1，kaτ_f(η)→∞。
-4. general-case.md 式 (3.2) 的下界 ℓε(f,k)/a→1。
+1. Rε(f^k)/(ka)→1.
+2. b(1/k)/a→1.
+3. For every fixed 0<η<1, kaτ_f(η)→∞.
+4. The lower bound ℓε(f,k)/a in general-case.md, equation (3.2), satisfies ℓε(f,k)/a→1.
 
-证明的关键是混合策略。对 0<δ≤d<1，以概率 δ/d 运行 d 错误策略，其余运行零错误策略，得到
+The key to the proof is a mixture strategy. For 0<δ≤d<1, run the d-error strategy with probability δ/d and the zero-error strategy otherwise, obtaining
 \[
 a-b(\delta)\ge(\delta/d)(a-b(d)).
 \]
-因此第 2 项等价于对任意固定 M>0 有 b(M/k)/a→1（只取 k>M），由单调性和上式双向比较。
+Thus item 2 is equivalent to b(M/k)/a→1 for every fixed M>0 (taking only k>M), by monotonicity and comparison in both directions using the displayed inequality.
 
-1 推 2 由有限批量上界、b≤a 和单调性。2 推 4 取 u=M/k，下界中的中间项至多 ℓε/a，因此 liminf ℓε/a≥1−c/M。先固定 M 令 k→∞，再令 M→∞，并用 ℓε≤a。4 推 1 由夹逼。3 与 4 的等价见 general-case.md 定理 3。
+1 implies 2 by the finite-batch upper bound, b≤a, and monotonicity. For 2 implies 4, take u=M/k; the middle term in the lower bound is at most ℓε/a, so liminf ℓε/a≥1−c/M. First fix M and send k→∞, then send M→∞, and use ℓε≤a. 4 implies 1 by the squeeze. For the equivalence of 3 and 4, see Theorem 3 in general-case.md.
 
-特别地，收敛对某个固定整组误差成立即对全部固定 0<ε<1 成立。这里要求 k→∞，固定 k 的反例见 ../../reports/direct-sum-review.md。以上是相对收敛，未据此断言不归一化的差趋零。
+In particular, convergence for one fixed whole-tuple error implies convergence for every fixed 0<ε<1. This requires k→∞; for counterexamples at fixed k, see ../../reports/direct-sum-review.md. The statements above concern relative convergence and do not assert that the unnormalized difference tends to zero.
 
-## 无需计算剖面的正面类
+## A positive class not requiring computation of the profile
 
-假设给定输入和候选答案，可以逐输入、逐答案以至多 v 的期望查询成本精确验证合法性。对任意 δ 错误策略先验证答案，若非法再从头零错误求解，则 a≤b(δ)+v+δa。因此若 v=o(a)，第 2 项成立，任意 k→∞ 均相对直和。
+Suppose that, given an input and a candidate answer, validity can be verified exactly with expected query cost at most v, for every input and every answer. For any δ-error strategy, first verify the answer and, if it is invalid, solve from scratch with zero error; then a≤b(δ)+v+δa. Hence if v=o(a), item 2 holds, and relative direct sum holds for any k→∞.
 
-更定量地，代入有限批量下界取 u=1/√k 得损失至多 v/a+(1+c)/√k。比如在 n 位中寻找任意一个 1，承诺至少 m 个 1，验证只需一问，m=o(n) 时 a→∞。对多个独立子任务要求全部输出时，逐个验证的成本可相加，只要总验证成本与总 a 之比趋零，同样适用。
+More quantitatively, substituting u=1/√k into the finite-batch lower bound gives loss at most v/a+(1+c)/√k. For example, when finding any one 1 among n bits under the promise of at least m ones, verification requires one query, and m=o(n) gives a→∞. When multiple independent subtasks require all outputs, verification costs can be added one by one; the same argument applies whenever the ratio of total verification cost to total a tends to zero.

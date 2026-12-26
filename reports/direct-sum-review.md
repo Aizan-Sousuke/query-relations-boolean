@@ -1,46 +1,46 @@
-# 硬预算查询直和审查记录
+# Hard-Budget Query Direct-Sum Audit Record
 
-审查范围为 positive-classes.md 及其引用的一般查询界。未独立审查通信、张量或文献优先权。以下为修订前的审查快照，行号对应原稿。修订后增长批量的必要性已由 [独立证明](../research/amortized-query/growing-batches.md) 补齐。
+The audit covers positive-classes.md and the general query bounds it cites. Communication, tensor, and literature priority were not independently audited. The following is the pre-revision audit snapshot; line numbers refer to the original manuscript. After revision, the necessity of growing batches is supplied by [the independent proof](../research/amortized-query/growing-batches.md).
 
-## 1. 固定库的速率成立，显式常数需要修订
+## 1. The rate holds for fixed libraries; the explicit constant requires revision
 
-positive-classes.md 第 145、183 行将最小确定性最坏深度 D 当作达到最优零错误期望 a 的策略的路径上界。下例否定这个前提。
+Lines 145 and 183 of positive-classes.md treat the minimum deterministic worst-case depth D as a path-length upper bound for strategies attaining the optimal zero-error expectation a. The following example refutes that premise.
 
-输入由五位中恰有两个 1 的向量和另外两个自由位组成。合法答案可任选一种，带标签输出一个为 1 的位置，或带标签输出两个自由位的完整值。每次查询一位。
+The input consists of a five-bit vector with exactly two 1s and two additional free bits. A valid answer may be either a labeled position holding 1 or the labeled complete assignment of the two free bits. Each query asks for one bit.
 
-读两个自由位可解，且任何第一问都存在不能停止的分支，故 D=2。事实上第一问若查向量且得到 0，四个位置中还剩两个 1，再问一位仍可能无法解答。故深度至多 2 的零错误树只能先问自由位，且必花两问。随机排列查询向量，命中即停，连续三个 0 后直接推断，逐输入期望为
+Reading the two free bits suffices, and every possible first question has a branch that cannot stop, so D=2. Indeed, if the first query asks a bit of the vector and returns 0, two 1s remain among the other four positions, and after one more query the answer may still be undetermined. Hence any zero-error tree of depth at most 2 must query a free bit first and must use two queries. Randomly permuting the queries to the vector, stopping upon a hit, and inferring directly after three consecutive 0s gives, for each fixed input, the expectation
 \[
 1+3/5+3/10=1.9<2.
 \]
-因此任何达到 a 的策略都不能保证深度至多 D。对 40 个输入均匀分布，以剩余输入集和深度为状态枚举首问，深度 1、2、3、7 的最小平均成本依次为不可行、2、1.9、1.9。递推为有共同答案时成本为零，否则付一问再按两个分支的输入比例加权取最小。
+Thus no strategy attaining a can guarantee depth at most D. For the uniform distribution over the 40 inputs, enumerating the first query with the residual input set and depth as the state gives minimum average costs for depths 1, 2, 3, and 7 equal to infeasible, 2, 1.9, and 1.9, respectively. The recurrence sets the cost to zero when there is a common answer; otherwise it pays one query and minimizes the input-weighted average over the two branches.
 
-修订方法是用每块可查询位置数 B_i 代替上界证明中的 D_i，去掉重复查询即可。逐输入均值至多 A。独立重复的方差至多 kN max_i B_i²/4，因此固定有限库的相对误差仍为 O(1/√(kN))。原 D 常数的证明有缺口，本例没有否定该数值界本身。
+The revision replaces D_i in the upper-bound proof with the number B_i of queryable positions in each block and removes duplicate queries. The per-input mean is at most A. Independent repetitions give variance at most kN max_i B_i²/4, so the relative error for a fixed finite library remains O(1/√(kN)). The original proof of the D constant has a gap; this example does not refute the numerical bound itself.
 
-## 2. 一般必要性不成立
+## 2. General necessity does not hold
 
-general-case.md 第 228 行和总报告第 105 行把剖面下界的必要条件移到了真实成本上。取每项均为 Exclude_2，k=1，误差 1/4。零问最坏成功率 1/2，一问可解，故 R=a=1。但 K(t)=min(t,ln 2)，所以对任意固定 0<η<1，
+Line 228 of general-case.md and line 105 of the main report transfer a necessary condition for the profile lower bound to the actual cost. Take every item to be Exclude_2, with k=1 and error 1/4. With zero queries the worst-case success probability is 1/2, while one query suffices, so R=a=1. However, K(t)=min(t,ln 2), hence for every fixed 0<η<1,
 \[
 ka\tau(\eta)=\ln 2/(1-\eta)
 \]
-有界。即便要求输入长度增长，也可添加无关位。该例反驳原文的任意序列版本。若另加 k 趋于无穷，本例不作判定。总报告第 69 行附带额外集中条件的等价式也需要独立证明，单凭下界无法推出逆向。
+is bounded. Even if the input length is required to grow, irrelevant bits may be added. This example refutes the arbitrary-sequence version in the original text. If k is additionally required to tend to infinity, this example makes no determination. The equivalence at line 69 of the main report, which carries an additional concentration condition, also requires an independent proof; the lower bound alone cannot yield the converse.
 
-## 3. 承诺搜索的门槛与速率
+## 3. Thresholds and rates for promise search
 
-命题 2 的下界应写任一零错误树平均成本至少为公式值，及时停止的树取等号。对 n 从 2 到 17 的全部 136 对参数枚举恰有 m 个 1 的输入，核对了均值、a≥n/(m+1) 和二阶矩界。递推中查询项占优的归纳有效，定理 2 的充分条件和速率成立。
+The lower bound in Proposition 2 should state that every zero-error tree has average cost at least the value of the formula, with equality attained by a tree that stops as soon as possible. For all 136 pairs of parameters with n from 2 to 17, enumerating the inputs with exactly m ones verified the mean, a≥n/(m+1), and the second-moment bound. The induction in which the query term dominates in the recurrence is valid, and the sufficiency condition and rate in Theorem 2 hold.
 
-还可直接处理原稿第 430 行提出的中间区极限。记 c=-ln(1-ε)，C=7e/2，a=a_{n,m}，令
+One can also directly handle the intermediate-regime limit posed at line 430 of the original manuscript. Write c=-ln(1-ε), C=7e/2, and a=a_{n,m}, and set
 \[
 h=\min\{1,a\ln(1+1/m)\},\qquad s=\min\{h,\sqrt{c/(Ck)}\}.
 \]
-在已证二次下界中取 t=s/a，有
+Taking t=s/a in the established quadratic lower bound gives
 \[
 1-\frac{R_\varepsilon(S_{n,m}^k)}{ka}
 \le Cs+\frac{c}{ks}
 \le 2\sqrt{Cc/k}+\frac{c}{kh}
 \le 2\sqrt{Cc/k}+\frac{cn}{k}.
 \]
-最后用了 a≥1 以及 ln(1+1/m)≥1/(m+1)≥1/n。配合原稿式 (2.4)，固定误差时 k/n→∞ 即可对所有 m 一致收敛到 1。反向由 m=n−1 的精确公式可知，沿 n→∞ 若 k/n 有有界子列则该子列损失不趋零。因此这是全 m 一致收敛的充要条件。它不保证中间区有统一的 O(1/√k) 速率，端点损失约为 cn/k。也未给出所有 m 的有限批量精确值。
+The last step uses a≥1 and ln(1+1/m)≥1/(m+1)≥1/n. Combined with equation (2.4) of the original manuscript, k/n→∞ at fixed error yields convergence to 1 uniformly over all m. For the converse, the exact formula at m=n−1 shows that, along n→∞, if k/n has a bounded subsequence, the loss along that subsequence does not tend to zero. Thus this is a necessary and sufficient condition for uniform convergence over all m. It does not guarantee a uniform O(1/√k) rate in the intermediate regime; the endpoint loss is about cn/k. Exact finite-batch values for all m are also not provided.
 
-## 4. 数值检查的范围
+## 4. Scope of numerical checks
 
-原入口九项运行通过，其中正面类 3936 项断言。positive_class_checks.mjs 对同一批 400 个采样点拟合并复核常数，混合剖面按可加式直接计算。它能检查代数和样例，不能独立证明连续区间常数、乘积等式或一般策略深度界。
+The nine original entry-point runs passed, including 3936 assertions for the positive class. positive_class_checks.mjs fits and rechecks the constants on the same set of 400 sample points, and computes mixed profiles directly from the additivity formula. It can check the algebra and examples, but it cannot independently prove constants on continuous intervals, product identities, or general strategy depth bounds.
