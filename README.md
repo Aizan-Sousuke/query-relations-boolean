@@ -47,3 +47,7 @@ node .\research\amortized-query\verify-all.mjs
 - `reports/`：直和猜想汇总报告与审校记录。
 - `research/amortized-query/`：摊销查询的完整证明、反例、正面类和复算脚本。
 - `query-relations-boolean.zip`、`query-relations-preprint.zip`：论文与复现材料的便捷压缩包。
+
+## 联系
+
+对论文、证明或复算脚本有任何问题、建议或合作意向，欢迎联系：[bhhh08576@gmail.com](mailto:bhhh08576@gmail.com)。
