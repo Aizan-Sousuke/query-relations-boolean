@@ -1,4 +1,4 @@
-﻿#set math.equation(numbering:"(1)")
+#set math.equation(numbering:"(1)")
 #set document(title: "A sharp finite-batch penalty for randomized query relations", author: "Anonymous")
 #set page(paper: "a4", margin: (x: 25mm,y: 24mm), numbering: "1", header: context if counter(page).get().first() > 1 {set text(size: 9pt); smallcaps[Randomized query relations] ; h(1fr); [Finite-batch bounds]; line(length:100%,stroke:0.4pt)})
 #set text(size:11pt,lang:"en")
@@ -15,7 +15,8 @@
 #align(center)[
 #text(size:20pt,weight:"bold")[A sharp finite-batch penalty for \ randomized query relations]
 
-Anonymous manuscript #h(1em) $dot$ #h(1em) December 2026
+Anonymous manuscript #h(1em) $dot$ #h(1em) December 2026 \
+#link("mailto:bhhh08576@gmail.com")[bhhh08576\@gmail.com]
 ]
 #v(5pt)
 #block(inset: (x:12pt), width:100%)[

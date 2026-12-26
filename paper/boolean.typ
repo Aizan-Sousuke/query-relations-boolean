@@ -14,7 +14,8 @@
 #let stmt(title, body) = block(inset:(left:9pt),stroke:(left:1pt+rgb("#3f5976")),[*#title.* #body])
 #align(center)[#text(size:19pt,weight:"bold")[Boolean outputs and the finite-batch penalty]
  
-Supplement to _A sharp finite-batch penalty for randomized query relations_]
+Supplement to _A sharp finite-batch penalty for randomized query relations_ \
+#text(size:10pt)[#link("mailto:bhhh08576@gmail.com")[bhhh08576\@gmail.com]]]
 #v(6pt)
 We use the notation and Lemma 2 of the main manuscript. Fix $0<eps<1$, set $delta=1-(1-eps)^(1/k)$, and let $a$ and $b(u)$ denote the optimal worst-input expected costs at zero and at pointwise error $u$. The first result removes multiple answers from the lower example. The second rules out the logarithmic loss for a class of total functions of unbounded input size.
 
