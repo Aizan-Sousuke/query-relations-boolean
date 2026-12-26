@@ -6,35 +6,35 @@
       "script": "../../paper/boolean_checks.mjs",
       "args": [],
       "exitCode": 0,
-      "elapsedMs": 581
+      "elapsedMs": 599
     },
     {
       "name": "logarithmic-penalty",
       "script": "../../paper/check.mjs",
       "args": [],
       "exitCode": 0,
-      "elapsedMs": 1521
+      "elapsedMs": 1620
     },
     {
       "name": "finite-batch-sharpness",
       "script": "finite_batch_checks.mjs",
       "args": [],
       "exitCode": 0,
-      "elapsedMs": 156
+      "elapsedMs": 158
     },
     {
       "name": "growing-batches",
       "script": "growing_batch_checks.mjs",
       "args": [],
       "exitCode": 0,
-      "elapsedMs": 46
+      "elapsedMs": 48
     },
     {
       "name": "fixed-finite-bounds",
       "script": "amortized_query.mjs",
       "args": [],
       "exitCode": 0,
-      "elapsedMs": 1913
+      "elapsedMs": 1911
     },
     {
       "name": "fixed-finite-small-state",
@@ -43,56 +43,56 @@
         "--check-small"
       ],
       "exitCode": 0,
-      "elapsedMs": 48
+      "elapsedMs": 52
     },
     {
       "name": "search-uniform-scaling",
       "script": "uniform_scaling.mjs",
       "args": [],
       "exitCode": 0,
-      "elapsedMs": 52
+      "elapsedMs": 57
     },
     {
       "name": "multi-output-exclude",
       "script": "exclude_counterexample.mjs",
       "args": [],
       "exitCode": 0,
-      "elapsedMs": 45
+      "elapsedMs": 46
     },
     {
       "name": "single-valued-gap",
       "script": "single_valued_counterexample.mjs",
       "args": [],
       "exitCode": 0,
-      "elapsedMs": 51
+      "elapsedMs": 47
     },
     {
       "name": "total-boolean-pointer",
       "script": "total_boolean_counterexample.mjs",
       "args": [],
       "exitCode": 0,
-      "elapsedMs": 55
+      "elapsedMs": 52
     },
     {
       "name": "general-profile-checks",
       "script": "general_profile_checks.mjs",
       "args": [],
       "exitCode": 0,
-      "elapsedMs": 52
+      "elapsedMs": 51
     },
     {
       "name": "general-family-phase",
       "script": "general_family_checks.mjs",
       "args": [],
       "exitCode": 0,
-      "elapsedMs": 44
+      "elapsedMs": 45
     },
     {
       "name": "positive-classes",
       "script": "positive_class_checks.mjs",
       "args": [],
       "exitCode": 0,
-      "elapsedMs": 50
+      "elapsedMs": 54
     }
   ],
   "checks": {

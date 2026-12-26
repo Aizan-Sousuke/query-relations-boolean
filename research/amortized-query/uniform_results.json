@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T04:31:43.067Z",
+  "generatedAt": "2026-12-26T05:22:21.923Z",
   "scope": "Search_n for all n >= 2 and k >= ceil(96*c_eps), c_eps = -log(1-eps)",
   "formulas": {
     "a_n": "(n-1)(n+2)/(2n)",

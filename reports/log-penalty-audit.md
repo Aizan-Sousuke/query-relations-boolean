@@ -26,5 +26,5 @@ Search terms included randomized query complexity, discounted score, amortized q
 - Theorem 1 and Section 1.4 of [Suruga 2026](https://arxiv.org/pdf/2608.04152) concern fixed tasks. Section 6 of the main manuscript corresponds to (3), (5), and (6), respectively, and does not claim (4) as a new contribution.
 - [Berry's normal approximation](https://doi.org/10.1090/S0002-9947-1941-0003498-3) is used only for the majority query cost, a bounded i.i.d. sum.
 
-The main manuscript is written as an anonymous English preprint and discloses AI use. It has not been uploaded to external websites or submitted for publication, and it has not undergone external peer review.
+The main manuscript is an English preprint that discloses AI use. It has not undergone external peer review.
 The original derivation of the partition upper bound misapplied the chord inequality for concave functions. It has been repaired using a mixture of single-instance strategies; see Section 5.1 of the main manuscript and [the original audit](../research/amortized-query/log-factor.md). When the single-instance saving a−b(δ) is at most O(a/√k), the logarithm can be removed. This condition is only sufficient.

@@ -1,5 +1,5 @@
 #set math.equation(numbering:"(1)")
-#set document(title: "Boolean outputs and the finite-batch penalty", author: "Anonymous")
+#set document(title: "Boolean outputs and the finite-batch penalty", author: "Aizan Sousuke")
 #set page(paper: "a4", margin: (x: 25mm,y: 24mm), numbering: "1", header: context if counter(page).get().first() > 1 {set text(size: 9pt); smallcaps[Randomized query relations] ; h(1fr); [Finite-batch bounds]; line(length:100%,stroke:0.4pt)})
 #set text(size:11pt,lang:"en")
 #set par(justify:true, leading:0.62em)
@@ -14,6 +14,7 @@
 #let stmt(title, body) = block(inset:(left:9pt),stroke:(left:1pt+rgb("#3f5976")),[*#title.* #body])
 #align(center)[#text(size:19pt,weight:"bold")[Boolean outputs and the finite-batch penalty]
  
+Aizan Sousuke #h(1em) $dot$ #h(1em) December 2026 \
 Supplement to _A sharp finite-batch penalty for randomized query relations_ \
 #text(size:10pt)[#link("mailto:bhhh08576@gmail.com")[bhhh08576\@gmail.com]]]
 #v(6pt)

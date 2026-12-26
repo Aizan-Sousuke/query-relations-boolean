@@ -1,5 +1,5 @@
 #set math.equation(numbering:"(1)")
-#set document(title: "A sharp finite-batch penalty for randomized query relations", author: "Anonymous")
+#set document(title: "A sharp finite-batch penalty for randomized query relations", author: "Aizan Sousuke")
 #set page(paper: "a4", margin: (x: 25mm,y: 24mm), numbering: "1", header: context if counter(page).get().first() > 1 {set text(size: 9pt); smallcaps[Randomized query relations] ; h(1fr); [Finite-batch bounds]; line(length:100%,stroke:0.4pt)})
 #set text(size:11pt,lang:"en")
 #set par(justify:true, leading:0.62em)
@@ -15,7 +15,7 @@
 #align(center)[
 #text(size:20pt,weight:"bold")[A sharp finite-batch penalty for \ randomized query relations]
 
-Anonymous manuscript #h(1em) $dot$ #h(1em) December 2026 \
+Aizan Sousuke #h(1em) $dot$ #h(1em) December 2026 \
 #link("mailto:bhhh08576@gmail.com")[bhhh08576\@gmail.com]
 ]
 #v(5pt)
@@ -160,7 +160,7 @@ The accompanying script checks small cases by integer arithmetic. Under the hard
 $ 2^(-i-r)(2/3)^j p^l. $
 A first probe moves a triple from $i$ to $j$. A second resolves it with probability $1/3$ and otherwise moves it to $r$. A third resolves disagreement. One query resolves an exclusion. Maximizing over these actions checks @positive for 2,268 parameter combinations using exact integers. These calculations illustrate the bounds; the proofs do not assume that small instances are representative.
 
-*Disclosure.* This anonymous research manuscript was developed with generative AI for mathematical derivations, checking, programming and drafting. The reported computational checks are finite. The manuscript has not undergone external peer review.
+*Disclosure.* This research manuscript was developed with generative AI for mathematical derivations, checking, programming and drafting. The reported computational checks are finite. The manuscript has not undergone external peer review.
 
 #heading(numbering:none)[References]
 #set par(hanging-indent:1.6em)

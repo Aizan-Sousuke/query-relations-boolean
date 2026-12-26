@@ -1,6 +1,6 @@
 # A sharp finite-batch penalty for randomized query relations
 
-Anonymous preprint package. The manuscript contains the proofs. No author, institution, or external endorsement is implied.
+Preprint package by Aizan Sousuke. The manuscript contains the proofs. No institution or external endorsement is implied.
 
 ## Reproduction
 
